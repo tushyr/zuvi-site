@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zuvi for macOS and Linux | Watch together</title>
-  <meta name="description" content="Download Zuvi for Apple Silicon Mac or Linux x64. Host a watch party with a video from your computer and invite friends to join in a browser.">
+  <meta name="description" content="Download Zuvi for Mac or Linux x64. Host a watch party with a video from your computer and invite friends to join in a browser.">
   <meta name="theme-color" content="#180e1b">
   <link rel="icon" href="assets/zuvi.png" type="image/png">
   <link rel="canonical" href="https://getzuvi.in/">
@@ -14,7 +14,7 @@
   <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi for macOS and Linux">
-  <meta property="og:description" content="Download Zuvi for Apple Silicon Mac or Linux x64. Host a watch party with a video from your computer and invite friends to join in a browser.">
+  <meta property="og:description" content="Download Zuvi for Mac or Linux x64. Host a watch party with a video from your computer and invite friends to join in a browser.">
   <meta property="og:url" content="https://getzuvi.in/">
   <meta property="og:image" content="https://getzuvi.in/assets/midnight-projection-share.jpg">
   <meta property="og:image:alt" content="Midnight Projection, with a movie projector shining between buildings under a full moon">
@@ -34,15 +34,21 @@
         <h1>Got a movie<br>on your <em>laptop?</em></h1>
         <p>Send friends a link. They join in their browser and everyone stays in sync.</p>
         <div class="midnight-downloads" aria-label="Download Zuvi">
-          <a class="midnight-download mac" data-device-download href="#download-details">See downloads</a>
+          <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
         </div>
+        <p id="mobile-download-note" class="mobile-download-note" hidden><strong>Zuvi doesn’t have a mobile app yet.</strong> You can still join a watch party from your phone. Use a computer to host.</p>
         <details class="midnight-compat" id="download-details">
           <summary>All downloads</summary>
-          <p><a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Windows · Microsoft Store</a></p>
-          <p><a data-platform="mac" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.zip">Download for Mac</a>. Mac requires macOS 15 or later and Apple Silicon. Apple hasn’t notarized this ZIP.</p>
+          <p><a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Windows · Microsoft Store</a> · <a href="https://github.com/tushyr/zuvi-downloads/releases/latest">Latest Windows installer</a></p>
+          <h2 class="download-requirements" id="mac-downloads" tabindex="-1">macOS</h2>
+          <ul class="mac-download-options">
+            <li><a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon (.dmg)</a></li>
+            <li><a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel (.dmg)</a></li>
+          </ul>
+          <p>Requires macOS 15 or later. Check <strong>Apple menu → About This Mac</strong> for your chip or processor. These builds are unnotarized.</p>
           <p>Linux x64 is available as an <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a> or a <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu package (.deb)</a>.</p>
           <h2 class="download-requirements">System requirements</h2>
-          <p><strong>Host on</strong> Windows 11 x64, macOS 15+ on Apple Silicon, or Linux x64 (tested on Ubuntu and Xubuntu 24.04).</p>
+          <p><strong>Host on</strong> Windows 11 x64, macOS 15+ on Apple Silicon or Intel, or Linux x64 (tested on Ubuntu and Xubuntu 24.04).</p>
           <p><strong>Recommended</strong> 16 GB RAM and 15 GB of free space for a typical prepared movie, in addition to the original file. Larger movies and higher quality can need more space.</p>
           <p><strong>Upload</strong> Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</p>
           <p><strong>Guests</strong> Join in your browser.</p>
@@ -130,7 +136,7 @@
     <div class="midnight-inner">
       <h2 id="closing-heading">Ready to host?</h2>
       <div class="midnight-downloads" aria-label="Download Zuvi">
-        <a class="midnight-download mac" data-device-download href="#download-details">See downloads</a>
+        <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
       </div>
     </div>
   </section>

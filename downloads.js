@@ -1,47 +1,88 @@
 (async () => {
   const details = document.querySelector('#download-details');
+  const summary = details.querySelector('summary');
   const buttons = document.querySelectorAll('[data-device-download]');
   const hints = navigator.userAgentData;
-  const ua = navigator.userAgent;
   const platform = hints?.platform || navigator.platform || '';
-  const device = platform + ' ' + ua;
+  const device = platform + ' ' + navigator.userAgent;
   const mobile = hints?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(device) ||
-    (/MacIntel/i.test(platform) && navigator.maxTouchPoints > 1);
+    (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+  const mac = !mobile && /Mac/i.test(device);
+
+  if (mobile) {
+    document.querySelector('#mobile-download-note').hidden = false;
+    document.querySelector('.midnight-copy .midnight-downloads').hidden = true;
+
+    // Some iOS browsers still bounce the document at its edges.
+    if (/iPhone|iPad|iPod|Mac/i.test(device)) {
+      let previousTouch;
+      document.addEventListener('touchstart', event => {
+        previousTouch = event.touches.length === 1 ? event.touches[0] : undefined;
+      }, { passive: true });
+      document.addEventListener('touchmove', event => {
+        if (event.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1) {
+          previousTouch = undefined;
+          return;
+        }
+        const touch = event.touches[0];
+        const previous = previousTouch;
+        previousTouch = touch;
+        if (!previous || touch.identifier !== previous.identifier) return;
+
+        const vertical = touch.clientY - previous.clientY;
+        if (Math.abs(vertical) <= Math.abs(touch.clientX - previous.clientX)) return;
+        const scroll = document.scrollingElement;
+        const atTop = scroll.scrollTop <= 1;
+        const atBottom = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 1;
+        if (event.cancelable && (vertical > 0 && atTop || vertical < 0 && atBottom)) {
+          event.preventDefault();
+        }
+      }, { passive: false });
+    }
+  }
 
   for (const button of buttons) {
-    button.addEventListener('click', () => {
-      if (button.hash === '#download-details') details.open = true;
+    button.addEventListener('click', event => {
+      if (button.hash !== '#download-details') return;
+      event.preventDefault();
+      details.open = true;
+      const target = mac ? details.querySelector('#mac-downloads') : summary;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'nearest' });
     });
   }
   if (mobile || /CrOS|Chrome OS/i.test(device)) return;
-
-  let cpu = {};
-  try {
-    cpu = await hints?.getHighEntropyValues(['architecture', 'bitness']) || {};
-  } catch {}
-  const arm = /^arm|^aarch/i.test(cpu.architecture || '') ||
-    /\b(?:arm64|aarch64|armv\d\w*)\b/i.test(device);
-  const x64 = !arm && (cpu.architecture === 'x86' && cpu.bitness === '64' ||
-    /\b(?:x86_64|amd64|x64)\b/i.test(device));
 
   let target;
   let label;
   if (/Windows|Win32|Win64/i.test(device)) {
     target = 'windows';
     label = 'Get Zuvi for Windows';
-  } else if (/Mac/i.test(device) && arm) {
-    target = 'mac';
-    label = 'Download for Mac · Apple Silicon';
-  } else if (/Linux/i.test(device) && x64) {
-    target = 'linux';
-    label = 'Download for Linux · x64';
-  } else if (/Mac|Linux/i.test(device)) {
-    label = /Mac/i.test(device) ? 'See Mac downloads' : 'See Linux downloads';
+  } else if (mac || /Linux/i.test(device)) {
+    let cpu;
+    try {
+      cpu = await hints?.getHighEntropyValues(['architecture', 'bitness']);
+    } catch {
+      // Offer both Mac downloads when the browser withholds chip information.
+    }
+    const arm = /^(arm|aarch)/i.test(cpu?.architecture || '') ||
+      /\b(?:arm64|aarch64)\b/i.test(device);
+    const x64 = !arm && (cpu?.architecture === 'x86' && cpu.bitness === '64' ||
+      (!mac && /\b(?:x86_64|amd64|x64)\b/i.test(device)));
+
+    if (mac) {
+      target = arm ? 'mac-arm64' : x64 ? 'mac-x64' : undefined;
+      label = target === 'mac-arm64' ? 'Download for Mac · Apple Silicon' :
+        target === 'mac-x64' ? 'Download for Mac · Intel' : 'Choose your Mac chip';
+    } else {
+      target = x64 ? 'linux' : undefined;
+      label = x64 ? 'Download for Linux · x64' : 'See Linux downloads';
+    }
   }
   if (!label) return;
   for (const button of buttons) {
     button.textContent = label;
-    if (target) button.href = details.querySelector(`[data-platform="${target}"]`).href;
+    if (target) button.href = details.querySelector('[data-platform="' + target + '"]').href;
     if (target === 'linux') button.classList.replace('mac', 'linux');
   }
 })();

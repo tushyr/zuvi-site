@@ -232,3 +232,39 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
     to { transform: perspective(1100px) translateY(0) rotateX(0) scale(1); opacity: 1; }
   }
 }
+
+/* Keep swipes inside the page and hide the scrollbar while retaining scrolling. */
+html { overscroll-behavior: none; scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+body { overscroll-behavior: none; }
+#zuvi-midnight .midnight-downloads[hidden] { display: none; }
+#zuvi-midnight .midnight-copy .mobile-download-note {
+  max-width: 38ch;
+  margin-top: 18px;
+  color: var(--quiet);
+  font-size: 1rem;
+}
+#zuvi-midnight .mobile-download-note strong { color: var(--paper); }
+#zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding-inline: 16px;
+  border: 1px solid var(--soft-line);
+  border-radius: 7px;
+  background: var(--amber);
+  color: var(--ink);
+  font-weight: 700;
+  list-style: none;
+}
+#zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat summary::-webkit-details-marker { display: none; }
+#zuvi-midnight .mac-download-options { margin: 5px 0 0; padding-inline-start: 20px; }
+#zuvi-midnight .mac-download-options a { display: inline-flex; align-items: center; min-height: 44px; }
+#zuvi-midnight #mac-downloads:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+@media (max-width: 615px) {
+  #zuvi-midnight .midnight-hero, #zuvi-midnight .midnight-hero > .midnight-inner { min-height: 100dvh; }
+  #zuvi-midnight .midnight-copy { padding-block-end: max(24px, env(safe-area-inset-bottom)); }
+  #zuvi-midnight .midnight-copy .midnight-downloads { grid-template-columns: minmax(0, 1fr); }
+  #zuvi-midnight .chapter-guide nav { flex-wrap: wrap; gap: 0; }
+  #zuvi-midnight .chapter-guide a { min-height: 44px; }
+}
