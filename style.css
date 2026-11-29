@@ -152,7 +152,6 @@ body { margin: 0; }
 #zuvi-midnight .midnight-compat { margin-top: 12px; color: var(--quiet); font-size: .875rem; }
 #zuvi-midnight .midnight-compat summary { width: fit-content; padding-block: 6px; cursor: pointer; }
 #zuvi-midnight .midnight-compat p { max-width: 45ch; margin-top: 6px; color: inherit; font-size: inherit; }
-#zuvi-midnight .download-requirements { margin-top: 14px; font: inherit; font-weight: 700; color: var(--paper); }
 #zuvi-midnight .midnight-help { padding-block: 28px; font-size: 1rem; }
 #zuvi-midnight .midnight-help summary { width: fit-content; cursor: pointer; }
 #zuvi-midnight .midnight-help dt { font-weight: 700; }
@@ -258,8 +257,6 @@ body { overscroll-behavior: none; }
   list-style: none;
 }
 #zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat summary::-webkit-details-marker { display: none; }
-#zuvi-midnight .mac-download-options { margin: 5px 0 0; padding-inline-start: 20px; }
-#zuvi-midnight .mac-download-options a { display: inline-flex; align-items: center; min-height: 44px; }
 #zuvi-midnight #mac-downloads:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 @media (max-width: 615px) {
   #zuvi-midnight .midnight-hero, #zuvi-midnight .midnight-hero > .midnight-inner { min-height: 100dvh; }
@@ -267,4 +264,97 @@ body { overscroll-behavior: none; }
   #zuvi-midnight .midnight-copy .midnight-downloads { grid-template-columns: minmax(0, 1fr); }
   #zuvi-midnight .chapter-guide nav { flex-wrap: wrap; gap: 0; }
   #zuvi-midnight .chapter-guide a { min-height: 44px; }
+}
+
+html:has(.download-dialog[open]) { overflow: hidden; }
+#zuvi-midnight .download-dialog {
+  position: fixed;
+  width: min(760px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--soft-line);
+  border-radius: 18px;
+  background: #211524;
+  color: var(--paper);
+  box-shadow: 0 26px 90px #09050bdd;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+#zuvi-midnight .download-dialog::-webkit-scrollbar { display: none; }
+#zuvi-midnight .download-dialog::backdrop { background: #0d0713b8; backdrop-filter: blur(5px); }
+#zuvi-midnight .download-panel { padding: clamp(16px, 4vw, 28px); }
+#zuvi-midnight .midnight-compat .download-panel {
+  margin-top: 8px;
+  border: 1px solid var(--soft-line);
+  border-radius: 12px;
+  background: #211524;
+}
+#zuvi-midnight .midnight-compat .download-dismiss { display: none; }
+#zuvi-midnight .download-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+#zuvi-midnight .download-panel-header h2 {
+  font: 600 clamp(2rem, 5vw, 2.65rem)/1.05 'Playfair Display', Georgia, serif;
+  letter-spacing: -.05em;
+}
+#zuvi-midnight .download-dismiss button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--soft-line);
+  border-radius: 50%;
+  background: #342438;
+  color: var(--paper);
+  font: 400 1.6rem/1 system-ui;
+  cursor: pointer;
+}
+#zuvi-midnight .download-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+#zuvi-midnight .download-platforms section {
+  padding: 13px;
+  border-radius: 12px;
+  background: #2c1e30;
+  border: 1px solid #e8cdd621;
+}
+#zuvi-midnight .download-platforms h3 { margin: 0; font-size: 1.05rem; }
+#zuvi-midnight .download-panel p { color: var(--quiet); font-size: .875rem; margin: 5px 0 0; }
+#zuvi-midnight .download-options { display: grid; gap: 6px; margin-block: 10px 0; }
+#zuvi-midnight .download-options a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 7px;
+  border: 1px solid var(--soft-line);
+  border-radius: 7px;
+  text-align: center;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 600;
+}
+#zuvi-midnight .download-options a:first-child { background: var(--amber); color: var(--ink); border-color: transparent; }
+#zuvi-midnight .download-options a:hover, #zuvi-midnight .download-dismiss button:hover { filter: brightness(1.14); }
+#zuvi-midnight .download-dismiss button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+#zuvi-midnight .midnight-compat .download-platforms { grid-template-columns: 1fr; }
+@media (max-width: 615px) {
+  #zuvi-midnight .download-dialog {
+    width: 100%;
+    margin: auto 0 0;
+    border-radius: 18px 18px 0 0;
+  }
+  #zuvi-midnight .download-dialog .download-panel { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  #zuvi-midnight .download-platforms { grid-template-columns: 1fr; gap: 8px; }
+  #zuvi-midnight .download-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

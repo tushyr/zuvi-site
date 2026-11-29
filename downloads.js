@@ -9,6 +9,36 @@
     (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
   const mac = !mobile && /Mac/i.test(device);
 
+  const panel = details.querySelector('.download-panel');
+  const dialog = document.createElement('dialog');
+  if (typeof dialog.showModal === 'function') {
+    dialog.className = 'download-dialog';
+    dialog.setAttribute('aria-labelledby', 'download-title');
+    document.querySelector('#zuvi-midnight').append(dialog);
+    dialog.append(panel);
+    summary.setAttribute('role', 'button');
+    summary.setAttribute('aria-haspopup', 'dialog');
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      showDownloads();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
+  function showDownloads(chooseMac = false) {
+    const target = panel.querySelector(chooseMac ? '#mac-downloads' : '#download-title');
+    if (dialog.isConnected) {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    } else {
+      details.open = true;
+    }
+    target.focus({ preventScroll: true });
+    if (chooseMac || !dialog.isConnected) target.scrollIntoView({ block: 'nearest' });
+  }
+
   if (mobile) {
     document.querySelector('#mobile-download-note').hidden = false;
     document.querySelector('.midnight-copy .midnight-downloads').hidden = true;
@@ -31,7 +61,7 @@
 
         const vertical = touch.clientY - previous.clientY;
         if (Math.abs(vertical) <= Math.abs(touch.clientX - previous.clientX)) return;
-        const scroll = document.scrollingElement;
+        const scroll = dialog.open ? dialog : document.scrollingElement;
         const atTop = scroll.scrollTop <= 1;
         const atBottom = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 1;
         if (event.cancelable && (vertical > 0 && atTop || vertical < 0 && atBottom)) {
@@ -45,10 +75,7 @@
     button.addEventListener('click', event => {
       if (button.hash !== '#download-details') return;
       event.preventDefault();
-      details.open = true;
-      const target = mac ? details.querySelector('#mac-downloads') : summary;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView({ block: 'nearest' });
+      showDownloads(mac);
     });
   }
   if (mobile || /CrOS|Chrome OS/i.test(device)) return;
@@ -82,7 +109,7 @@
   if (!label) return;
   for (const button of buttons) {
     button.textContent = label;
-    if (target) button.href = details.querySelector('[data-platform="' + target + '"]').href;
+    if (target) button.href = panel.querySelector('[data-platform="' + target + '"]').href;
     if (target === 'linux') button.classList.replace('mac', 'linux');
   }
 })();

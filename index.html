@@ -36,24 +36,42 @@
         <div class="midnight-downloads" aria-label="Download Zuvi">
           <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
         </div>
-        <p id="mobile-download-note" class="mobile-download-note" hidden><strong>Zuvi doesn’t have a mobile app yet.</strong> You can still join a watch party from your phone. Use a computer to host.</p>
+        <p id="mobile-download-note" class="mobile-download-note" hidden><strong>Zuvi is a desktop app.</strong> You can join on your phone with an invite link.</p>
         <details class="midnight-compat" id="download-details">
           <summary>All downloads</summary>
-          <p><a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Windows · Microsoft Store</a> · <a href="https://github.com/tushyr/zuvi-downloads/releases/latest">Latest Windows installer</a></p>
-          <h2 class="download-requirements" id="mac-downloads" tabindex="-1">macOS</h2>
-          <ul class="mac-download-options">
-            <li><a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon (.dmg)</a></li>
-            <li><a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel (.dmg)</a></li>
-          </ul>
-          <p>Requires macOS 15 or later. Check <strong>Apple menu → About This Mac</strong> for your chip or processor. These builds are unnotarized.</p>
-          <p>Linux x64 is available as an <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a> or a <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu package (.deb)</a>.</p>
-          <h2 class="download-requirements">System requirements</h2>
-          <p><strong>Host on</strong> Windows 11 x64, macOS 15+ on Apple Silicon or Intel, or Linux x64 (tested on Ubuntu and Xubuntu 24.04).</p>
-          <p><strong>Recommended</strong> 16 GB RAM and 15 GB of free space for a typical prepared movie, in addition to the original file. Larger movies and higher quality can need more space.</p>
-          <p><strong>Upload</strong> Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</p>
-          <p><strong>Guests</strong> Join in your browser.</p>
-          <p><a href="#quick-start">Quick start and troubleshooting</a></p>
-          <p><a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest">Release notes and checksums</a></p>
+          <div class="download-panel">
+            <header class="download-panel-header">
+              <h2 id="download-title" tabindex="-1">Download Zuvi</h2>
+              <form method="dialog" class="download-dismiss"><button aria-label="Close downloads">×</button></form>
+            </header>
+            <div class="download-platforms">
+              <section aria-labelledby="windows-downloads">
+                <h3 id="windows-downloads">Windows</h3>
+                <p>Windows 11 · x64</p>
+                <div class="download-options">
+                  <a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Microsoft Store</a>
+                  <a href="https://github.com/tushyr/zuvi-downloads/releases/latest">Standalone installer</a>
+                </div>
+              </section>
+              <section aria-labelledby="mac-downloads">
+                <h3 id="mac-downloads" tabindex="-1">macOS</h3>
+                <p>macOS 15+ · Unnotarized DMG</p>
+                <div class="download-options">
+                  <a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon</a>
+                  <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel</a>
+                </div>
+                <p>Check <strong>About This Mac</strong> in the Apple menu for your chip.</p>
+              </section>
+              <section aria-labelledby="linux-downloads">
+                <h3 id="linux-downloads">Linux</h3>
+                <p>x64 · Tested on Ubuntu and Xubuntu 24.04</p>
+                <div class="download-options">
+                  <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a>
+                  <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb)</a>
+                </div>
+              </section>
+            </div>
+          </div>
         </details>
       </div>
     </div>
@@ -161,11 +179,25 @@
       </dl>
     </details>
   </section>
+  <section class="midnight-help midnight-inner" id="system-requirements" aria-labelledby="requirements-heading">
+    <h2 id="requirements-heading">System requirements</h2>
+    <dl>
+      <dt>Host on</dt>
+      <dd>Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64 (tested on Ubuntu and Xubuntu 24.04).</dd>
+      <dt>Recommended</dt>
+      <dd>16 GB RAM and 15 GB of free space for a typical prepared movie, in addition to the original file. Larger movies and higher quality can need more space.</dd>
+      <dt>Upload speed</dt>
+      <dd>Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</dd>
+      <dt>Guests</dt>
+      <dd>Join in your browser.</dd>
+    </dl>
+  </section>
   <footer class="midnight-footer midnight-inner">
     <p>Your original video and prepared copies stay on the host’s computer. Guests receive a stream while the room is open.</p>
     <p>
       <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
       · <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
+      · <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest">Release notes and checksums</a>
     </p>
     <span>Zuvi<sup>™</sup></span>
     <span>© 2026 Zuvi. All rights reserved.</span>
