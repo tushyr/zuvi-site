@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=1c450f72c1ae">
+  <link rel="stylesheet" href="style.css?v=d5ba34a859f7">
   <script src="story.js?v=7afa17756ed6" defer></script>
   <script src="downloads.js?v=fe3a9671b0e9" defer></script>
   <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
@@ -56,7 +56,10 @@
 <body>
 <main id="zuvi-midnight">
   <header class="midnight-hero" id="midnight-top">
-    <img class="midnight-art" src="assets/midnight-projection.webp" width="1920" height="1080" fetchpriority="high" alt="">
+    <picture class="midnight-cover">
+      <source media="(max-width: 615px)" srcset="assets/midnight-projection-mobile.webp">
+      <img class="midnight-art" src="assets/midnight-projection.webp" width="1920" height="1080" fetchpriority="high" alt="">
+    </picture>
     <div class="midnight-beam" aria-hidden="true"></div>
     <div class="midnight-inner">
       <nav aria-label="Site navigation">
@@ -229,6 +232,7 @@
     <p>
       <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
       · <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
+      · <a href="watch-party-guide.html">Watch party guide</a>
       · <a href="release-notes.html">Release notes and checksums</a>
     </p>
     <span>Zuvi<sup>™</sup></span>
