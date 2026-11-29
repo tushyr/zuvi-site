@@ -16,6 +16,7 @@
     dialog.setAttribute('aria-labelledby', 'download-title');
     document.querySelector('#zuvi-midnight').append(dialog);
     dialog.append(panel);
+    panel.querySelector('.download-dismiss').hidden = false;
     summary.setAttribute('role', 'button');
     summary.setAttribute('aria-haspopup', 'dialog');
     summary.addEventListener('click', event => {
