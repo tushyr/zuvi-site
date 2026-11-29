@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#180e1b">
   <link rel="icon" href="assets/zuvi.png" type="image/png">
   <link rel="canonical" href="https://getzuvi.in/">
-  <link rel="stylesheet" href="style.css?v=4a1dbfcbe4f6">
-  <script src="story.js" defer></script>
-  <script src="downloads.js?v=067d72a62f5a" defer></script>
+  <link rel="stylesheet" href="style.css?v=5b4e2d99b066">
+  <script src="story.js?v=7afa17756ed6" defer></script>
+  <script src="downloads.js?v=fe3a9671b0e9" defer></script>
   <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi for macOS and Linux">
@@ -55,16 +55,15 @@
               </section>
               <section aria-labelledby="mac-downloads">
                 <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · Unnotarized DMG</p>
+                <p>macOS 15+ · Unnotarized DMGs</p>
                 <div class="download-options">
                   <a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon</a>
                   <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel</a>
                 </div>
-                <p>Check <strong>About This Mac</strong> in the Apple menu for your chip.</p>
               </section>
               <section aria-labelledby="linux-downloads">
                 <h3 id="linux-downloads">Linux</h3>
-                <p>x64 · Tested on Ubuntu and Xubuntu 24.04</p>
+                <p>x64</p>
                 <div class="download-options">
                   <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a>
                   <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb)</a>
@@ -83,6 +82,7 @@
       <div class="chapter-guide-inner">
 
         <nav aria-label="Story chapters">
+          <span class="chapter-indicator" aria-hidden="true"></span>
           <a href="#set-up">Set up</a>
           <a href="#invite">Invite</a>
           <a href="#watch">Watch</a>
@@ -151,7 +151,7 @@
   </section>
 
   <section class="midnight-closing" aria-labelledby="closing-heading">
-    <div class="midnight-inner">
+    <div class="midnight-inner" data-reveal>
       <h2 id="closing-heading">Ready to host?</h2>
       <div class="midnight-downloads" aria-label="Download Zuvi">
         <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
@@ -160,14 +160,14 @@
   </section>
 
   <section class="midnight-help midnight-inner" id="quick-start" aria-labelledby="quick-start-heading">
-    <h2 id="quick-start-heading">Quick start</h2>
+    <h2 id="quick-start-heading" data-reveal>Quick start</h2>
     <ol>
       <li>Download and install Zuvi on the computer with the video.</li>
       <li>Open Zuvi and choose a video from your computer.</li>
       <li>Select <strong>Start watch party</strong> and keep Zuvi open.</li>
       <li>Copy the invite link and send it to your friends. They open it in their browser.</li>
     </ol>
-    <details>
+    <details class="troubleshooting">
       <summary>Troubleshooting</summary>
       <dl>
         <dt>Preparation is slow</dt>
@@ -180,10 +180,10 @@
     </details>
   </section>
   <section class="midnight-help midnight-inner" id="system-requirements" aria-labelledby="requirements-heading">
-    <h2 id="requirements-heading">System requirements</h2>
+    <h2 id="requirements-heading" data-reveal>System requirements</h2>
     <dl>
       <dt>Host on</dt>
-      <dd>Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64 (tested on Ubuntu and Xubuntu 24.04).</dd>
+      <dd>Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64 (tested on Ubuntu and Xubuntu 24.04). On Mac, check About This Mac for your chip.</dd>
       <dt>Recommended</dt>
       <dd>16 GB RAM and 15 GB of free space for a typical prepared movie, in addition to the original file. Larger movies and higher quality can need more space.</dd>
       <dt>Upload speed</dt>

@@ -4,32 +4,49 @@
   const guide = story.querySelector('.chapter-guide');
   const chapters = [...story.querySelectorAll('.story-chapter')];
   const links = [...guide.querySelectorAll('nav a')];
-  const reveals = [...story.querySelectorAll('[data-reveal]')];
+  const indicator = guide.querySelector('.chapter-indicator');
+  const home = hero.querySelector('.midnight-wordmark');
+  const reveals = [...document.querySelectorAll('#walkthrough [data-reveal]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let activeChapter = -1;
   let frameRequested = false;
+  let returningHome = false;
   const walkthrough = document.querySelector('#walkthrough');
   const unlock = hero.querySelector('.midnight-nav-link');
   unlock.setAttribute('aria-expanded', 'false');
 
   function revealWalkthrough() {
+    returningHome = false;
     walkthrough.hidden = false;
     unlock.setAttribute('aria-expanded', 'true');
     scheduleUpdate();
   }
 
-  unlock.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    revealWalkthrough();
-    if (location.hash !== unlock.hash) history.pushState(null, '', unlock.hash);
-    story.focus({ preventScroll: true });
-    story.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  });
+  for (const link of [unlock, home, ...links]) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      const behavior = reducedMotion.matches ? 'instant' : 'smooth';
+      if (link === home) {
+        returningHome = !walkthrough.hidden;
+        home.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, behavior });
+        scheduleUpdate();
+        return;
+      }
+      revealWalkthrough();
+      const target = document.getElementById(link.hash.slice(1));
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior });
+    });
+  }
 
   function syncWalkthrough() {
+    returningHome = false;
     const target = location.hash;
-    if (target === '#quick-start' || target === unlock.hash || links.some(link => link.hash === target)) {
+    if (target === '#quick-start' || target === '#system-requirements' || target === unlock.hash || links.some(link => link.hash === target)) {
       revealWalkthrough();
       document.getElementById(target.slice(1)).scrollIntoView();
     } else {
@@ -42,8 +59,8 @@
   window.addEventListener('popstate', syncWalkthrough);
   syncWalkthrough();
 
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    story.classList.add('motion-ready');
+  if ('IntersectionObserver' in window) {
+    walkthrough.classList.add('motion-ready');
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -58,12 +75,17 @@
 
   function updateReadingPosition() {
     frameRequested = false;
-    if (walkthrough.hidden) {
+    if (returningHome && window.scrollY <= 1) {
+      returningHome = false;
+      walkthrough.hidden = true;
+      unlock.setAttribute('aria-expanded', 'false');
+    }
+    if (walkthrough.hidden || reducedMotion.matches) {
       hero.style.removeProperty('--cover-offset');
       hero.style.removeProperty('--beam-tilt');
       hero.style.removeProperty('--beam-light');
-      return;
     }
+    if (walkthrough.hidden) return;
     const bounds = story.getBoundingClientRect();
     const marker = Math.max(guide.offsetHeight + 14, innerHeight * .32);
     const progress = clamp((marker - bounds.top) / Math.max(1, bounds.height));
@@ -79,6 +101,11 @@
       links[nextChapter].setAttribute('aria-current', 'location');
       activeChapter = nextChapter;
     }
+
+    const tab = links[activeChapter];
+    indicator?.style.setProperty('--tab-x', tab.offsetLeft + 'px');
+    indicator?.style.setProperty('--tab-y', (tab.offsetTop + tab.offsetHeight) + 'px');
+    indicator?.style.setProperty('--tab-width', tab.offsetWidth + 'px');
 
     if (!reducedMotion.matches) {
       const phase = clamp(window.scrollY / Math.max(1, hero.offsetHeight));
@@ -96,6 +123,12 @@
 
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      story.style.setProperty('--guide-height', guide.offsetHeight + 'px');
+      scheduleUpdate();
+    }).observe(guide);
+  }
   reducedMotion.addEventListener('change', scheduleUpdate);
   scheduleUpdate();
 })();
@@ -103,42 +136,124 @@
 (() => {
   const viewer = document.querySelector('.screenshot-viewer');
   if (typeof viewer.showModal !== 'function') return;
-
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let opener;
-  let pendingImage;
+  let opening;
+  let closing;
+
+  function fromCard(frame, link) {
+    const origin = link.getBoundingClientRect();
+    const target = frame.getBoundingClientRect();
+    const scale = Math.max(.04, origin.width / Math.max(1, target.width));
+    const x = origin.left + (origin.width - target.width) / 2 - target.left;
+    const y = origin.top + (origin.height - target.height) / 2 - target.top;
+    return 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+  }
+
+  function closePreview() {
+    if (closing) return;
+    const frame = viewer.firstElementChild;
+    if (!frame || reducedMotion.matches || typeof frame.animate !== 'function') {
+      viewer.close();
+      return;
+    }
+    const current = getComputedStyle(frame);
+    const start = { transform: current.transform, opacity: current.opacity };
+    opening?.cancel();
+    viewer.setAttribute('data-closing', '');
+    closing = frame.animate([
+      start, { transform: fromCard(frame, opener), opacity: .3 }
+    ], { duration: 195, easing: 'cubic-bezier(.4,0,.75,.5)', fill: 'forwards' });
+    closing.finished.then(() => viewer.close());
+  }
 
   for (const link of document.querySelectorAll('.screenshot-zoom')) {
     link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', async (event) => {
+    link.addEventListener('click', async event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (viewer.open) return;
       opener = link;
-      viewer.replaceChildren();
-
-      // A reused img can keep painting its old source while the new one decodes.
+      const thumbnail = link.previousElementSibling;
+      const width = Math.max(1, link.offsetWidth);
+      const height = Math.max(1, link.offsetHeight);
+      const frame = document.createElement('div');
+      frame.className = 'screenshot-frame';
+      frame.style.aspectRatio = width + ' / ' + height;
+      frame.style.setProperty('--preview-width', (92 * width / height) + 'dvh');
+      frame.style.setProperty('--preview-native-width', ((thumbnail.naturalWidth || thumbnail.width) * width / Math.max(1, thumbnail.offsetWidth)) + 'px');
+      frame.style.backgroundImage = 'url("' + (thumbnail.currentSrc || thumbnail.src) + '")';
+      frame.style.backgroundSize = (thumbnail.offsetWidth / width * 100) + '% ' + (thumbnail.offsetHeight / height * 100) + '%';
+      const x = link.offsetLeft / Math.max(1, thumbnail.offsetWidth - width) * 100;
+      const y = link.offsetTop / Math.max(1, thumbnail.offsetHeight - height) * 100;
+      frame.style.backgroundPosition = x + '% ' + y + '%';
       const image = new Image();
-      pendingImage = image;
-      image.alt = link.previousElementSibling.alt;
+      image.alt = thumbnail.alt;
       image.src = link.href;
+      viewer.replaceChildren(frame);
       viewer.showModal();
 
+      if (!reducedMotion.matches && typeof frame.animate === 'function') {
+        opening = frame.animate([
+          { transform: fromCard(frame, link), opacity: .8 },
+          { transform: 'none', opacity: 1 }
+        ], { duration: 315, easing: 'cubic-bezier(.2,.75,.2,1)' });
+      }
       try {
         await image.decode();
       } catch {
-        if (pendingImage === image && viewer.open) viewer.close();
         return;
       }
-      if (pendingImage === image && viewer.open) viewer.append(image);
+      if (viewer.open && frame.isConnected && !closing) frame.append(image);
     });
   }
-
-  viewer.addEventListener('click', (event) => {
-    if (event.target === viewer) viewer.close();
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) closePreview();
+  });
+  viewer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closePreview();
   });
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
-    pendingImage = undefined;
+    opening?.cancel();
+    closing?.cancel();
+    opening = closing = undefined;
+    viewer.removeAttribute('data-closing');
     viewer.replaceChildren();
-    opener.focus({ preventScroll: true });
+    opener?.focus({ preventScroll: true });
+  });
+})();
+
+(() => {
+  const details = document.querySelector('.troubleshooting');
+  if (!details || typeof details.animate !== 'function') return;
+  const summary = details.querySelector('summary');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let motion;
+  let expanded = details.open;
+  summary.addEventListener('click', event => {
+    if (reducedMotion.matches && !motion) {
+      expanded = !details.open;
+      return;
+    }
+    event.preventDefault();
+    const from = details.getBoundingClientRect().height;
+    motion?.cancel();
+    expanded = !expanded;
+    if (expanded) details.open = true;
+    details.toggleAttribute('data-closing', !expanded);
+    const to = expanded ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
+    details.style.overflow = 'hidden';
+    motion = details.animate({ height: [from + 'px', to + 'px'] }, {
+      duration: reducedMotion.matches ? 0 : 220,
+      easing: 'cubic-bezier(.25,.7,.25,1)'
+    });
+    motion.finished.then(() => {
+      details.open = expanded;
+      details.removeAttribute('data-closing');
+      details.style.removeProperty('overflow');
+      motion = undefined;
+    }, () => {});
   });
 })();

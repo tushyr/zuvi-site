@@ -23,9 +23,33 @@
       event.preventDefault();
       showDownloads();
     });
-    dialog.addEventListener('click', event => {
-      if (event.target === dialog) dialog.close();
-    });
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    function dismissDownloads() {
+      if (dialog.hasAttribute('data-closing')) return;
+      if (reducedMotion.matches || typeof dialog.animate !== 'function') {
+        dialog.close();
+        return;
+      }
+      const offset = matchMedia('(max-width: 615px)').matches ? '100%' : '10px';
+      const current = getComputedStyle(dialog);
+      const animation = dialog.animate([
+        { transform: current.transform, opacity: current.opacity },
+        { transform: 'translateY(' + offset + ')', opacity: 0 }
+      ], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+      dialog.setAttribute('data-closing', '');
+      animation.finished.then(() => {
+        dialog.close();
+        animation.cancel();
+        dialog.removeAttribute('data-closing');
+      });
+    }
+    for (const type of ['submit', 'cancel', 'click']) {
+      dialog.addEventListener(type, event => {
+        if (type === 'click' && event.target !== dialog) return;
+        event.preventDefault();
+        dismissDownloads();
+      });
+    }
   }
 
   function showDownloads(chooseMac = false) {
@@ -37,7 +61,7 @@
       details.open = true;
     }
     target.focus({ preventScroll: true });
-    if (chooseMac || !dialog.isConnected) target.scrollIntoView({ block: 'nearest' });
+    if (chooseMac || !dialog.isConnected) target.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   }
 
   if (mobile) {
