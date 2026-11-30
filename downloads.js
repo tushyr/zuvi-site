@@ -2,12 +2,8 @@
   const details = document.querySelector('#download-details');
   const summary = details.querySelector('summary');
   const buttons = document.querySelectorAll('[data-device-download]');
-  const hints = navigator.userAgentData;
-  const platform = hints?.platform || navigator.platform || '';
-  const device = platform + ' ' + navigator.userAgent;
-  const mobile = hints?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(device) ||
-    (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
-  const mac = !mobile && /Mac/i.test(device);
+  const { os, mobile, description: device, hints } = window.zuviDevice;
+  const mac = os === 'mac';
 
   const panel = details.querySelector('.download-panel');
   const dialog = document.createElement('dialog');
@@ -103,14 +99,14 @@
       showDownloads(mac);
     });
   }
-  if (mobile || /CrOS|Chrome OS/i.test(device)) return;
+  if (mobile || os === 'chromeos') return;
 
   let target;
   let label;
-  if (/Windows|Win32|Win64/i.test(device)) {
+  if (os === 'windows') {
     target = 'windows';
     label = 'Get Zuvi for Windows';
-  } else if (mac || /Linux/i.test(device)) {
+  } else if (mac || os === 'linux') {
     let cpu;
     try {
       cpu = await hints?.getHighEntropyValues(['architecture', 'bitness']);

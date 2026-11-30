@@ -6,14 +6,15 @@
   <title>Zuvi | Watch Party App for Your Own Videos</title>
   <meta name="description" content="Host a watch party from a video on your computer. Friends join in a browser and watch in sync with chat and optional voice. Free for Windows, macOS, and Linux.">
   <meta name="theme-color" content="#180e1b">
-  <link rel="icon" href="assets/zuvi.png" type="image/png">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="canonical" href="https://getzuvi.in/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
   <link rel="stylesheet" href="style.css?v=d5ba34a859f7">
   <script src="story.js?v=7afa17756ed6" defer></script>
-  <script src="downloads.js?v=fe3a9671b0e9" defer></script>
+  <script src="device.js?v=d1b9fbde8fb0" defer></script>
+  <script src="downloads.js?v=2255658aff96" defer></script>
   <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi | Watch Party App for Your Own Videos">
@@ -67,8 +68,8 @@
         <a class="midnight-nav-link" href="#midnight-gallery" aria-controls="walkthrough">See how it works</a>
       </nav>
       <div class="midnight-copy">
-        <h1>Got a movie<br>on your <em>laptop?</em></h1>
-        <p>Host a watch party from a video on your computer. Friends join in their browser and watch in sync.</p>
+        <h1>Got a movie<br>on your <em><span data-device-copy="name">computer</span>?</em></h1>
+        <p>Host a watch party from a video on your <span data-device-copy="name">computer</span>. Friends join in their browser and watch in sync.</p>
         <div class="midnight-downloads" aria-label="Download Zuvi">
           <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
         </div>
@@ -131,7 +132,7 @@
       <div class="chapter-heading" data-reveal>
 
         <h2 id="setup-heading">Pick tonight’s movie.</h2>
-        <p>Start with a video already on your computer. Zuvi streams it from your Mac or Linux PC during the screening.</p>
+        <p>Pick a video on your <span data-device-copy="name">computer</span>. Zuvi streams it to your friends during the screening.</p>
       </div>
       <figure class="story-lead" data-reveal>
         <div class="screenshot-card"><img src="assets/host-setup.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Zuvi’s host setup screen for choosing a video"><a class="screenshot-zoom" href="assets/full/host-setup.webp" aria-label="Enlarge screenshot. Zuvi’s host setup screen for choosing a video" style="inset:36.574% 5.469% 6.759% 5.573%"></a></div>
@@ -197,8 +198,8 @@
   <section class="midnight-help midnight-inner" id="quick-start" aria-labelledby="quick-start-heading">
     <h2 id="quick-start-heading" data-reveal>Quick start</h2>
     <ol>
-      <li>Download and install Zuvi on the computer with the video.</li>
-      <li>Open Zuvi and choose a video from your computer.</li>
+      <li><span data-device-copy="install">Download and install Zuvi on the computer with the video.</span></li>
+      <li>Open Zuvi and choose a video from your <span data-device-copy="name">computer</span>.</li>
       <li>Select <strong>Start watch party</strong> and keep Zuvi open.</li>
       <li>Copy the invite link and send it to your friends. They open it in their browser.</li>
     </ol>
@@ -218,9 +219,9 @@
     <h2 id="requirements-heading" data-reveal>System requirements</h2>
     <dl>
       <dt>Host on</dt>
-      <dd>Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64 (tested on Ubuntu and Xubuntu 24.04). On Mac, check About This Mac for your chip.</dd>
+      <dd data-device-copy="support">Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64. Linux builds were tested on Ubuntu and Xubuntu 24.04.</dd>
       <dt>Recommended</dt>
-      <dd>16 GB RAM and 15 GB of free space for a typical prepared movie, in addition to the original file. Larger movies and higher quality can need more space.</dd>
+      <dd><span data-device-copy="recommended">8 GB RAM for typical 1080p hosting. On a PC, a mid-range CPU such as an AMD Ryzen 5 5600G or Intel Core i5-12400 is a practical starting point.</span> Allow about 15 GB of free space for a prepared movie, in addition to the source file. Preparation time and space depend on the video and quality setting.</dd>
       <dt>Upload speed</dt>
       <dd>Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</dd>
       <dt>Guests</dt>
@@ -228,7 +229,7 @@
     </dl>
   </section>
   <footer class="midnight-footer midnight-inner">
-    <p>Your original video and prepared copies stay on the host’s computer. Guests receive a stream while the room is open.</p>
+    <p>When you host, the original video and prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
     <p>
       <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
       · <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
