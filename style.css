@@ -199,6 +199,7 @@ body { margin: 0; }
   color: var(--quiet);
   font-size: .875rem;
 }
+#zuvi-midnight:has(#walkthrough[hidden]) .midnight-footer { display: none; }
 #zuvi-midnight .midnight-footer nav { padding-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 2px 20px; }
 #zuvi-midnight .midnight-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 #zuvi-midnight .footer-legal { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8125rem; }
@@ -567,15 +568,6 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 
 #zuvi-midnight .guide-install h3 { margin: 16px 0 4px; font-size: 1rem; }
 #zuvi-midnight .guide-install p { color: var(--quiet); }
-
-/* Keep the landing navigation reachable when the footer comes into view. */
-@media (min-width: 761px) and (min-height: 650px) {
-  html:not([data-zuvi-os="mobile"]) #zuvi-midnight:has(#walkthrough[hidden]) .midnight-hero nav {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-  }
-}
 
 #zuvi-midnight .skip-link {
   position: fixed;

@@ -28,17 +28,16 @@ async function check(label, engine, options, launch = {}) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(origin);
     assert.equal(await page.evaluate(() => scrollY), 0);
-    assert(await page.locator('#site-footer').evaluate((footer) => footer.getBoundingClientRect().top >= innerHeight - 1),
-      'The footer should begin below the first screen');
-    if (!options.isMobile) {
-      await page.locator('#site-footer').scrollIntoViewIfNeeded();
-      await page.reload();
-      assert(await page.getByRole('link', { name: 'See how it works' }).evaluate((link) => {
-        const bounds = link.getBoundingClientRect();
-        return bounds.top >= 0 && bounds.bottom <= innerHeight;
-      }), 'Desktop landing navigation should remain visible at the footer');
-      await page.evaluate(() => scrollTo(0, 0));
-    }
+    const footer = page.locator('#site-footer');
+    assert.equal(await footer.isVisible(), false, 'The landing page should hide the footer');
+    await page.getByRole('link', { name: 'See how it works' }).click();
+    await footer.waitFor({ state: 'visible' });
+    assert(await footer.evaluate((element) =>
+      element.getBoundingClientRect().top >= document.querySelector('#walkthrough').getBoundingClientRect().bottom - 1),
+    'The footer should follow the walkthrough');
+    await footer.getByRole('link', { name: 'Zuvi home' }).click();
+    await footer.waitFor({ state: 'hidden' });
+    await page.goto(origin);
     if (engine === webkit) await page.getByRole('link', { name: 'Skip to Quick start' }).focus();
     else await page.keyboard.press('Tab');
     assert(await page.getByRole('link', { name: 'Skip to Quick start' }).evaluate((link) => document.activeElement === link));
