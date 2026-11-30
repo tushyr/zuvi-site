@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=ed8a725a41fc">
+  <link rel="stylesheet" href="style.css?v=d4c6cc516e80">
   <link rel="canonical" href="https://getzuvi.in/release-notes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zuvi">
@@ -22,47 +22,53 @@
   <meta property="og:image:height" content="675">
 </head>
 <body>
-<main id="zuvi-midnight" class="release-page">
+<main id="zuvi-midnight" class="release-page reference-page release-notes-page">
   <div class="release-inner">
     <header class="release-header">
       <a href="./" class="midnight-wordmark" aria-label="Zuvi home"><img src="/favicon.png" width="44" height="44" alt=""><span>Zuvi</span></a>
-      <a href="./#system-requirements">System requirements</a>
+      <a href="./#download-details">Downloads</a>
     </header>
-    <h1>Release notes <em>&amp; checksums</em></h1>
+    <h1>Release <em>notes</em></h1>
     <!-- release:begin -->
     <nav class="release-jumps" aria-label="Release sections">
       <a href="#windows-notes">Windows</a>
       <a href="#desktop-notes">macOS and Linux</a>
       <a href="#checksums">Checksums</a>
     </nav>
-    <section aria-labelledby="windows-notes">
-      <h2 id="windows-notes">Windows · Microsoft Store</h2>
-      <p class="release-label">Current Store package · 6.2.134.0 · x64</p>
-      <ul>
+    <div class="current-releases">
+      <section aria-labelledby="windows-notes">
+        <h2 id="windows-notes">Windows · Microsoft Store</h2>
+        <p class="release-label">6.2.134.0 · x64</p>
+        <ul>
       <li>HDR10 and HLG videos are converted to SDR during preparation for wider playback compatibility.</li>
       <li>Voice refreshes relay settings when it reconnects. Private Tailscale invites use HTTPS for browser microphone access.</li>
       <li>Subtitles preserve dialogue on import. Room chat recognizes mentions after opening punctuation, and removing a guest blocks that browser from rejoining.</li>
       <li>The desktop opening reveal runs on Windows. Automatic paused Movie Info stays off phones and portrait tablets, and the Room menu still offers Movie Info.</li>
     </ul>
-      <p><a href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Open Zuvi in the Microsoft Store</a></p>
-      <h3>6.2.107.0</h3>
-      <ul>
-      <li>The Store edition appears as Zuvi in Start, includes sharper Windows icons, and offers GIF search in room chat.</li>
-    </ul>
-    </section>
-    <section aria-labelledby="desktop-notes">
-      <h2 id="desktop-notes">macOS and Linux</h2>
-      <p class="release-label">Zuvi 6.2.134 · <time datetime="2026-11-30">30 November 2026</time></p>
-      <ul>
+        <p class="release-action"><a href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Open in Microsoft Store</a></p>
+      </section>
+      <section aria-labelledby="desktop-notes">
+        <h2 id="desktop-notes">macOS and Linux</h2>
+        <p class="release-label">Zuvi 6.2.134 · <time datetime="2026-11-30">30 November 2026</time></p>
+        <ul>
       <li>Voice refreshes relay settings on reconnect. Private Tailscale invites use HTTPS so guests can grant microphone access.</li>
       <li>Zuvi converts HDR10 and HLG sources to SDR during preparation for compatible playback.</li>
       <li>Removing a guest blocks that browser from rejoining. Mentions work after opening punctuation, and subtitle imports preserve dialogue and offer a text encoding choice.</li>
       <li>The desktop opening reveal runs on Mac and Linux. Automatic paused Movie Info stays off phones and portrait tablets. It remains available from the Room menu.</li>
     </ul>
-    </section>
-    <section aria-labelledby="checksums">
+        <p class="release-action"><a href="./#download-details">Choose a download</a></p>
+      </section>
+    </div>
+    <details class="release-history">
+      <summary>Older Windows releases</summary>
+      <h3>6.2.107.0</h3>
+          <ul>
+      <li>The Store edition appears as Zuvi in Start, includes sharper Windows icons, and offers GIF search in room chat.</li>
+    </ul>
+    </details>
+    <section class="checksum-section" aria-labelledby="checksums">
       <h2 id="checksums">SHA-256 checksums</h2>
-      <p>Compare your downloaded macOS or Linux installer with the checksum for its exact filename below.</p>
+      <p>Match your Mac or Linux installer’s filename to its checksum below.</p>
       <dl class="release-checksums">
         <div><dt>Zuvi-mac-arm64.dmg</dt><dd><code>2ce788a135e5a4a396606ef0500d6323cd118e33679bf755b75ede5dd4f26269</code></dd></div>
         <div><dt>Zuvi-mac-x64.dmg</dt><dd><code>c2899920147dad4155b2a9acf3ff6472a7842cfb292d10242151f1b8f58d733a</code></dd></div>

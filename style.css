@@ -609,3 +609,141 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 #zuvi-midnight .guide-support details { padding-block: 10px; border-bottom: 1px solid var(--soft-line); }
 #zuvi-midnight .guide-support summary { cursor: pointer; min-height: 24px; font-weight: 600; }
 #zuvi-midnight .guide-support details ol { margin-bottom: 6px; }
+#zuvi-midnight.reference-page .release-inner {
+  width: min(100%, 1124px);
+}
+#zuvi-midnight.reference-page .release-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--soft-line);
+}
+#zuvi-midnight.reference-page .release-inner h1 {
+  text-wrap: initial;
+}
+#zuvi-midnight.reference-page h2 {
+  scroll-margin-top: 20px;
+}
+#zuvi-midnight .release-jumps {
+  margin-block: 14px 26px;
+  border-bottom: 1px solid var(--soft-line);
+}
+#zuvi-midnight .release-jumps a {
+  color: var(--quiet);
+  text-decoration-color: #e8cdd65e;
+  text-underline-offset: .24em;
+}
+#zuvi-midnight :is(.release-jumps, .privacy-topics) a:is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+#zuvi-midnight .current-releases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+#zuvi-midnight .current-releases > section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 26px);
+  border: 1px solid var(--soft-line);
+  border-radius: 10px;
+  background: #211624;
+}
+#zuvi-midnight .current-releases h2 {
+  margin: 0 0 4px;
+}
+#zuvi-midnight .current-releases .release-label {
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+#zuvi-midnight .current-releases ul {
+  margin-top: 16px;
+  text-wrap: pretty;
+}
+#zuvi-midnight .current-releases ul + .release-action {
+  margin-top: auto;
+  padding-top: 16px;
+}
+#zuvi-midnight .release-action a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--amber);
+  text-underline-offset: .24em;
+}
+#zuvi-midnight .release-history {
+  margin-top: 14px;
+  border-bottom: 1px solid var(--soft-line);
+}
+#zuvi-midnight .release-history summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--quiet);
+  cursor: pointer;
+}
+#zuvi-midnight .release-history h3 {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+#zuvi-midnight .release-history ul {
+  margin-block: 6px 14px;
+}
+#zuvi-midnight .checksum-section .release-checksums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(14px, 2vw, 24px);
+}
+#zuvi-midnight.privacy-page .guide-intro {
+  margin-top: 14px;
+  color: var(--quiet);
+}
+#zuvi-midnight .privacy-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 680px);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+  margin-top: clamp(24px, 5vw, 50px);
+}
+#zuvi-midnight .privacy-topics {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: 1px;
+  padding: 0 0 0 13px;
+  border-left: 1px solid var(--soft-line);
+}
+#zuvi-midnight .privacy-topics a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--quiet);
+  font-size: .875rem;
+  text-decoration-color: #e8cdd65e;
+  text-underline-offset: .21em;
+}
+#zuvi-midnight .privacy-sections section {
+  padding-block: 22px;
+  border-top: 1px solid var(--soft-line);
+}
+#zuvi-midnight .privacy-sections section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+#zuvi-midnight .privacy-sections h2 {
+  margin: 0 0 8px;
+}
+#zuvi-midnight .privacy-sections ul {
+  margin-top: 12px;
+}
+@media (max-width: 725px) {
+  #zuvi-midnight :is(.current-releases, .checksum-section .release-checksums, .privacy-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #zuvi-midnight .privacy-topics {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+    padding: 4px 0;
+    border-block: 1px solid var(--soft-line);
+    border-left: 0;
+  }
+}

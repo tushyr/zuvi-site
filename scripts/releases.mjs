@@ -91,26 +91,35 @@ function downloadMarkup({ desktop, windows }) {
 
 function notesMarkup({ desktop, windows }) {
   const version = desktop.tag.slice(1, -8);
+  const olderWindows = windows.slice(1).map(({ version: olderVersion, notes }) =>
+    '<h3>' + olderVersion + '</h3>\n          ' + list(notes)).join('\n          ');
+  const history = olderWindows ? `
+    <details class="release-history">
+      <summary>Older Windows releases</summary>
+      ${olderWindows}
+    </details>` : '';
   return `<nav class="release-jumps" aria-label="Release sections">
       <a href="#windows-notes">Windows</a>
       <a href="#desktop-notes">macOS and Linux</a>
       <a href="#checksums">Checksums</a>
     </nav>
-    <section aria-labelledby="windows-notes">
-      <h2 id="windows-notes">Windows · Microsoft Store</h2>
-      <p class="release-label">Current Store package · ${windows[0].version} · x64</p>
-      ${list(windows[0].notes)}
-      <p><a href="${store}">Open Zuvi in the Microsoft Store</a></p>
-      ${windows.slice(1).map(({ version, notes }) => '<h3>' + version + '</h3>\n      ' + list(notes)).join('\n      ')}
-    </section>
-    <section aria-labelledby="desktop-notes">
-      <h2 id="desktop-notes">macOS and Linux</h2>
-      <p class="release-label">Zuvi ${version} · <time datetime="${desktop.date}">${dateFormat.format(new Date(desktop.date))}</time></p>
-      ${list(desktop.notes)}
-    </section>
-    <section aria-labelledby="checksums">
+    <div class="current-releases">
+      <section aria-labelledby="windows-notes">
+        <h2 id="windows-notes">Windows · Microsoft Store</h2>
+        <p class="release-label">${windows[0].version} · x64</p>
+        ${list(windows[0].notes)}
+        <p class="release-action"><a href="${store}">Open in Microsoft Store</a></p>
+      </section>
+      <section aria-labelledby="desktop-notes">
+        <h2 id="desktop-notes">macOS and Linux</h2>
+        <p class="release-label">Zuvi ${version} · <time datetime="${desktop.date}">${dateFormat.format(new Date(desktop.date))}</time></p>
+        ${list(desktop.notes)}
+        <p class="release-action"><a href="./#download-details">Choose a download</a></p>
+      </section>
+    </div>${history}
+    <section class="checksum-section" aria-labelledby="checksums">
       <h2 id="checksums">SHA-256 checksums</h2>
-      <p>Compare your downloaded macOS or Linux installer with the checksum for its exact filename below.</p>
+      <p>Match your Mac or Linux installer’s filename to its checksum below.</p>
       <dl class="release-checksums">
         ${artifacts.map(([file]) => '<div><dt>' + file + '</dt><dd><code>' + desktop.assets[file].sha256 + '</code></dd></div>').join('\n        ')}
       </dl>

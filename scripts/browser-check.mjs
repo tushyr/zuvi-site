@@ -65,15 +65,25 @@ async function check(label, engine, options, launch = {}) {
 
     await page.goto(origin + '/release-notes.html');
     await page.getByRole('heading', { name: 'Windows · Microsoft Store' }).waitFor();
+    const history = page.locator('.release-history');
+    if (await history.count()) {
+      await history.locator('summary').click();
+      await history.locator('h3').first().waitFor();
+    }
     assert.equal(await page.locator('.release-checksums code').count(), 4);
     await page.getByRole('link', { name: 'Checksums', exact: true }).click();
     assert.equal(new URL(page.url()).hash, '#checksums');
     await page.goto(origin + '/watch-party-guide.html#troubleshooting');
-    await page.getByText('The invite won’t open', { exact: true }).click();
-    assert(await page.getByText('Copy the full link into a browser', { exact: false }).isVisible());
+    const inviteHelp = page.locator('.guide-support summary').filter({ hasText: 'The invite won’t open' });
+    if (options.hasTouch) await inviteHelp.tap();
+    else await inviteHelp.click();
+    await page.getByText('Copy the full link into a browser', { exact: false }).waitFor();
     await page.getByRole('link', { name: 'tushyplee@gmail.com' }).waitFor();
     await page.getByRole('link', { name: 'Privacy policy' }).click();
     await page.getByRole('heading', { name: 'Privacy policy' }).waitFor();
+    await page.getByRole('navigation', { name: 'Privacy topics' })
+      .getByRole('link', { name: 'Voice and optional services' }).click();
+    assert.equal(new URL(page.url()).hash, '#services');
     for (const route of ['/', '/release-notes.html', '/watch-party-guide.html', '/privacy.html']) {
       await page.goto(origin + route);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow on ' + route);
