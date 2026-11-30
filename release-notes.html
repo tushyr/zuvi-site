@@ -29,22 +29,24 @@
       <a href="./#system-requirements">Back to system requirements</a>
     </header>
     <h1>Release notes <em>&amp; checksums</em></h1>
-    <p class="release-version">Zuvi 6.2.133 · <time datetime="2026-11-30">30 November 2026</time></p>
+    <p class="release-version">Zuvi 6.2.134 · <time datetime="2026-11-30">30 November 2026</time></p>
     <h2>macOS and Linux</h2>
     <ul>
-      <li>Type @ in room chat to find and mention a participant. The new avatars and GIF picker refinements are included.</li>
-      <li>The player has the desktop opening reveal, first-frame dissolve, and smoother picture-in-picture and chat transitions. This release also includes the latest mobile room, queue, and prepared-video improvements.</li>
-      <li>The Metered voice relay, TMDB movie info, and GIPHY search are set up in both editions.</li>
-      <li>Mac requires macOS 15 or later. Apple Silicon and Intel each have a DMG. The Mac installers are unnotarized.</li>
+      <li>Voice refreshes relay settings when it reconnects. Private Tailscale invites use HTTPS so guests can grant microphone access.</li>
+      <li>HDR10 and HLG videos are converted to SDR for compatible playback.</li>
+      <li>Removing a guest blocks that browser from rejoining the screening. Mentions work after opening punctuation.</li>
+      <li>Subtitle imports preserve dialogue and let you choose the text encoding for older files.</li>
+      <li>The desktop opening reveal runs on Mac and Linux. Automatic paused Movie Info stays off phones and portrait tablets. You can still open it from the Room menu.</li>
+      <li>Mac requires macOS 15 or later. Apple Silicon and Intel each have an unnotarized DMG.</li>
       <li>Linux x64 is available as an AppImage or a Debian and Ubuntu package.</li>
     </ul>
     <h2>SHA-256 checksums</h2>
     <p>Compare the hash of your downloaded installer with its checksum below.</p>
     <dl class="release-checksums">
-      <div><dt>Zuvi-mac-arm64.dmg</dt><dd><code>83bf5e60d0d26c0aaec326cf9b194c1244156f433c222dd416e8ff6eb1efc384</code></dd></div>
-      <div><dt>Zuvi-mac-x64.dmg</dt><dd><code>ebec7e21a7a600955ed498a30ca042f231bad9f8315cc5822dabe3db80d50ddd</code></dd></div>
-      <div><dt>Zuvi-linux-x64.AppImage</dt><dd><code>8e50aa4e480590b4d2dbd2c71e89c2b54ec1159663d233cf5d1c5a172072dcd9</code></dd></div>
-      <div><dt>Zuvi-linux-x64.deb</dt><dd><code>cb5f1162471b4e09842e6ab49e9f4883a894d25fd335997b3be4178147d7e2ba</code></dd></div>
+      <div><dt>Zuvi-mac-arm64.dmg</dt><dd><code>2ce788a135e5a4a396606ef0500d6323cd118e33679bf755b75ede5dd4f26269</code></dd></div>
+      <div><dt>Zuvi-mac-x64.dmg</dt><dd><code>c2899920147dad4155b2a9acf3ff6472a7842cfb292d10242151f1b8f58d733a</code></dd></div>
+      <div><dt>Zuvi-linux-x64.AppImage</dt><dd><code>5031402edc1a28f113e08413d5b5b93ac3670681f2a30cc01c1032e53084a707</code></dd></div>
+      <div><dt>Zuvi-linux-x64.deb</dt><dd><code>bf8979877d106a14c07de84d678b4e0bbbfb21b751c3240b552695395a459628</code></dd></div>
     </dl>
   </div>
 </main>
