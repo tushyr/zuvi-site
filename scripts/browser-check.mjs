@@ -35,7 +35,9 @@ async function check(label, engine, options, launch = {}) {
     assert(await footer.evaluate((element) =>
       element.getBoundingClientRect().top >= document.querySelector('#walkthrough').getBoundingClientRect().bottom - 1),
     'The footer should follow the walkthrough');
-    await footer.getByRole('link', { name: 'Zuvi home' }).click();
+    assert.deepEqual(await footer.getByRole('link').allTextContents(),
+      ['Watch party guide', 'Release notes', 'Privacy policy', 'Report a bug']);
+    await page.getByRole('link', { name: 'Zuvi home', exact: true }).click();
     await footer.waitFor({ state: 'hidden' });
     await page.goto(origin);
     if (engine === webkit) await page.getByRole('link', { name: 'Skip to Quick start' }).focus();
