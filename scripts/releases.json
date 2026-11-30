@@ -1,0 +1,47 @@
+{
+  "desktop": {
+    "tag": "v6.2.134-desktop",
+    "date": "2026-11-30",
+    "notes": [
+      "Voice refreshes relay settings on reconnect. Private Tailscale invites use HTTPS so guests can grant microphone access.",
+      "Zuvi converts HDR10 and HLG sources to SDR during preparation for compatible playback.",
+      "Removing a guest blocks that browser from rejoining. Mentions work after opening punctuation, and subtitle imports preserve dialogue and offer a text encoding choice.",
+      "The desktop opening reveal runs on Mac and Linux. Automatic paused Movie Info stays off phones and portrait tablets. It remains available from the Room menu."
+    ],
+    "assets": {
+      "Zuvi-mac-arm64.dmg": {
+        "bytes": 187653176,
+        "sha256": "2ce788a135e5a4a396606ef0500d6323cd118e33679bf755b75ede5dd4f26269"
+      },
+      "Zuvi-mac-x64.dmg": {
+        "bytes": 199654874,
+        "sha256": "c2899920147dad4155b2a9acf3ff6472a7842cfb292d10242151f1b8f58d733a"
+      },
+      "Zuvi-linux-x64.AppImage": {
+        "bytes": 276990086,
+        "sha256": "5031402edc1a28f113e08413d5b5b93ac3670681f2a30cc01c1032e53084a707"
+      },
+      "Zuvi-linux-x64.deb": {
+        "bytes": 320243700,
+        "sha256": "bf8979877d106a14c07de84d678b4e0bbbfb21b751c3240b552695395a459628"
+      }
+    }
+  },
+  "windows": [
+    {
+      "version": "6.2.134.0",
+      "notes": [
+        "HDR10 and HLG videos are converted to SDR during preparation for wider playback compatibility.",
+        "Voice refreshes relay settings when it reconnects. Private Tailscale invites use HTTPS for browser microphone access.",
+        "Subtitles preserve dialogue on import. Room chat recognizes mentions after opening punctuation, and removing a guest blocks that browser from rejoining.",
+        "The desktop opening reveal runs on Windows. Automatic paused Movie Info stays off phones and portrait tablets, and the Room menu still offers Movie Info."
+      ]
+    },
+    {
+      "version": "6.2.107.0",
+      "notes": [
+        "The Store edition appears as Zuvi in Start, includes sharper Windows icons, and offers GIF search in room chat."
+      ]
+    }
+  ]
+}

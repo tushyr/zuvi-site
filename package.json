@@ -1,0 +1,11 @@
+{
+  "name": "zuvi-site",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/releases.mjs && node scripts/check-links.mjs && node scripts/browser-check.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.65.1"
+  }
+}

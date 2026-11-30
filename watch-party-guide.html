@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=e8695b7d7a5a">
+  <link rel="stylesheet" href="style.css?v=3612814800cc">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Zuvi">
   <meta property="og:title" content="How to watch a video from your computer with friends online">
@@ -71,17 +71,43 @@
     </section>
     <h2>Join on a phone or tablet</h2>
     <p>Open the invite link in your phone or tablet’s browser. Only the host needs to install Zuvi. Guests can join from a browser on a phone, tablet, or computer.</p>
-    <h2>If the video buffers</h2>
-    <ul>
-      <li><strong>One viewer is buffering.</strong> Try a lower playback quality on that device and give playback a moment to catch up after jumping on the timeline.</li>
-      <li><strong>Several viewers are buffering.</strong> Check the host’s upload speed and pause other uploads on that connection. A lower quality may help the room keep up.</li>
-      <li><strong>Preparation is taking a while.</strong> Try Efficient quality or use the Preparation queue before the party.</li>
-    </ul>
+    <section class="guide-support" aria-labelledby="troubleshooting">
+      <h2 id="troubleshooting">Troubleshoot a screening</h2>
+      <details>
+        <summary>The invite won’t open</summary>
+        <ol>
+          <li>Ask the host to confirm that the screening is still open and that you have the latest invite.</li>
+          <li>Copy the full link into a browser outside the messaging app. If it still fails, note the exact browser error.</li>
+          <li>If nobody can join, the host can copy the current link again and try it on a phone using mobile data. If the link is private through Tailscale, check that the phone is connected to the same tailnet before testing it.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Video keeps buffering</summary>
+        <ol>
+          <li><strong>One viewer.</strong> Lower playback quality on that device and give it a moment after a timeline jump. If it keeps happening, try a steadier connection.</li>
+          <li><strong>Several viewers.</strong> Check the host’s upload speed and pause other uploads. Try a lower playback quality to see whether the room stabilizes.</li>
+          <li><strong>Slow preparation.</strong> Try Efficient quality or use the Preparation queue before the party.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Voice stays on Connecting</summary>
+        <ol>
+          <li>Check microphone permission for the room in your browser or Windows settings, then confirm the correct microphone is selected.</li>
+          <li>Leave and rejoin voice. If you recently switched networks or VPNs, reload the room invite first.</li>
+          <li>If it still fails, compare with a different connection such as mobile data. In your report, say which participants could hear each other and which could not.</li>
+        </ol>
+      </details>
+    </section>
+    <section aria-labelledby="report-bug">
+      <h2 id="report-bug">Report a bug</h2>
+      <p>Email <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report">tushyplee@gmail.com</a>. Include the Zuvi version, device and browser, what you expected, and what happened. For a room issue, say whether it affected the host, one guest, or every guest.</p>
+    </section>
     <h2>Where the video stays</h2>
     <p>When you host, the original video and any prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
     <div class="guide-links">
       <a href="./#download-details">Get Zuvi</a>
       <a href="release-notes.html">Release notes and checksums</a>
+      <a href="privacy.html">Privacy policy</a>
     </div>
   </article>
 </main>

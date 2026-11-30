@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=optional">
   <script src="device.js?v=5109996012ff"></script>
-  <link rel="stylesheet" href="style.css?v=e8695b7d7a5a">
-  <script src="story.js?v=7f468a07419f" defer></script>
+  <link rel="stylesheet" href="style.css?v=3612814800cc">
+  <script src="story.js?v=f808c917a0a1" defer></script>
   <script src="downloads.js?v=7c1de3b87bba" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi | Watch Party App for Your Own Videos">
@@ -73,6 +73,7 @@
 </head>
 <body>
 <div id="zuvi-midnight">
+<a class="skip-link" href="#quick-start">Skip to Quick start</a>
 <main>
   <header class="midnight-hero" id="midnight-top">
     <picture class="midnight-cover">
@@ -101,29 +102,25 @@
             </header>
             <p class="download-compatibility" hidden></p>
             <div class="download-platforms">
+              <!-- release:begin -->
               <section aria-labelledby="windows-downloads">
                 <h3 id="windows-downloads">Windows</h3>
-                <p>Windows 11 · x64</p>
-                <div class="download-options">
-                  <a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Microsoft Store</a>
-                </div>
+                <p>Windows 11 · x64 · 6.2.134.0</p>
+                <div class="download-options"><a data-platform="windows" href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Microsoft Store</a></div>
               </section>
               <section aria-labelledby="mac-downloads">
                 <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Mac install help</a></p>
-                <div class="download-options">
-                  <a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon</a>
-                  <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel</a>
-                </div>
+                <p>macOS 15+ · 6.2.134 · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Install help</a></p>
+                <div class="download-options"><a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-mac-arm64.dmg">Apple Silicon <span class="download-size">188 MB</span></a>
+                  <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-mac-x64.dmg">Intel <span class="download-size">200 MB</span></a></div>
               </section>
               <section aria-labelledby="linux-downloads">
                 <h3 id="linux-downloads">Linux</h3>
-                <p>x64 · <a href="watch-party-guide.html#install-linux">Linux install help</a></p>
-                <div class="download-options">
-                  <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a>
-                  <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb)</a>
-                </div>
+                <p>x64 · 6.2.134 · <a href="watch-party-guide.html#install-linux">Install help</a></p>
+                <div class="download-options"><a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-linux-x64.AppImage">AppImage <span class="download-size">277 MB</span></a>
+                  <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb) <span class="download-size">320 MB</span></a></div>
               </section>
+              <!-- release:end -->
             </div>
           </div>
         </details>
@@ -183,7 +180,19 @@
         <div class="screenshot-card"><img src="assets/synced-playback.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Zuvi’s synchronized playback interface with a video playing and its timeline visible"><a class="screenshot-zoom" href="assets/full/synced-playback.webp" aria-label="Enlarge screenshot. Zuvi’s synchronized playback interface with a video playing and its timeline visible" style="inset:27.778% 15.365% 2.870% 15.365%"></a></div>
       </figure>
       <div class="midnight-grid">
-        <figure data-reveal><div class="screenshot-card"><img src="assets/room-chat.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="A Zuvi watch party with the room chat open alongside the video"><a class="screenshot-zoom" href="assets/full/room-chat.webp" aria-label="Enlarge screenshot. A Zuvi watch party with the room chat open alongside the video" style="inset:22.130% 2.969% 19.444% 37.760%"></a></div><figcaption>Room chat and reactions</figcaption></figure>
+        <figure data-reveal>
+          <div class="chat-gallery-card">
+            <div class="chat-gallery-copy">
+              <strong>Watch the <em>brake lights.</em></strong>
+              <p>Share GIFs, photos, and reactions in room chat.</p>
+            </div>
+            <div class="screenshot-card">
+              <img src="assets/full/room-chat.webp" loading="lazy" decoding="async" width="1117" height="616" alt="A Zuvi watch party with room chat open beside the video">
+              <a class="screenshot-zoom" href="assets/full/room-chat.webp" aria-label="Enlarge screenshot of room chat" style="inset:0"></a>
+            </div>
+          </div>
+          <figcaption>Room chat and reactions</figcaption>
+        </figure>
         <figure data-reveal><div class="screenshot-card"><img src="assets/room-voice.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="The Zuvi room’s voice controls"><a class="screenshot-zoom" href="assets/full/room-voice.webp" aria-label="Enlarge screenshot. The Zuvi room’s voice controls" style="inset:19.907% 4.635% 16.667% 33.177%"></a></div><figcaption>Optional room voice</figcaption></figure>
       </div>
     </section>
@@ -233,6 +242,7 @@
         <dt>The microphone won’t connect</dt>
         <dd>Allow microphone access in your browser or system settings, check the selected input, then leave and rejoin voice.</dd>
       </dl>
+      <p><a href="watch-party-guide.html#troubleshooting">Troubleshoot an invite, playback, or voice</a></p>
     </details>
   </section>
   <section class="midnight-help" id="system-requirements" aria-labelledby="requirements-heading">
@@ -266,12 +276,12 @@
       <a href="#system-requirements">System requirements</a>
       <a href="watch-party-guide.html">Watch party guide</a>
       <a href="release-notes.html">Release notes</a>
-      <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
-      <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Report a bug</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="watch-party-guide.html#report-bug">Report a bug</a>
     </nav>
     <p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p>
   </footer>
   <dialog class="screenshot-viewer" aria-label="Enlarged screenshot"></dialog>
-</main>
+</div>
 </body>
 </html>

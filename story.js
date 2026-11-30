@@ -6,6 +6,7 @@
   const links = [...guide.querySelectorAll('nav a')];
   const indicator = guide.querySelector('.chapter-indicator');
   const home = hero.querySelector('.midnight-wordmark');
+  const skip = document.querySelector('.skip-link');
   const footerHome = document.querySelector('#site-footer a[href="#midnight-top"]');
   const reveals = [...document.querySelectorAll('#walkthrough [data-reveal]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,7 +25,7 @@
     scheduleUpdate();
   }
 
-  for (const link of [unlock, home, footerHome, ...links]) {
+  for (const link of [skip, unlock, home, footerHome, ...links]) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

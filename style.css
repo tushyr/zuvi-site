@@ -581,3 +581,44 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   }
   #zuvi-midnight:has(#walkthrough[hidden]) .midnight-hero { display: flex; flex: 1; }
 }
+
+#zuvi-midnight .skip-link {
+  position: fixed;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--soft-line);
+  border-radius: 6px;
+  background: var(--night);
+}
+#zuvi-midnight .skip-link:not(:focus) { clip-path: inset(50%); }
+#zuvi-midnight .chat-gallery-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  align-items: center;
+  gap: clamp(8px, 1.5vw, 20px);
+  aspect-ratio: 16 / 9;
+  padding: clamp(12px, 2vw, 28px);
+  border-radius: 6px;
+  background: #17251c;
+  color: #f1f4db;
+}
+#zuvi-midnight .chat-gallery-copy strong {
+  display: block;
+  font-size: clamp(.9rem, 2.1vw, 1.65rem);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+#zuvi-midnight .chat-gallery-copy em { color: #d2eaa6; }
+#zuvi-midnight .chat-gallery-copy p { margin-top: 7px; font-size: clamp(.75rem, 1.2vw, .875rem); line-height: 1.35; }
+#zuvi-midnight .chat-gallery-card img { border: 1px solid #f1f4db26; }
+#zuvi-midnight .download-size { color: var(--quiet); font-size: .8em; font-weight: 400; }
+#zuvi-midnight .download-options a { gap: .32em; flex-wrap: wrap; }
+#zuvi-midnight .release-jumps { padding-top: 0; justify-content: flex-start; flex-wrap: wrap; gap: 0 18px; margin-block: 12px 4px; }
+#zuvi-midnight .release-jumps a { display: inline-flex; align-items: center; min-height: 44px; }
+#zuvi-midnight .release-inner .release-label { color: var(--quiet); }
+#zuvi-midnight .release-inner section ul + p { margin-top: 12px; }
+#zuvi-midnight .guide-support details { padding-block: 10px; border-bottom: 1px solid var(--soft-line); }
+#zuvi-midnight .guide-support summary { cursor: pointer; min-height: 24px; font-weight: 600; }
+#zuvi-midnight .guide-support details ol { margin-bottom: 6px; }

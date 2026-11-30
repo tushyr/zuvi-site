@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { chromium, firefox, webkit, devices } from 'playwright';
+
+const root = new URL('../', import.meta.url);
+const types = { html: 'text/html', css: 'text/css', js: 'application/javascript', png: 'image/png', webp: 'image/webp' };
+const server = createServer(async (request, response) => {
+  const file = new URL(request.url, 'http://localhost').pathname.slice(1) || 'index.html';
+  const extension = file.split('.').at(-1);
+  try {
+    const content = await readFile(new URL('./' + file, root));
+    response.writeHead(200, { 'Content-Type': types[extension] || 'application/octet-stream' }).end(content);
+  } catch {
+    response.writeHead(404, { 'Content-Type': types.html }).end(await readFile(new URL('404.html', root)));
+  }
+});
+if (!process.env.ZUVI_TEST_ORIGIN) await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const origin = process.env.ZUVI_TEST_ORIGIN || 'http://127.0.0.1:' + server.address().port;
+const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+
+async function check(label, engine, options, launch = {}) {
+  const browser = await engine.launch(launch);
+  try {
+    const page = await browser.newPage({ ...options, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(origin);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+    if (engine === webkit) await page.getByRole('link', { name: 'Skip to Quick start' }).focus();
+    else await page.keyboard.press('Tab');
+    assert(await page.getByRole('link', { name: 'Skip to Quick start' }).evaluate((link) => document.activeElement === link));
+    await page.keyboard.press('Enter');
+    await page.getByRole('heading', { name: 'Quick start' }).waitFor();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'quick-start');
+    const opener = page.getByRole('link', { name: 'Choose your download' });
+    await opener.click();
+    const modal = page.getByRole('dialog', { name: 'Download Zuvi' });
+    await modal.waitFor();
+    assert.equal(await modal.locator('.download-size').count(), 4);
+    assert.equal(await modal.locator('a[href*="/latest/"]').count(), 0);
+    assert.equal(await modal.locator('a[href*="/releases/download/"]').count(), 4);
+    await page.addScriptTag({ path: axe });
+    assert.deepEqual(await page.evaluate(async () => (await axe.run()).violations.map((violation) => violation.id)), []);
+    await page.getByRole('button', { name: 'Close downloads' }).click();
+    await modal.waitFor({ state: 'hidden' });
+    assert(await opener.evaluate((link) => link === document.activeElement));
+    await page.locator('.chapter-guide a[href="#watch"]').click();
+    const zoom = page.getByRole('link', { name: 'Enlarge screenshot of room chat' });
+    await zoom.click();
+    await page.locator('.screenshot-viewer img').waitFor();
+    await page.getByRole('button', { name: 'Close screenshot' }).click();
+    await page.locator('.screenshot-viewer').waitFor({ state: 'hidden' });
+
+    await page.goto(origin + '/release-notes.html');
+    await page.getByRole('heading', { name: 'Windows · Microsoft Store' }).waitFor();
+    assert.equal(await page.locator('.release-checksums code').count(), 4);
+    await page.getByRole('link', { name: 'Checksums', exact: true }).click();
+    assert.equal(new URL(page.url()).hash, '#checksums');
+    await page.goto(origin + '/watch-party-guide.html#troubleshooting');
+    await page.getByText('The invite won’t open', { exact: true }).click();
+    assert(await page.getByText('Copy the full link into a browser', { exact: false }).isVisible());
+    await page.getByRole('link', { name: 'tushyplee@gmail.com' }).waitFor();
+    await page.getByRole('link', { name: 'Privacy policy' }).click();
+    await page.getByRole('heading', { name: 'Privacy policy' }).waitFor();
+    for (const route of ['/', '/release-notes.html', '/watch-party-guide.html', '/privacy.html']) {
+      await page.goto(origin + route);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Horizontal overflow on ' + route);
+    }
+    assert.deepEqual(errors, []);
+    console.log(label + ' passed');
+  } finally {
+    await browser.close();
+  }
+}
+try {
+  const localChromium = process.env.ZUVI_CHROMIUM ? { executablePath: process.env.ZUVI_CHROMIUM } : {};
+  const cases = [
+    ['Desktop Chromium', chromium, { viewport: { width: 1536, height: 735 } }, localChromium],
+    ['Narrow Android', chromium, { ...devices['Pixel 7'], viewport: { width: 320, height: 568 } }, localChromium],
+    ['Mobile WebKit', webkit, devices['iPhone 13']],
+    ['Landscape WebKit', webkit, devices['iPhone 13 landscape']],
+    ['Tablet WebKit', webkit, devices['iPad Mini']],
+  ];
+  if (process.env.CI) cases.push(['Desktop Firefox', firefox, { viewport: { width: 1280, height: 800 } }]);
+  await Promise.all(cases.map((test) => check(...test)));
+} finally {
+  server.close();
+}
