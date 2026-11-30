@@ -162,14 +162,39 @@ body { margin: 0; }
 #zuvi-midnight .midnight-compat { margin-top: 12px; color: var(--quiet); font-size: .875rem; }
 #zuvi-midnight .midnight-compat summary { width: fit-content; padding-block: 6px; cursor: pointer; }
 #zuvi-midnight .midnight-compat p { max-width: 45ch; margin-top: 6px; color: inherit; font-size: inherit; }
-#zuvi-midnight .midnight-help { padding-block: 28px; font-size: 1rem; }
+#zuvi-midnight .host-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 6vw, 80px);
+  padding-block: clamp(36px, 5vw, 64px);
+}
+#zuvi-midnight .midnight-help { font-size: 1rem; scroll-margin-top: 24px; }
+#zuvi-midnight .midnight-help h2 { font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.2; }
+#zuvi-midnight .setup-steps { margin-block: 20px 12px; padding-inline-start: 22px; }
+#zuvi-midnight .setup-steps li + li { margin-top: 8px; }
 #zuvi-midnight .midnight-help summary { width: fit-content; cursor: pointer; }
 #zuvi-midnight .midnight-help dt { font-weight: 700; }
-#zuvi-midnight .midnight-help dd { margin: 0 0 12px; color: var(--quiet); }
+#zuvi-midnight .midnight-help dd { margin: 0; color: var(--quiet); }
+#zuvi-midnight .troubleshooting dd { margin-bottom: 12px; }
+#zuvi-midnight .requirements-list { margin-block: 16px 12px; }
+#zuvi-midnight .requirements-list > div {
+  display: grid;
+  grid-template-columns: minmax(110px, .7fr) minmax(0, 2fr);
+  gap: 3px 14px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--soft-line);
+}
+#zuvi-midnight .guest-note { color: var(--quiet); }
+@media (max-width: 760px) {
+  #zuvi-midnight .host-guide { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 435px) {
+  #zuvi-midnight .requirements-list > div { grid-template-columns: minmax(0, 1fr); }
+}
 #zuvi-midnight .midnight-footer {
   display: grid;
-  gap: 12px;
-  padding-block: 24px max(22px, env(safe-area-inset-bottom));
+  gap: 2px;
+  padding-block: 10px max(13px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--soft-line);
   color: var(--quiet);
   font-size: .875rem;
@@ -272,8 +297,11 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
 }
 
 /* Keep swipes inside the page and hide the scrollbar while retaining scrolling. */
-html { overscroll-behavior: none; scrollbar-width: none; }
-html::-webkit-scrollbar { display: none; }
+html { overscroll-behavior: none; }
+@media (hover: none) and (pointer: coarse) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
 body { overscroll-behavior: none; }
 #zuvi-midnight .midnight-downloads[hidden] { display: none; }
 #zuvi-midnight .midnight-copy .mobile-download-note { display: none; }
@@ -539,3 +567,17 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 
 #zuvi-midnight .guide-install h3 { margin: 16px 0 4px; font-size: 1rem; }
 #zuvi-midnight .guide-install p { color: var(--quiet); }
+
+/* Fit the desktop landing view and its footer together when there is room. */
+@media (min-width: 761px) and (min-height: 650px) {
+  #zuvi-midnight:has(#walkthrough[hidden]) {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+  }
+  #zuvi-midnight:has(#walkthrough[hidden]) > main { display: flex; flex-direction: column; }
+  #zuvi-midnight:has(#walkthrough[hidden]) :is(.midnight-hero, .midnight-hero > .midnight-inner) {
+    min-height: 0;
+  }
+  #zuvi-midnight:has(#walkthrough[hidden]) .midnight-hero { display: flex; flex: 1; }
+}

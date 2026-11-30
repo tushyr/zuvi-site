@@ -6,6 +6,7 @@
   const links = [...guide.querySelectorAll('nav a')];
   const indicator = guide.querySelector('.chapter-indicator');
   const home = hero.querySelector('.midnight-wordmark');
+  const footerHome = document.querySelector('#site-footer a[href="#midnight-top"]');
   const reveals = [...document.querySelectorAll('#walkthrough [data-reveal]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let activeChapter = -1;
@@ -13,6 +14,7 @@
   let returningHome = false;
   const walkthrough = document.querySelector('#walkthrough');
   const unlock = hero.querySelector('.midnight-nav-link');
+  const walkthroughHashes = new Set([unlock.hash, '#quick-start', '#system-requirements', ...links.map(link => link.hash)]);
   unlock.setAttribute('aria-expanded', 'false');
 
   function revealWalkthrough() {
@@ -22,13 +24,13 @@
     scheduleUpdate();
   }
 
-  for (const link of [unlock, home, ...links]) {
+  for (const link of [unlock, home, footerHome, ...links]) {
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       const behavior = reducedMotion.matches ? 'instant' : 'smooth';
-      if (link === home) {
+      if (link.hash === home.hash) {
         returningHome = !walkthrough.hidden;
         home.focus({ preventScroll: true });
         window.scrollTo({ top: 0, behavior });
@@ -46,7 +48,7 @@
   function syncWalkthrough() {
     returningHome = false;
     const target = location.hash;
-    if (target === '#quick-start' || target === '#system-requirements' || target === unlock.hash || links.some(link => link.hash === target)) {
+    if (walkthroughHashes.has(target)) {
       revealWalkthrough();
       document.getElementById(target.slice(1)).scrollIntoView();
     } else {
@@ -56,10 +58,8 @@
     }
   }
 
-  window.addEventListener('popstate', syncWalkthrough);
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#system-requirements' || location.hash === '#quick-start') syncWalkthrough();
-  });
+  window.addEventListener('hashchange', syncWalkthrough);
+  // The document stays readable if this script fails to load.
   syncWalkthrough();
 
   if ('IntersectionObserver' in window) {
@@ -175,7 +175,7 @@
     link.addEventListener('click', async event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (viewer.open) return;
+      if (viewer.open || document.querySelector('.download-dialog[open]')) return;
       opener = link;
       const thumbnail = link.previousElementSibling;
       const width = Math.max(1, link.offsetWidth);

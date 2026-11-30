@@ -2,16 +2,24 @@
   const details = document.querySelector('#download-details');
   const summary = details.querySelector('summary');
   const buttons = document.querySelectorAll('[data-device-download]');
-  const { os, mobile, description: device, hints } = window.zuviDevice;
+  const { os = 'unknown', mobile = false, description: device, hints } = window.zuviDevice || {};
   const mac = os === 'mac';
   let opener;
+  let openedFromHash = false;
 
   const panel = details.querySelector('.download-panel');
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal === 'function') {
     dialog.className = 'download-dialog';
     dialog.setAttribute('aria-labelledby', 'download-title');
-    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      if (openedFromHash && location.hash === '#download-details') {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      openedFromHash = false;
+      opener?.focus({ preventScroll: true });
+    });
     document.querySelector('#zuvi-midnight').append(dialog);
     dialog.append(panel);
     panel.querySelector('.download-dismiss').hidden = false;
@@ -54,6 +62,7 @@
     opener = trigger;
     const target = panel.querySelector(chooseMac ? '#mac-downloads' : '#download-title');
     if (dialog.isConnected) {
+      if (document.querySelector('.screenshot-viewer[open]')) return;
       if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     } else {
@@ -99,10 +108,16 @@
       showDownloads(button, mac && button.hasAttribute('data-device-download'));
     });
   }
-  if (location.hash === '#download-details') showDownloads();
-  addEventListener('hashchange', () => {
-    if (location.hash === '#download-details') showDownloads();
-  });
+  function syncDownloadHash() {
+    if (location.hash === '#download-details') {
+      openedFromHash = true;
+      showDownloads();
+    } else if (openedFromHash && dialog.open) {
+      dialog.close();
+    }
+  }
+  syncDownloadHash();
+  addEventListener('hashchange', syncDownloadHash);
 
   if (mobile || os === 'chromeos' || os === 'unknown') return;
 

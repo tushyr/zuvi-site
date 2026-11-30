@@ -12,10 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=optional">
   <script src="device.js?v=5109996012ff"></script>
-  <link rel="stylesheet" href="style.css?v=6de45156cdae">
-  <script src="story.js?v=1dc2ee6d2728" defer></script>
-  <script src="downloads.js?v=1ae0d6c4456d" defer></script>
-  <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
+  <link rel="stylesheet" href="style.css?v=e8695b7d7a5a">
+  <script src="story.js?v=7f468a07419f" defer></script>
+  <script src="downloads.js?v=7c1de3b87bba" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi | Watch Party App for Your Own Videos">
   <meta property="og:description" content="Host a watch party from a video on your computer. Friends join in a browser and watch in sync with chat and optional voice. Free for Windows, macOS, and Linux.">
@@ -132,7 +131,7 @@
     </div>
   </header>
 
-  <div id="walkthrough" hidden>
+  <div id="walkthrough">
   <section class="midnight-gallery" id="midnight-gallery" aria-label="How Zuvi works" tabindex="-1">
     <div class="chapter-guide">
       <div class="chapter-guide-inner">
@@ -215,13 +214,14 @@
     </div>
   </section>
 
-  <section class="midnight-help midnight-inner" id="quick-start" aria-labelledby="quick-start-heading">
-    <h2 id="quick-start-heading" data-reveal>Quick start</h2>
-    <ol>
-      <li><span data-device-copy="install">Download and install Zuvi on the computer with the video.</span></li>
-      <li>Open Zuvi and choose a video from your <span data-device-copy="name">computer</span>.</li>
-      <li>Select <strong>Prepare screening</strong> or <strong>Open screening</strong> and keep Zuvi open.</li>
-      <li>Copy the invite link and send it to your friends. They open it in their browser.</li>
+  <div class="host-guide midnight-inner">
+  <section class="midnight-help" id="quick-start" aria-labelledby="quick-start-heading">
+    <h2 id="quick-start-heading">Quick start</h2>
+    <ol class="setup-steps">
+      <li><strong>Install Zuvi.</strong> <a href="#download-details" data-open-downloads>Choose your download</a>.</li>
+      <li><strong>Choose a video.</strong> Open a file from your <span data-device-copy="name">computer</span>.</li>
+      <li><strong>Open a screening.</strong> Prepare the video if prompted, then keep Zuvi open.</li>
+      <li><strong>Share the invite.</strong> Friends open it in their browser.</li>
     </ol>
     <details class="troubleshooting">
       <summary>Troubleshooting</summary>
@@ -235,30 +235,39 @@
       </dl>
     </details>
   </section>
-  <section class="midnight-help midnight-inner" id="system-requirements" aria-labelledby="requirements-heading">
-    <h2 id="requirements-heading" data-reveal>System requirements</h2>
-    <dl>
-      <dt>Host on</dt>
-      <dd data-device-copy="support">Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64. Linux builds were tested on Ubuntu and Xubuntu 24.04.</dd>
-      <dt>Recommended</dt>
-      <dd><span data-device-copy="recommended">8 GB RAM for typical 1080p hosting. On a PC, a mid-range CPU such as an AMD Ryzen 5 5600G or Intel Core i5-12400 is a practical starting point.</span> Allow about 15 GB of free space for a prepared movie, in addition to the source file. Preparation time and space depend on the video and quality setting.</dd>
-      <dt>Upload speed</dt>
-      <dd>Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</dd>
-      <dt>Guests</dt>
-      <dd>Join in your browser.</dd>
+  <section class="midnight-help" id="system-requirements" aria-labelledby="requirements-heading">
+    <h2 id="requirements-heading">System requirements</h2>
+    <dl class="requirements-list">
+      <div>
+        <dt>Host on</dt>
+        <dd data-device-copy="support">Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64.</dd>
+      </div>
+      <div>
+        <dt>Memory and processor</dt>
+        <dd data-device-copy="recommended">For typical 1080p hosting, aim for 8 GB RAM and a mid-range processor such as a Ryzen 5 5600G or Core i5-12400 on a PC, or an Apple M1 or newer on Apple Silicon.</dd>
+      </div>
+      <div>
+        <dt>Free storage</dt>
+        <dd>Allow about 15 GB for a prepared movie in addition to the original file.</dd>
+      </div>
+      <div>
+        <dt>Host upload</dt>
+        <dd>Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</dd>
+      </div>
     </dl>
+    <p class="guest-note">Guests join in their browser.</p>
   </section>
+  </div>
   </div>
 </main>
   <footer class="midnight-footer midnight-inner" id="site-footer">
-    <p>When you host, the original video and prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
     <nav aria-label="Helpful links">
-      <a href="#download-details" data-open-downloads>Downloads</a>
+      <a href="#midnight-top">Zuvi home</a>
       <a href="#system-requirements">System requirements</a>
       <a href="watch-party-guide.html">Watch party guide</a>
-      <a href="release-notes.html">Release notes and checksums</a>
+      <a href="release-notes.html">Release notes</a>
       <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
-      <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
+      <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Report a bug</a>
     </nav>
     <p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p>
   </footer>
