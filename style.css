@@ -8,6 +8,8 @@
     --moon: #c5e5ef;
     --ink: #241524;
     --soft-line: #e8cdd641;
+    --content-gutter: clamp(22px, 5vw, 72px);
+    --content-width: 1036px;
     overflow: clip;
     background: var(--night);
     color: var(--paper);
@@ -38,7 +40,7 @@
     transform-origin: 40% 33%;
     mix-blend-mode: screen;
   }
-  #zuvi-midnight .midnight-inner { width: min(100%, 1180px); margin-inline: auto; padding-inline: clamp(22px,6.1%,72px); }
+  #zuvi-midnight .midnight-inner { width: min(calc(100% - 2 * var(--content-gutter)), var(--content-width)); margin-inline: auto; }
   #zuvi-midnight nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 23px; }
   #zuvi-midnight .midnight-wordmark { display: inline-flex; align-items: center; gap: 9px; font: 700 32px/1 'DM Sans',system-ui,sans-serif; letter-spacing: -.065em; text-decoration: none; }
   #zuvi-midnight .midnight-copy em { color: var(--amber); }
@@ -67,7 +69,7 @@
     background: #1e1122; border-block: 1px solid #e4c1d329;
   }
   #zuvi-midnight .chapter-guide-inner {
-    width: min(100%, 1180px); margin-inline: auto; padding-inline: clamp(16px,6.1%,72px);
+    width: min(calc(100% - 2 * var(--content-gutter)), var(--content-width)); margin-inline: auto;
     display: flex; align-items: center;
   }
   #zuvi-midnight .chapter-guide nav { padding: 0; width: 100%; justify-content: flex-start; gap: clamp(4px,2vw,24px); }
@@ -77,13 +79,14 @@
   }
   #zuvi-midnight .chapter-guide a[aria-current="location"] { color: var(--amber); box-shadow: inset 0 -2px var(--amber); }
   #zuvi-midnight .chapter-progress {
-    position: absolute; height: 1px; bottom: 0; left: 0; right: 0; transform-origin: left;
-    background: var(--amber); transform: scaleX(var(--reading-progress,0)); pointer-events: none;
+    position: absolute; height: 1px; top: 0; left: 0; right: 0; transform-origin: left;
+    background: #ffd08580; transform: scaleX(var(--reading-progress,0)); pointer-events: none;
   }
   #zuvi-midnight .story-chapter {
 
-    position: relative; scroll-margin-top: 68px; width: min(100%,1180px); margin-inline: auto;
-    padding: clamp(56px,10vw,118px) clamp(22px,6.1%,72px);
+    position: relative; scroll-margin-top: 68px;
+    padding-block: clamp(44px, 6vw, 84px);
+    padding-inline: max(var(--content-gutter), calc((100% - var(--content-width)) / 2));
     display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: clamp(14px,2.4vw,28px); row-gap: 26px;
     border-bottom: 1px solid #e8cdd61d; align-items: center;
   }
@@ -95,9 +98,9 @@
   #zuvi-midnight .chapter-heading h2 + p { margin-top: 17px; color: var(--quiet); font-size: 1rem; max-width: 34ch; }
   #zuvi-midnight .story-lead { grid-column: 5 / -1; }
   #zuvi-midnight .chapter-invite { background: linear-gradient(145deg,#211121 35%,#311927 100%); }
-  #zuvi-midnight .chapter-invite .story-lead { grid-column: 1 / 9; grid-row: 1; }
-  #zuvi-midnight .chapter-invite .chapter-heading { grid-column: 9 / -1; grid-row: 1; }
-  #zuvi-midnight .story-inset { grid-column: 7 / -1; }
+  #zuvi-midnight .chapter-invite .story-lead { grid-column: 1 / 8; grid-row: 1 / 3; }
+  #zuvi-midnight .chapter-invite .chapter-heading { grid-column: 8 / -1; grid-row: 1; align-self: end; }
+  #zuvi-midnight .story-inset { grid-column: 8 / -1; grid-row: 2; align-self: start; }
   #zuvi-midnight .chapter-watch { background: radial-gradient(ellipse at 38% 44%,#26304080 2%,transparent 65%); }
   #zuvi-midnight .chapter-watch .chapter-heading { grid-column: 3 / 11; text-align: center; }
   #zuvi-midnight .chapter-watch .chapter-heading h2 + p { max-width: 46ch; margin-inline: auto; }
@@ -105,7 +108,7 @@
   #zuvi-midnight .midnight-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,2vw,24px); }
   #zuvi-midnight .chapter-personal { background: linear-gradient(152deg,#24152b,transparent 82%); }
   #zuvi-midnight .compact-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #zuvi-midnight .midnight-closing { background: linear-gradient(95deg,#281528,#1c1729); padding-block: clamp(46px,7vw,78px); }
+  #zuvi-midnight .midnight-closing { background: linear-gradient(95deg,#281528,#1c1729); padding-block: clamp(36px, 5vw, 62px); }
   #zuvi-midnight .motion-ready [data-reveal] { opacity: .20; translate: 0 22px; }
   #zuvi-midnight .motion-ready figure[data-reveal] { filter: saturate(.72); }
   #zuvi-midnight .motion-ready .story-lead[data-reveal] {
@@ -134,6 +137,13 @@
     #zuvi-midnight .chapter-watch .chapter-heading h2 + p { margin-inline: 0; }
     #zuvi-midnight .compact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   }
+  @media (max-width: 760px) {
+    #zuvi-midnight .story-chapter { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+    #zuvi-midnight .story-chapter :is(.chapter-heading,.story-lead,.story-inset,.midnight-grid) {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
   @media (max-width: 435px) {
     #zuvi-midnight .midnight-downloads { display: grid; grid-template-columns: 1fr; max-width: 345px; }
     #zuvi-midnight .midnight-grid { grid-template-columns: 1fr; gap: 17px; }
@@ -156,11 +166,20 @@ body { margin: 0; }
 #zuvi-midnight .midnight-help summary { width: fit-content; cursor: pointer; }
 #zuvi-midnight .midnight-help dt { font-weight: 700; }
 #zuvi-midnight .midnight-help dd { margin: 0 0 12px; color: var(--quiet); }
-#zuvi-midnight .midnight-footer > p { flex-basis: 100%; margin-bottom: 6px; }
 #zuvi-midnight .midnight-footer {
-  display: flex; align-items: baseline; gap: 2px 12px; flex-wrap: wrap;
-  padding-block: 18px; color: var(--quiet); font-size: .8125rem;
+  display: grid;
+  gap: 12px;
+  padding-block: 24px max(22px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--soft-line);
+  color: var(--quiet);
+  font-size: .875rem;
 }
+#zuvi-midnight .midnight-footer nav { padding-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 2px 20px; }
+#zuvi-midnight .midnight-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+#zuvi-midnight .footer-legal { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8125rem; }
+#zuvi-midnight .midnight-closing > .midnight-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+#zuvi-midnight .midnight-closing h2 { font-size: clamp(36px, 5vw, 60px); }
+#zuvi-midnight .midnight-closing .midnight-downloads { margin-top: 0; }
 #zuvi-midnight :is(a, summary):focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 
 
@@ -222,6 +241,28 @@ html:has(.screenshot-viewer[open]) { overflow: hidden; }
   background-repeat: no-repeat;
   box-shadow: 0 24px 34px #0009;
 }
+#zuvi-midnight .screenshot-dismiss {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--soft-line);
+  border-radius: 50%;
+  background: #180e1b;
+  color: var(--paper);
+  font: 400 1.5rem/1 system-ui;
+  cursor: pointer;
+}
+#zuvi-midnight .screenshot-dismiss:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+#zuvi-midnight .screenshot-frame .screenshot-status {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8px 12px;
+  background: #180e1b;
+  color: var(--paper);
+  font-size: .875rem;
+}
 #zuvi-midnight .screenshot-frame img {
   position: absolute;
   inset: 0;
@@ -235,14 +276,16 @@ html { overscroll-behavior: none; scrollbar-width: none; }
 html::-webkit-scrollbar { display: none; }
 body { overscroll-behavior: none; }
 #zuvi-midnight .midnight-downloads[hidden] { display: none; }
-#zuvi-midnight .midnight-copy .mobile-download-note {
+#zuvi-midnight .midnight-copy .mobile-download-note { display: none; }
+html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-copy .mobile-download-note {
+  display: block;
   max-width: 38ch;
   margin-top: 18px;
   color: var(--quiet);
   font-size: 1rem;
 }
 #zuvi-midnight .mobile-download-note strong { color: var(--paper); }
-#zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat summary {
+html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-compat summary {
   display: flex;
   align-items: center;
   min-height: 48px;
@@ -254,7 +297,7 @@ body { overscroll-behavior: none; }
   font-weight: 700;
   list-style: none;
 }
-#zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat summary::-webkit-details-marker { display: none; }
+html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-compat summary::-webkit-details-marker { display: none; }
 #zuvi-midnight #mac-downloads:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
 @media (max-width: 615px) {
   #zuvi-midnight .midnight-hero, #zuvi-midnight .midnight-hero > .midnight-inner { min-height: 100dvh; }
@@ -283,7 +326,16 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 }
 #zuvi-midnight .download-dialog::-webkit-scrollbar { display: none; }
 #zuvi-midnight .download-dialog::backdrop { background: #0d0713a8; }
-#zuvi-midnight .download-panel { padding: clamp(16px, 4vw, 28px); }
+#zuvi-midnight .download-panel { --panel-gutter: clamp(16px, 4vw, 28px); padding: var(--panel-gutter); }
+#zuvi-midnight .download-dialog .download-panel { padding-top: 0; }
+#zuvi-midnight .download-dialog .download-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-block: 12px 8px;
+  background: #1e1421;
+}
+#zuvi-midnight .download-panel .download-compatibility { color: var(--amber); margin-block: 0 10px; }
 #zuvi-midnight .midnight-compat .download-panel {
   margin-top: 8px;
   border: 1px solid var(--soft-line);
@@ -377,6 +429,27 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   opacity: 0;
 }
 #zuvi-midnight .screenshot-zoom:is(:focus-visible, :active)::after { opacity: 1; }
+#zuvi-midnight .screenshot-zoom::before {
+  position: absolute;
+  z-index: 1;
+  bottom: 5px;
+  right: 5px;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--soft-line);
+  border-radius: 50%;
+  color: var(--paper);
+  background: var(--night);
+  content: '⤢' / '';
+  display: grid;
+  place-items: center;
+  font: 18px/1 system-ui;
+  opacity: 0;
+}
+#zuvi-midnight .screenshot-zoom:is(:hover, :focus-visible)::before { opacity: 1; }
+@media (hover: none) {
+  #zuvi-midnight .screenshot-zoom::before { opacity: 1; }
+}
 #zuvi-midnight :is(.midnight-wordmark,.midnight-nav-link,.midnight-download,.midnight-compat > summary,
   .download-options a,.download-dismiss button,.chapter-guide a,.troubleshooting summary):active {
   filter: brightness(.9);
@@ -406,7 +479,7 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   #zuvi-midnight .download-dismiss button:hover { color: var(--paper); background: #e8cdd619; }
   #zuvi-midnight .screenshot-zoom:hover::after { opacity: 1; }
   #zuvi-midnight :is(.midnight-nav-link,.midnight-compat > summary,.chapter-guide a,.troubleshooting summary):hover { color: var(--amber); }
-  #zuvi-midnight .mobile-download-note:not([hidden]) ~ .midnight-compat > summary:hover { color: var(--ink); filter: brightness(1.08); }
+  html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-compat > summary:hover { color: var(--ink); filter: brightness(1.08); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #zuvi-midnight .midnight-copy > :is(h1,p,.midnight-downloads,.midnight-compat) { animation: site-reveal 460ms cubic-bezier(.2,.75,.25,1) backwards; }
@@ -445,15 +518,15 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 
 #zuvi-midnight.release-page { min-height: 100svh; font-size: 1rem; }
 #zuvi-midnight .release-inner { width: min(100%, 760px); margin-inline: auto; padding: 20px clamp(16px, 5vw, 44px) 54px; }
-#zuvi-midnight .release-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(40px, 8vw, 76px); }
+#zuvi-midnight .release-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(25px, 5vw, 48px); }
 #zuvi-midnight .release-header > a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: var(--quiet); }
-#zuvi-midnight .release-inner h1 { font-size: clamp(2.35rem, 7vw, 4.5rem); line-height: 1.05; text-wrap: balance; }
+#zuvi-midnight .release-inner h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.08; text-wrap: balance; }
 #zuvi-midnight .release-inner em { color: var(--amber); }
-#zuvi-midnight .release-version { margin-top: 14px; color: var(--quiet); }
+#zuvi-midnight .release-inner .release-version { margin-top: 18px; color: var(--quiet); }
 #zuvi-midnight .release-inner h2 { margin: 34px 0 8px; font-size: 1.2rem; }
-#zuvi-midnight .release-inner ul { padding-inline-start: 20px; }
+#zuvi-midnight .release-inner :is(ul, ol) { padding-inline-start: 24px; margin-block: 12px 0; }
 #zuvi-midnight .release-inner li + li { margin-top: 8px; }
-#zuvi-midnight .release-checksums { margin: 20px 0 0; }
+#zuvi-midnight .release-checksums { margin: 20px 0 0; border-bottom: 1px solid var(--soft-line); }
 #zuvi-midnight .release-checksums div { padding-block: 12px; border-top: 1px solid var(--soft-line); }
 #zuvi-midnight .release-checksums dt { font-weight: 700; overflow-wrap: anywhere; }
 #zuvi-midnight .release-checksums dd { margin: 4px 0 0; overflow-wrap: anywhere; color: var(--quiet); }
@@ -462,5 +535,7 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 #zuvi-midnight .watch-guide h2 { scroll-margin-top: 16px; }
 #zuvi-midnight .watch-guide .guide-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 28px; }
 #zuvi-midnight .watch-guide .guide-links a { display: inline-flex; align-items: center; min-height: 44px; }
-#zuvi-midnight .watch-guide ol { padding-inline-start: 24px; }
 #zuvi-midnight .watch-guide .guide-intro { max-width: 62ch; margin-top: 18px; color: var(--quiet); }
+
+#zuvi-midnight .guide-install h3 { margin: 16px 0 4px; font-size: 1rem; }
+#zuvi-midnight .guide-install p { color: var(--quiet); }

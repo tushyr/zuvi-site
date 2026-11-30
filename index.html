@@ -10,11 +10,11 @@
   <link rel="canonical" href="https://getzuvi.in/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=d5ba34a859f7">
-  <script src="story.js?v=7afa17756ed6" defer></script>
-  <script src="device.js?v=d1b9fbde8fb0" defer></script>
-  <script src="downloads.js?v=2255658aff96" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=optional">
+  <script src="device.js?v=5109996012ff"></script>
+  <link rel="stylesheet" href="style.css?v=6de45156cdae">
+  <script src="story.js?v=1dc2ee6d2728" defer></script>
+  <script src="downloads.js?v=1ae0d6c4456d" defer></script>
   <noscript><style>#walkthrough[hidden] { display: block; }</style></noscript>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi | Watch Party App for Your Own Videos">
@@ -88,10 +88,10 @@
       <div class="midnight-copy">
         <h1>Got a movie<br>on your <em><span data-device-copy="name">computer</span>?</em></h1>
         <p>Host a watch party from a video on your <span data-device-copy="name">computer</span>. Friends join in their browser and watch in sync.</p>
-        <div class="midnight-downloads" aria-label="Download Zuvi">
+        <div class="midnight-downloads" aria-label="Download Zuvi" hidden>
           <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
         </div>
-        <p id="mobile-download-note" class="mobile-download-note" hidden><strong>Zuvi is a desktop app.</strong> You can join on your phone with an invite link.</p>
+        <p id="mobile-download-note" class="mobile-download-note"><strong>Zuvi is a desktop app.</strong> You can join on your phone with an invite link.</p>
         <details class="midnight-compat" id="download-details">
           <summary>All downloads</summary>
           <div class="download-panel">
@@ -99,6 +99,7 @@
               <h2 id="download-title" tabindex="-1">Download Zuvi</h2>
               <form method="dialog" class="download-dismiss" hidden><button aria-label="Close downloads">×</button></form>
             </header>
+            <p class="download-compatibility" hidden></p>
             <div class="download-platforms">
               <section aria-labelledby="windows-downloads">
                 <h3 id="windows-downloads">Windows</h3>
@@ -109,7 +110,7 @@
               </section>
               <section aria-labelledby="mac-downloads">
                 <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · Unnotarized DMGs</p>
+                <p>macOS 15+ · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Mac install help</a></p>
                 <div class="download-options">
                   <a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-arm64.dmg">Apple Silicon</a>
                   <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-mac-x64.dmg">Intel</a>
@@ -117,7 +118,7 @@
               </section>
               <section aria-labelledby="linux-downloads">
                 <h3 id="linux-downloads">Linux</h3>
-                <p>x64</p>
+                <p>x64 · <a href="watch-party-guide.html#install-linux">Linux install help</a></p>
                 <div class="download-options">
                   <a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.AppImage">AppImage</a>
                   <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/latest/download/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb)</a>
@@ -246,18 +247,19 @@
       <dd>Join in your browser.</dd>
     </dl>
   </section>
-  <footer class="midnight-footer midnight-inner">
-    <p>When you host, the original video and prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
-    <p>
-      <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
-      · <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
-      · <a href="watch-party-guide.html">Watch party guide</a>
-      · <a href="release-notes.html">Release notes and checksums</a>
-    </p>
-    <span>Zuvi<sup>™</sup></span>
-    <span>© 2026 Zuvi. All rights reserved.</span>
-  </footer>
   </div>
+  <footer class="midnight-footer midnight-inner" id="site-footer" role="contentinfo">
+    <p>When you host, the original video and prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
+    <nav aria-label="Helpful links">
+      <a href="#download-details" data-open-downloads>Downloads</a>
+      <a href="#system-requirements">System requirements</a>
+      <a href="watch-party-guide.html">Watch party guide</a>
+      <a href="release-notes.html">Release notes and checksums</a>
+      <a href="https://cdn.storeedgefd.dsx.mp.microsoft.com/eus2/privacy-policy-storage/97484110/00013757943273832466/1152921505702514535/privacy_policy_1eb0c384-0061-4361-9bb1-a793ca160ac9.txt">Privacy policy</a>
+      <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report&amp;body=Zuvi%20version%20and%20OS%3A%0AWhat%20happened%3A%0ASteps%20to%20reproduce%3A">Support / report a bug</a>
+    </nav>
+    <p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p>
+  </footer>
   <dialog class="screenshot-viewer" aria-label="Enlarged screenshot"></dialog>
 </main>
 </body>

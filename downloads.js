@@ -4,12 +4,14 @@
   const buttons = document.querySelectorAll('[data-device-download]');
   const { os, mobile, description: device, hints } = window.zuviDevice;
   const mac = os === 'mac';
+  let opener;
 
   const panel = details.querySelector('.download-panel');
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal === 'function') {
     dialog.className = 'download-dialog';
     dialog.setAttribute('aria-labelledby', 'download-title');
+    dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
     document.querySelector('#zuvi-midnight').append(dialog);
     dialog.append(panel);
     panel.querySelector('.download-dismiss').hidden = false;
@@ -17,7 +19,7 @@
     summary.setAttribute('aria-haspopup', 'dialog');
     summary.addEventListener('click', event => {
       event.preventDefault();
-      showDownloads();
+      showDownloads(summary);
     });
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     function dismissDownloads() {
@@ -48,10 +50,11 @@
     }
   }
 
-  function showDownloads(chooseMac = false) {
+  function showDownloads(trigger = summary, chooseMac = false) {
+    opener = trigger;
     const target = panel.querySelector(chooseMac ? '#mac-downloads' : '#download-title');
     if (dialog.isConnected) {
-      dialog.showModal();
+      if (!dialog.open) dialog.showModal();
       dialog.scrollTop = 0;
     } else {
       details.open = true;
@@ -61,9 +64,6 @@
   }
 
   if (mobile) {
-    document.querySelector('#mobile-download-note').hidden = false;
-    document.querySelector('.midnight-copy .midnight-downloads').hidden = true;
-
     // Some iOS browsers still bounce the document at its edges.
     if (/iPhone|iPad|iPod|Mac/i.test(device)) {
       let previousTouch;
@@ -92,14 +92,19 @@
     }
   }
 
-  for (const button of buttons) {
+  for (const button of [...buttons, ...document.querySelectorAll('[data-open-downloads]')]) {
     button.addEventListener('click', event => {
-      if (button.hash !== '#download-details') return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || button.hash !== '#download-details') return;
       event.preventDefault();
-      showDownloads(mac);
+      showDownloads(button, mac && button.hasAttribute('data-device-download'));
     });
   }
-  if (mobile || os === 'chromeos') return;
+  if (location.hash === '#download-details') showDownloads();
+  addEventListener('hashchange', () => {
+    if (location.hash === '#download-details') showDownloads();
+  });
+
+  if (mobile || os === 'chromeos' || os === 'unknown') return;
 
   let target;
   let label;
@@ -124,11 +129,17 @@
         target === 'mac-x64' ? 'Download for Mac · Intel' : 'Choose your Mac chip';
     } else {
       target = x64 ? 'linux' : undefined;
-      label = x64 ? 'Download for Linux · x64' : 'See Linux downloads';
+      label = x64 ? 'Download for Linux · x64' : undefined;
+      if (arm) {
+        const notice = panel.querySelector('.download-compatibility');
+        notice.textContent = 'This device uses ARM. Zuvi for Linux currently requires an x64 PC.';
+        notice.hidden = false;
+      }
     }
   }
   if (!label) return;
   for (const button of buttons) {
+    button.parentElement.hidden = false;
     button.textContent = label;
     if (target) button.href = panel.querySelector('[data-platform="' + target + '"]').href;
     if (target === 'linux') button.classList.replace('mac', 'linux');

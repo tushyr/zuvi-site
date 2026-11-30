@@ -18,6 +18,7 @@
   const os = mobile ? 'mobile' : /CrOS|Chrome OS/i.test(description) ? 'chromeos' :
     indicatedOS === 'unknown' ? desktopOS(agent) : indicatedOS;
 
+  document.documentElement.dataset.zuviOs = os;
   window.zuviDevice = { os, mobile, description, hints };
 
   const pc = {
@@ -44,8 +45,16 @@
   }[os];
   if (!copy) return;
 
-  for (const element of document.querySelectorAll('[data-device-copy]')) {
-    const value = copy[element.dataset.deviceCopy];
-    if (value) element.textContent = value;
+  function personalizeCopy() {
+    for (const element of document.querySelectorAll('[data-device-copy]')) {
+      const value = copy[element.dataset.deviceCopy];
+      if (value) element.textContent = value;
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', personalizeCopy, { once: true });
+  } else {
+    personalizeCopy();
   }
 })();

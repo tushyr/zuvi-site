@@ -57,6 +57,9 @@
   }
 
   window.addEventListener('popstate', syncWalkthrough);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#system-requirements' || location.hash === '#quick-start') syncWalkthrough();
+  });
   syncWalkthrough();
 
   if ('IntersectionObserver' in window) {
@@ -190,8 +193,20 @@
       const image = new Image();
       image.alt = thumbnail.alt;
       image.src = link.href;
-      viewer.replaceChildren(frame);
+      const status = document.createElement('p');
+      status.className = 'screenshot-status';
+      status.setAttribute('role', 'status');
+      status.textContent = 'Loading screenshot…';
+      const dismiss = document.createElement('button');
+      dismiss.type = 'button';
+      dismiss.className = 'screenshot-dismiss';
+      dismiss.setAttribute('aria-label', 'Close screenshot');
+      dismiss.textContent = '×';
+      dismiss.addEventListener('click', closePreview);
+      frame.append(status);
+      viewer.replaceChildren(frame, dismiss);
       viewer.showModal();
+      dismiss.focus({ preventScroll: true });
 
       if (!reducedMotion.matches && typeof frame.animate === 'function') {
         opening = frame.animate([
@@ -202,9 +217,13 @@
       try {
         await image.decode();
       } catch {
+        status.textContent = 'Couldn’t load the full screenshot.';
         return;
       }
-      if (viewer.open && frame.isConnected && !closing) frame.append(image);
+      if (viewer.open && frame.isConnected && !closing) {
+        status.remove();
+        frame.append(image);
+      }
     });
   }
   viewer.addEventListener('click', event => {
