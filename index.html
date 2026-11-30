@@ -21,6 +21,8 @@
   <meta property="og:description" content="Host a watch party from a video on your computer. Friends join in a browser and watch in sync with chat and optional voice. Free for Windows, macOS, and Linux.">
   <meta property="og:url" content="https://getzuvi.in/">
   <meta property="og:image" content="https://getzuvi.in/assets/midnight-projection-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
   <meta property="og:image:alt" content="Midnight Projection, with a movie projector shining between buildings under a full moon">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:site_name" content="Zuvi">
@@ -33,11 +35,21 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://getzuvi.in/#publisher",
+        "name": "Zuvi",
+        "url": "https://getzuvi.in/",
+        "logo": "https://getzuvi.in/assets/zuvi.png"
+      },
+      {
         "@type": "WebSite",
         "@id": "https://getzuvi.in/#website",
         "name": "Zuvi",
         "url": "https://getzuvi.in/",
-        "inLanguage": "en"
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://getzuvi.in/#publisher"
+        }
       },
       {
         "@type": "SoftwareApplication",
@@ -48,7 +60,13 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 11, macOS 15 or later, Linux x64",
         "description": "Host a watch party from a video on your computer. Friends join in a browser and watch in sync with chat and optional voice.",
-        "offers": { "@type": "Offer", "price": 0 }
+        "offers": {
+          "@type": "Offer",
+          "price": 0
+        },
+        "publisher": {
+          "@id": "https://getzuvi.in/#publisher"
+        }
       }
     ]
   }
@@ -64,7 +82,7 @@
     <div class="midnight-beam" aria-hidden="true"></div>
     <div class="midnight-inner">
       <nav aria-label="Site navigation">
-        <a class="midnight-wordmark" href="#midnight-top" aria-label="Zuvi home"><img src="assets/zuvi.png" width="44" height="44" alt=""><span>Zuvi</span></a>
+        <a class="midnight-wordmark" href="#midnight-top" aria-label="Zuvi home"><img src="/favicon.png" width="44" height="44" alt=""><span>Zuvi</span></a>
         <a class="midnight-nav-link" href="#midnight-gallery" aria-controls="walkthrough">See how it works</a>
       </nav>
       <div class="midnight-copy">
@@ -200,7 +218,7 @@
     <ol>
       <li><span data-device-copy="install">Download and install Zuvi on the computer with the video.</span></li>
       <li>Open Zuvi and choose a video from your <span data-device-copy="name">computer</span>.</li>
-      <li>Select <strong>Start watch party</strong> and keep Zuvi open.</li>
+      <li>Select <strong>Prepare screening</strong> or <strong>Open screening</strong> and keep Zuvi open.</li>
       <li>Copy the invite link and send it to your friends. They open it in their browser.</li>
     </ol>
     <details class="troubleshooting">
