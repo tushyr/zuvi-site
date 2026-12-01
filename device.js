@@ -23,7 +23,7 @@
 
   const pc = {
     name: 'PC',
-    recommended: '8 GB RAM and a mid-range CPU such as an AMD Ryzen 5 5600G or Intel Core i5-12400 for typical 1080p hosting.'
+    recommended: 'AMD Ryzen 5 5600G or Intel Core i5-12400 for typical 1080p hosting.'
   };
   const copy = {
     windows: {
@@ -34,7 +34,7 @@
     mac: {
       name: 'Mac',
       support: 'macOS 15 or later on Apple Silicon or Intel. Check About This Mac for your chip.',
-      recommended: '8 GB RAM for typical 1080p hosting. On Apple Silicon, an Apple M1 or newer is a practical starting point.',
+      recommended: 'On Apple Silicon, an Apple M1 or newer is a practical starting point.',
       install: 'Download Zuvi for your Mac. Check About This Mac to choose Apple Silicon or Intel.'
     },
     linux: {

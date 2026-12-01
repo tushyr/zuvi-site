@@ -36,14 +36,26 @@
     }
   }
 
-  const topics = document.querySelectorAll('.privacy-topics a');
-  if (!topics.length) return;
-  function markTopic() {
-    for (const topic of topics) {
-      if (topic.hash === location.hash) topic.setAttribute('aria-current', 'location');
-      else topic.removeAttribute('aria-current');
+  function openHelp() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.guide-support details')) target.open = true;
+  }
+  openHelp();
+  window.addEventListener('hashchange', openHelp);
+  const report = document.querySelector('.report-tools');
+  if (report && navigator.clipboard?.writeText) {
+    for (const button of report.querySelectorAll('button')) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        const value = button.dataset.copyReport === 'address' ? 'tushyplee@gmail.com' :
+          'Zuvi version:\nDevice and browser:\nWho was affected:\nSteps to reproduce:\nExpected:\nWhat happened:';
+        try {
+          await navigator.clipboard.writeText(value);
+          report.querySelector('[role=status]').textContent = 'Copied.';
+        } catch {
+          report.querySelector('[role=status]').textContent = value;
+        }
+      });
     }
   }
-  window.addEventListener('hashchange', markTopic);
-  markTopic();
 })();

@@ -87,10 +87,7 @@
       hero.style.removeProperty('--cover-offset');
     }
     if (walkthrough.hidden) return;
-    const bounds = story.getBoundingClientRect();
     const marker = Math.max(guide.offsetHeight + 14, innerHeight * .32);
-    const progress = clamp((marker - bounds.top) / Math.max(1, bounds.height));
-    guide.style.setProperty('--reading-progress', progress.toFixed(3));
 
     let nextChapter = 0;
     for (const [index, chapter] of chapters.entries()) {
@@ -166,62 +163,72 @@
     closing.finished.then(() => viewer.close());
   }
 
-  for (const link of document.querySelectorAll('.screenshot-zoom')) {
+  const shots = [...document.querySelectorAll('.screenshot-zoom')];
+  let selected;
+  function showShot(index) {
+    selected = (index + shots.length) % shots.length;
+    const link = shots[selected];
+    const thumb = link.previousElementSibling;
+    const frame = viewer.querySelector('.screenshot-frame');
+    const image = new Image();
+    image.alt = thumb.alt;
+    image.src = link.href;
+    const sizeFrame = () => {
+      if (frame.firstElementChild !== image) return;
+      const ratio = image.naturalWidth / image.naturalHeight;
+      frame.style.aspectRatio = String(ratio);
+      frame.style.setProperty('--preview-width', (74 * ratio) + 'dvh');
+      frame.style.setProperty('--preview-native-width', image.naturalWidth + 'px');
+    };
+    image.addEventListener('load', sizeFrame);
+    image.addEventListener('error', () => { image.alt = 'Couldn’t load the screenshot. Close the viewer and try again.'; });
+    frame.replaceChildren(image);
+    if (image.naturalWidth) sizeFrame();
+    viewer.querySelector('.viewer-caption').textContent = (selected + 1) + ' / ' + shots.length + ' · ' + thumb.alt;
+  }
+
+  function control(label, text, action, className) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.setAttribute('aria-label', label);
+    button.textContent = text;
+    button.addEventListener('click', action);
+    return button;
+  }
+  for (const [index, link] of shots.entries()) {
     link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', async event => {
+    link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (viewer.open || document.querySelector('.download-dialog[open]')) return;
+      if (viewer.open) return;
       opener = link;
-      const thumbnail = link.previousElementSibling;
-      const width = Math.max(1, link.offsetWidth);
-      const height = Math.max(1, link.offsetHeight);
       const frame = document.createElement('div');
       frame.className = 'screenshot-frame';
-      frame.style.aspectRatio = width + ' / ' + height;
-      frame.style.setProperty('--preview-width', (92 * width / height) + 'dvh');
-      frame.style.setProperty('--preview-native-width', ((thumbnail.naturalWidth || thumbnail.width) * width / Math.max(1, thumbnail.offsetWidth)) + 'px');
-      frame.style.backgroundImage = 'url("' + (thumbnail.currentSrc || thumbnail.src) + '")';
-      frame.style.backgroundSize = (thumbnail.offsetWidth / width * 100) + '% ' + (thumbnail.offsetHeight / height * 100) + '%';
-      const x = link.offsetLeft / Math.max(1, thumbnail.offsetWidth - width) * 100;
-      const y = link.offsetTop / Math.max(1, thumbnail.offsetHeight - height) * 100;
-      frame.style.backgroundPosition = x + '% ' + y + '%';
-      const image = new Image();
-      image.alt = thumbnail.alt;
-      image.src = link.href;
-      const status = document.createElement('p');
-      status.className = 'screenshot-status';
-      status.setAttribute('role', 'status');
-      status.textContent = 'Loading screenshot…';
-      const dismiss = document.createElement('button');
-      dismiss.type = 'button';
-      dismiss.className = 'screenshot-dismiss';
-      dismiss.setAttribute('aria-label', 'Close screenshot');
-      dismiss.textContent = '×';
-      dismiss.addEventListener('click', closePreview);
-      frame.append(status);
-      viewer.replaceChildren(frame, dismiss);
+      frame.style.aspectRatio = '16 / 9';
+      const bar = document.createElement('div');
+      bar.className = 'viewer-bar';
+      const caption = document.createElement('span');
+      caption.className = 'viewer-caption';
+      caption.setAttribute('aria-live', 'polite');
+      const dismiss = control('Close screenshot', '×', closePreview, 'screenshot-dismiss');
+      bar.append(control('Previous screenshot', '←', () => showShot(selected - 1), 'viewer-step'), caption,
+        control('Next screenshot', '→', () => showShot(selected + 1), 'viewer-step'));
+      viewer.replaceChildren(frame, bar, dismiss);
+      showShot(index);
       viewer.showModal();
       dismiss.focus({ preventScroll: true });
-
-      if (!reducedMotion.matches && typeof frame.animate === 'function') {
-        opening = frame.animate([
-          { transform: fromCard(frame, link), opacity: .8 },
-          { transform: 'none', opacity: 1 }
-        ], { duration: 315, easing: 'cubic-bezier(.2,.75,.2,1)' });
-      }
-      try {
-        await image.decode();
-      } catch {
-        status.textContent = 'Couldn’t load the full screenshot.';
-        return;
-      }
-      if (viewer.open && frame.isConnected && !closing) {
-        status.remove();
-        frame.append(image);
-      }
+      if (!reducedMotion.matches && frame.animate) opening = frame.animate([
+        { transform: fromCard(frame, link), opacity: .75 }, { transform: 'none', opacity: 1 }
+      ], { duration: 230, easing: 'ease-out' });
     });
   }
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showShot(selected + (event.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
   viewer.addEventListener('click', event => {
     if (event.target === viewer) closePreview();
   });
@@ -272,3 +279,60 @@
     }, () => {});
   });
 })();
+
+(() => {
+  const toggle = document.querySelector('#sync-toggle');
+  if (!toggle) return;
+  const demo = toggle.closest('.sync-example');
+  const state = demo.querySelector('#sync-state');
+  const clocks = demo.querySelectorAll('time');
+  let elapsed = 0;
+  let started;
+  let frame;
+  function render() {
+    const seconds = Math.floor(elapsed / 1000) + 4;
+    for (const clock of clocks) clock.textContent = '0:' + String(seconds).padStart(2, '0');
+    demo.style.setProperty('--pan', (elapsed / 12000 * 4) + '%');
+  }
+  function pause() {
+    cancelAnimationFrame(frame);
+    started = undefined;
+    toggle.textContent = elapsed >= 12000 ? 'Replay demo' : 'Play demo';
+    state.textContent = 'Both screens paused';
+  }
+  function tick(now) {
+    elapsed = Math.min(now - started, 12000);
+    render();
+    if (elapsed >= 12000) pause();
+    else frame = requestAnimationFrame(tick);
+  }
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    if (started !== undefined) return pause();
+    if (elapsed >= 12000) elapsed = 0;
+    started = performance.now() - elapsed;
+    toggle.textContent = 'Pause demo';
+    state.textContent = 'Both screens playing';
+    frame = requestAnimationFrame(tick);
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && started !== undefined) pause(); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting && started !== undefined) pause();
+  }).observe(demo);
+})();
+
+
+(() => {
+  const replay = document.querySelector('.invite-replay');
+  if (!replay) return;
+  replay.hidden = false;
+  replay.addEventListener('click', () => {
+    const guest = replay.previousElementSibling.lastElementChild;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && guest.animate) {
+      guest.animate([{ opacity: .15, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 450 });
+    }
+    replay.nextElementSibling.textContent = 'Amir joined the room.';
+    replay.textContent = 'Replay arrival';
+  });
+})();
+

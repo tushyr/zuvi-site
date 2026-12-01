@@ -11,7 +11,7 @@ const mac = [
   ['Zuvi-mac-x64.dmg', 'Intel', 'mac-x64'],
 ];
 const linux = [
-  ['Zuvi-linux-x64.AppImage', 'AppImage', 'linux'],
+  ['Zuvi-linux-x64.AppImage', 'Other distributions · AppImage', 'linux'],
   ['Zuvi-linux-x64.deb', 'Debian / Ubuntu (.deb)'],
 ];
 const artifacts = [...mac, ...linux];
@@ -79,7 +79,7 @@ function downloadMarkup({ desktop, windows }) {
               </section>
               <section aria-labelledby="mac-downloads">
                 <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · ${version} · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Install help</a></p>
+                <p>macOS 15+ · ${version} · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Find my chip and install</a></p>
                 <div class="download-options">${mac.map(link).join('\n                  ')}</div>
               </section>
               <section aria-labelledby="linux-downloads">
@@ -89,8 +89,10 @@ function downloadMarkup({ desktop, windows }) {
               </section>`;
 }
 
-function notesMarkup({ desktop, windows }) {
+function notesMarkup({ desktop, windows, sharedEdition }) {
   const version = desktop.tag.slice(1, -8);
+  const shared = sharedEdition?.desktopTag === desktop.tag &&
+    sharedEdition.windowsVersion === windows[0].version;
   const olderWindows = windows.slice(1).map(({ version: olderVersion, notes }) =>
     '<h3>' + olderVersion + '</h3>\n          ' + list(notes)).join('\n          ');
   const history = olderWindows ? `
@@ -103,23 +105,24 @@ function notesMarkup({ desktop, windows }) {
       <a href="#desktop-notes">macOS and Linux</a>
       <a href="#checksums">Checksums</a>
     </nav>
+    ${shared ? '<section class="shared-changes"><h2>What changed in ' + version + '</h2>' + list(sharedEdition.notes) + '</section>' : ''}
     <div class="current-releases">
       <section aria-labelledby="windows-notes">
         <h2 id="windows-notes">Windows · Microsoft Store</h2>
         <p class="release-label">${windows[0].version} · x64</p>
-        ${list(windows[0].notes)}
-        <p class="release-action"><a href="${store}">Open in Microsoft Store</a></p>
+${shared ? '' : '        ' + list(windows[0].notes) + '\n'}        <p class="release-action"><a href="${store}">Open in Microsoft Store</a></p>
       </section>
       <section aria-labelledby="desktop-notes">
         <h2 id="desktop-notes">macOS and Linux</h2>
         <p class="release-label">Zuvi ${version} · <time datetime="${desktop.date}">${dateFormat.format(new Date(desktop.date))}</time></p>
-        ${list(desktop.notes)}
+        ${shared ? '<p>Choose the text encoding when importing older subtitle files.</p>' : list(desktop.notes)}
         <p class="release-action"><a href="./#download-details">Choose a download</a></p>
       </section>
     </div>${history}
     <section class="checksum-section" aria-labelledby="checksums">
       <h2 id="checksums">SHA-256 checksums</h2>
       <p>Match your Mac or Linux installer’s filename to its checksum below.</p>
+      <details class="verify-file"><summary>Verify a download</summary><p>Open a terminal in your download folder. On macOS, run <code>shasum -a 256 Zuvi-mac-arm64.dmg</code>. On Linux, run <code>sha256sum Zuvi-linux-x64.AppImage</code>. Substitute your installer’s filename and compare the entire hash with the matching value below.</p></details>
       <dl class="release-checksums">
         ${artifacts.map(([file]) => '<div><dt>' + file + '</dt><dd><code>' + desktop.assets[file].sha256 + '</code></dd></div>').join('\n        ')}
       </dl>

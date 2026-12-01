@@ -40,13 +40,13 @@ async function check(label, engine, options, launch = {}) {
     await page.getByRole('link', { name: 'Zuvi home', exact: true }).click();
     await footer.waitFor({ state: 'hidden' });
     await page.goto(origin);
-    if (engine === webkit) await page.getByRole('link', { name: 'Skip to Quick start' }).focus();
+    if (engine === webkit) await page.getByRole('link', { name: 'Skip to screening checklist' }).focus();
     else await page.keyboard.press('Tab');
-    assert(await page.getByRole('link', { name: 'Skip to Quick start' }).evaluate((link) => document.activeElement === link));
+    assert(await page.getByRole('link', { name: 'Skip to screening checklist' }).evaluate((link) => document.activeElement === link));
     await page.keyboard.press('Enter');
-    await page.getByRole('heading', { name: 'Quick start' }).waitFor();
+    await page.getByRole('heading', { name: 'Before your first screening' }).waitFor();
     assert.equal(await page.evaluate(() => document.activeElement.id), 'quick-start');
-    const opener = page.getByRole('link', { name: 'Choose your download' });
+    const opener = page.getByRole('link', { name: 'Choose a download' });
     await opener.click();
     const modal = page.getByRole('dialog', { name: 'Download Zuvi' });
     await modal.waitFor();
@@ -60,7 +60,13 @@ async function check(label, engine, options, launch = {}) {
     assert(await opener.evaluate((link) => link === document.activeElement));
     await page.locator('.chapter-guide a[href="#watch"]').click();
     const zoom = page.getByRole('link', { name: 'Enlarge screenshot of room chat' });
+    await page.getByRole('button', { name: 'Play demo' }).click();
+    await page.getByRole('button', { name: 'Pause demo' }).click();
+    const times = await page.locator('.screen-credit time').allTextContents();
+    assert.equal(times[0], times[1]);
     await zoom.click();
+    await page.getByRole('button', { name: 'Next screenshot' }).click();
+    await page.getByRole('button', { name: 'Previous screenshot' }).click();
     await page.locator('.screenshot-viewer img').waitFor();
     await page.getByRole('button', { name: 'Close screenshot' }).click();
     await page.locator('.screenshot-viewer').waitFor({ state: 'hidden' });
@@ -69,7 +75,9 @@ async function check(label, engine, options, launch = {}) {
     await page.getByRole('heading', { name: 'Windows · Microsoft Store' }).waitFor();
     const history = page.locator('.release-history');
     if (await history.count()) {
-      await history.locator('summary').click();
+      const toggleHistory = history.locator('summary');
+      if (options.hasTouch) await toggleHistory.tap();
+      else await toggleHistory.click();
       await history.locator('h3').first().waitFor();
     }
     assert.equal(await page.locator('.release-checksums code').count(), 4);
@@ -84,7 +92,7 @@ async function check(label, engine, options, launch = {}) {
     await page.getByRole('link', { name: 'Privacy policy' }).click();
     await page.getByRole('heading', { name: 'Privacy policy' }).waitFor();
     await page.getByRole('navigation', { name: 'Privacy topics' })
-      .getByRole('link', { name: 'Voice and optional services' }).click();
+      .getByRole('link', { name: 'When services receive information' }).click();
     assert.equal(new URL(page.url()).hash, '#services');
     for (const route of ['/', '/release-notes.html', '/watch-party-guide.html', '/privacy.html']) {
       await page.goto(origin + route);

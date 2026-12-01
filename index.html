@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=optional">
-  <script src="device.js?v=5109996012ff"></script>
-  <link rel="stylesheet" href="style.css?v=640e6ad85239">
-  <script src="story.js?v=aea05b7ed20d" defer></script>
+  <script src="device.js?v=a9875900fd9b"></script>
+  <link rel="stylesheet" href="style.css?v=1c0485e5aa3f">
+  <script src="story.js?v=463dc4466a87" defer></script>
   <script src="downloads.js?v=7c1de3b87bba" defer></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Zuvi | Watch Party App for Your Own Videos">
@@ -73,7 +73,7 @@
 </head>
 <body>
 <div id="zuvi-midnight">
-<a class="skip-link" href="#quick-start">Skip to Quick start</a>
+<a class="skip-link" href="#quick-start">Skip to screening checklist</a>
 <main>
   <header class="midnight-hero" id="midnight-top">
     <picture class="midnight-cover">
@@ -84,15 +84,17 @@
     <div class="midnight-inner">
       <nav aria-label="Site navigation">
         <a class="midnight-wordmark" href="#midnight-top" aria-label="Zuvi home"><img src="/favicon.png" width="44" height="44" alt=""><span>Zuvi</span></a>
-        <a class="midnight-nav-link" href="#midnight-gallery" aria-controls="walkthrough">See how it works<span class="nav-arrow" aria-hidden="true">↓</span></a>
+
       </nav>
       <div class="midnight-copy">
-        <h1>Got a movie<br>on your <em><span data-device-copy="name">computer</span>?</em></h1>
-        <p>Host a watch party from a video on your <span data-device-copy="name">computer</span>. Friends join in their browser and watch in sync.</p>
-        <div class="midnight-downloads" aria-label="Download Zuvi" hidden>
+        <h1><span class="host-title">Got a movie<br>on your <em><span data-device-copy="name">computer</span>?</em></span><span class="guest-title">Joining <em>movie night?</em></span></h1>
+        <p>Send your friends a link. They join in their browser, and the movie plays in sync.</p>
+        <p id="mobile-download-note" class="mobile-download-note">Open the invite from your host. To start your own room, get Zuvi on a computer.</p>
+        <div class="hero-actions"><div class="midnight-downloads" aria-label="Download Zuvi" hidden>
           <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
         </div>
-        <p id="mobile-download-note" class="mobile-download-note"><strong>Zuvi is a desktop app.</strong> You can join on your phone with an invite link.</p>
+<a class="midnight-nav-link" href="#midnight-gallery" aria-controls="walkthrough">See how it works<span class="nav-arrow" aria-hidden="true">↓</span></a></div>
+
         <details class="midnight-compat" id="download-details">
           <summary>All downloads</summary>
           <div class="download-panel">
@@ -110,14 +112,14 @@
               </section>
               <section aria-labelledby="mac-downloads">
                 <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · 6.2.134 · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Install help</a></p>
+                <p>macOS 15+ · 6.2.134 · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Find my chip and install</a></p>
                 <div class="download-options"><a data-platform="mac-arm64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-mac-arm64.dmg">Apple Silicon <span class="download-size">188 MB</span></a>
                   <a data-platform="mac-x64" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-mac-x64.dmg">Intel <span class="download-size">200 MB</span></a></div>
               </section>
               <section aria-labelledby="linux-downloads">
                 <h3 id="linux-downloads">Linux</h3>
                 <p>x64 · 6.2.134 · <a href="watch-party-guide.html#install-linux">Install help</a></p>
-                <div class="download-options"><a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-linux-x64.AppImage">AppImage <span class="download-size">277 MB</span></a>
+                <div class="download-options"><a data-platform="linux" href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-linux-x64.AppImage">Other distributions · AppImage <span class="download-size">277 MB</span></a>
                   <a href="https://github.com/tushyr/zuvi-desktop-releases/releases/download/v6.2.134-desktop/Zuvi-linux-x64.deb">Debian / Ubuntu (.deb) <span class="download-size">320 MB</span></a></div>
               </section>
               <!-- release:end -->
@@ -141,83 +143,15 @@
           <a href="#make-it-yours">Make it yours</a>
         </nav>
       </div>
-      <span class="chapter-progress" aria-hidden="true"></span>
+
     </div>
 
-    <section class="story-chapter chapter-setup" id="set-up" aria-labelledby="setup-heading">
-      <div class="chapter-heading" data-reveal>
-
-        <h2 id="setup-heading">Pick tonight’s movie.</h2>
-        <p>Pick a video on your <span data-device-copy="name">computer</span>. Zuvi streams it to your friends during the screening.</p>
-      </div>
-      <figure class="story-lead" data-reveal>
-        <div class="screenshot-card"><img src="assets/host-setup.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Zuvi’s host setup screen for choosing a video"><a class="screenshot-zoom" href="assets/full/host-setup.webp" aria-label="Enlarge screenshot. Zuvi’s host setup screen for choosing a video" style="inset:36.574% 5.469% 6.759% 5.573%"></a></div>
-      </figure>
-    </section>
-
-    <section class="story-chapter chapter-invite" id="invite" aria-labelledby="invite-heading">
-      <div class="chapter-heading" data-reveal>
-
-        <h2 id="invite-heading">Send the link.</h2>
-        <p>Friends open your invite in a browser, pick a name, and join. Someone on their phone can watch too.</p>
-      </div>
-      <figure class="story-lead" data-reveal>
-        <div class="screenshot-card"><img src="assets/browser-invites.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="A guest watching after opening a Zuvi browser invite"><a class="screenshot-zoom" href="assets/full/browser-invites.webp" aria-label="Enlarge screenshot. A guest watching after opening a Zuvi browser invite" style="inset:18.889% 3.125% 18.981% 37.188%"></a></div>
-      </figure>
-      <figure class="story-inset" data-reveal>
-        <div class="screenshot-card"><img src="assets/mobile-watch-party.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="A Zuvi screening on a phone"><a class="screenshot-zoom" href="assets/full/mobile-watch-party.webp" aria-label="Enlarge screenshot. A Zuvi screening on a phone" style="inset:29.259% 9.792% 4.907% 10.260%"></a></div>
-        <figcaption>Watch from a phone browser</figcaption>
-      </figure>
-    </section>
-
-    <section class="story-chapter chapter-watch" id="watch" aria-labelledby="watch-heading">
-      <div class="chapter-heading" data-reveal>
-
-        <h2 id="watch-heading">Pause on the same frame.</h2>
-        <p>Playback stays in sync, even when someone needs a snack break. Keep the conversation in chat or hop into voice.</p>
-      </div>
-      <figure class="story-lead story-wide" data-reveal>
-        <div class="screenshot-card"><img src="assets/synced-playback.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Zuvi’s synchronized playback interface with a video playing and its timeline visible"><a class="screenshot-zoom" href="assets/full/synced-playback.webp" aria-label="Enlarge screenshot. Zuvi’s synchronized playback interface with a video playing and its timeline visible" style="inset:27.778% 15.365% 2.870% 15.365%"></a></div>
-      </figure>
-      <div class="midnight-grid">
-        <figure data-reveal>
-          <div class="chat-gallery-card">
-            <div class="chat-gallery-copy">
-              <strong>Watch the <em>brake lights.</em></strong>
-              <p>Share GIFs, photos, and reactions in room chat.</p>
-            </div>
-            <div class="screenshot-card">
-              <img src="assets/full/room-chat.webp" loading="lazy" decoding="async" width="1117" height="616" alt="A Zuvi watch party with room chat open beside the video">
-              <a class="screenshot-zoom" href="assets/full/room-chat.webp" aria-label="Enlarge screenshot of room chat" style="inset:0"></a>
-            </div>
-          </div>
-          <figcaption>Room chat and reactions</figcaption>
-        </figure>
-        <figure data-reveal><div class="screenshot-card"><img src="assets/room-voice.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="The Zuvi room’s voice controls"><a class="screenshot-zoom" href="assets/full/room-voice.webp" aria-label="Enlarge screenshot. The Zuvi room’s voice controls" style="inset:19.907% 4.635% 16.667% 33.177%"></a></div><figcaption>Optional room voice</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="story-chapter chapter-personal" id="make-it-yours" aria-labelledby="personal-heading">
-      <div class="chapter-heading" data-reveal>
-
-        <h2 id="personal-heading">Settle into your seat.</h2>
-        <p>Choose the audio track and subtitles that work for you, then give the player and chat a look of their own.</p>
-      </div>
-      <figure class="story-lead" data-reveal>
-        <div class="screenshot-card"><img src="assets/your-zuvi.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Your Zuvi appearance settings for the player and chat"><a class="screenshot-zoom" href="assets/full/your-zuvi.webp" aria-label="Enlarge screenshot. Your Zuvi appearance settings for the player and chat" style="inset:17.500% 3.750% 18.796% 32.656%"></a></div>
-      </figure>
-      <div class="midnight-grid compact-grid">
-        <figure data-reveal><div class="screenshot-card"><img src="assets/multiple-audio-tracks.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="The playback menu lets a viewer select a different audio track"><a class="screenshot-zoom" href="assets/full/multiple-audio-tracks.webp" aria-label="Enlarge screenshot. The playback menu lets a viewer select a different audio track" style="inset:17.778% 3.906% 18.519% 32.552%"></a></div><figcaption>Personal audio tracks</figcaption></figure>
-        <figure data-reveal><div class="screenshot-card"><img src="assets/full-screen-player-lock.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="Full-screen player with the playback controls locked and chat still visible"><a class="screenshot-zoom" href="assets/full/full-screen-player-lock.webp" aria-label="Enlarge screenshot. Full-screen player with the playback controls locked and chat still visible" style="inset:21.759% 3.073% 15.741% 37.708%"></a></div><figcaption>Lock the player controls</figcaption></figure>
-        <figure data-reveal><div class="screenshot-card"><img src="assets/play-next.webp" loading="lazy" decoding="async" width="1920" height="1080" alt="The Windows build’s Play Next controls for queueing another video"><a class="screenshot-zoom" href="assets/full/play-next.webp" aria-label="Enlarge screenshot. The Windows build’s Play Next controls for queueing another video" style="inset:31.57% 17.24% 3.24% 17.24%"></a></div><figcaption>Play Next · Windows screenshot</figcaption></figure>
-      </div>
-    </section>
+<section class="story-chapter chapter-setup night-chapter" id="set-up" aria-labelledby="setup-heading"><div class="chapter-heading"><h2 id="setup-heading">Tonight’s pick.<br><em>The Turnoff.</em></h2><p>Mei has the movie on her computer. She chooses the file in Zuvi and opens a screening.</p></div><div class="night-media"><figure class="room-shot"><div class="screenshot-card"><img src="assets/full/host-setup.webp" loading="eager" alt="Choose a video in the desktop app"><a class="screenshot-zoom" href="assets/full/host-setup.webp" aria-label="Enlarge screenshot. Choose a video in the desktop app"><span>View screenshot ↗</span></a></div><figcaption>Choose a video in the desktop app</figcaption></figure></div></section><section class="story-chapter chapter-invite night-chapter" id="invite" aria-labelledby="invite-heading"><div class="chapter-heading"><h2 id="invite-heading">One link.<br><em>Two living rooms.</em></h2><p>Mei copies the room invite. Amir opens it in his browser and chooses his name.</p></div><div class="night-media"><div class="invite-scene"><div><strong>Mei</strong><span>Host · desktop app</span></div><b aria-hidden="true">→</b><div><strong>Amir</strong><span>Guest · browser</span></div></div><button type="button" class="invite-replay" hidden>Preview Amir joining</button><span class="invite-feedback" role="status"></span></div></section><section class="story-chapter chapter-watch night-chapter" id="watch" aria-labelledby="watch-heading"><div class="chapter-heading"><h2 id="watch-heading">Pause on the <em>same frame.</em></h2><p>Look at the left brake light. Try the playback demo, then pause to see the same instant in both windows.</p></div><div class="night-media"><div class="sync-example"><div class="window-pair"><div class="screen-window"><div class="screen-still"><img src="assets/the-turnoff.webp" width="810" height="433" alt="A car rounding a bend at dusk"></div><div class="screen-credit"><strong>Mei</strong><span>Host</span><time>0:04</time></div></div><div class="screen-window"><div class="screen-still"><img src="assets/the-turnoff.webp" width="810" height="433" alt="A car rounding a bend at dusk"></div><div class="screen-credit"><strong>Amir</strong><span>Guest</span><time>0:04</time></div></div></div><div class="demo-transport"><button type="button" id="sync-toggle" hidden>Play demo</button><span id="sync-state">Same frame on both screens</span></div></div><figure class="room-shot"><div class="screenshot-card"><img src="assets/full/room-chat.webp" loading="lazy" alt="The Turnoff · Mei and Amir in room chat"><a class="screenshot-zoom" href="assets/full/room-chat.webp" aria-label="Enlarge screenshot of room chat"><span>View screenshot ↗</span></a></div><figcaption>The Turnoff · Mei and Amir in room chat</figcaption></figure></div></section><section class="story-chapter chapter-personal night-chapter" id="make-it-yours" aria-labelledby="personal-heading"><div class="chapter-heading"><h2 id="personal-heading">Your seat.<br><em>Your settings.</em></h2><p>Amir can switch audio tracks or subtitles for his own seat. Mei can keep chatting, or they can join voice while the film rolls.</p></div><div class="night-media"><figure class="room-shot"><div class="screenshot-card"><img src="assets/full/multiple-audio-tracks.webp" loading="lazy" alt="Choose a personal audio track"><a class="screenshot-zoom" href="assets/full/multiple-audio-tracks.webp" aria-label="Enlarge screenshot. Choose a personal audio track"><span>View screenshot ↗</span></a></div><figcaption>Choose a personal audio track</figcaption></figure></div></section>
   </section>
 
   <section class="midnight-closing" aria-labelledby="closing-heading">
     <div class="midnight-inner" data-reveal>
-      <h2 id="closing-heading">Ready to host?</h2>
-      <div class="midnight-downloads" aria-label="Download Zuvi">
+      <div><h2 id="closing-heading">One more movie?</h2><p class="encore">Play Next keeps the room together for the next film.</p></div><div class="midnight-downloads" aria-label="Download Zuvi">
         <a class="midnight-download mac" data-device-download href="#download-details">All downloads</a>
       </div>
     </div>
@@ -225,25 +159,13 @@
 
   <div class="host-guide midnight-inner">
   <section class="midnight-help" id="quick-start" aria-labelledby="quick-start-heading">
-    <h2 id="quick-start-heading">Quick start</h2>
+    <h2 id="quick-start-heading">Before your first screening</h2>
     <ol class="setup-steps">
-      <li><strong>Install Zuvi.</strong> <a href="#download-details" data-open-downloads>Choose your download</a>.</li>
-      <li><strong>Choose a video.</strong> Open a file from your <span data-device-copy="name">computer</span>.</li>
-      <li><strong>Open a screening.</strong> Prepare the video if prompted, then keep Zuvi open.</li>
-      <li><strong>Share the invite.</strong> Friends open it in their browser.</li>
+      <li><strong>Before friends arrive</strong> · <a href="#download-details" data-open-downloads>Choose a download</a> for the host computer.</li>
+      <li><strong>Give preparation a head start.</strong> Open your movie early, especially for a long screening.</li>
+      <li><strong>Check the invite.</strong> Open it on a phone using mobile data. Keep the host computer awake during the film.</li>
     </ol>
-    <details class="troubleshooting">
-      <summary>Troubleshooting</summary>
-      <dl>
-        <dt>Preparation is slow</dt>
-        <dd>Try Efficient quality or prepare the video ahead of time using the Preparation queue.</dd>
-        <dt>Video keeps buffering</dt>
-        <dd>Lower playback quality. If several people are buffering, check the host’s upload speed and pause other uploads.</dd>
-        <dt>The microphone won’t connect</dt>
-        <dd>Allow microphone access in your browser or system settings, check the selected input, then leave and rejoin voice.</dd>
-      </dl>
-      <p><a href="watch-party-guide.html#troubleshooting">Troubleshoot an invite, playback, or voice</a></p>
-    </details>
+    <details class="troubleshooting"><summary>Troubleshooting</summary><p><a href="watch-party-guide.html#slow-prep">Slow preparation</a> · <a href="watch-party-guide.html#buffering">Buffering</a> · <a href="watch-party-guide.html#voice-help">Voice connection</a></p></details>
   </section>
   <section class="midnight-help" id="system-requirements" aria-labelledby="requirements-heading">
     <h2 id="requirements-heading">System requirements</h2>
@@ -253,8 +175,8 @@
         <dd data-device-copy="support">Windows 11 x64, macOS 15+ (Apple Silicon or Intel), or Linux x64.</dd>
       </div>
       <div>
-        <dt>Memory and processor</dt>
-        <dd data-device-copy="recommended">For typical 1080p hosting, aim for 8 GB RAM and a mid-range processor such as a Ryzen 5 5600G or Core i5-12400 on a PC, or an Apple M1 or newer on Apple Silicon.</dd>
+        <dt>Memory</dt><dd>8 GB for typical 1080p hosting.</dd></div><div><dt>Processor</dt>
+        <dd data-device-copy="recommended">Ryzen 5 5600G or Core i5-12400 on a PC, or an Apple M1 or newer on Apple Silicon.</dd>
       </div>
       <div>
         <dt>Free storage</dt>
@@ -262,7 +184,7 @@
       </div>
       <div>
         <dt>Host upload</dt>
-        <dd>Aim for 10 Mbps for two guests at 720p or 30–40 Mbps for four guests at standard 1080p.</dd>
+        <dd>2 guests · 720p · about 10 Mbps<br>4 guests · 1080p · about 30–40 Mbps</dd>
       </div>
     </dl>
     <p class="guest-note">Guests join in their browser.</p>
