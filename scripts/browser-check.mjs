@@ -84,6 +84,23 @@ async function check(label, engine, options, launch = {}) {
     await page.getByRole('button', { name: 'Close screenshot' }).click();
     await page.locator('.screenshot-viewer').waitFor({ state: 'hidden' });
 
+    await page.goto(origin + '/#download-details');
+    const chipLink = page.getByRole('link', { name: 'Find your chip' });
+    if (options.hasTouch) await chipLink.tap();
+    else await chipLink.click();
+    await page.waitForURL('**/watch-party-guide.html#install-mac');
+    const chipGuide = page.locator('.chip-guide:target');
+    await chipGuide.getByRole('heading', { name: 'Find your Mac’s chip' }).waitFor();
+    assert(await chipGuide.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.top < innerHeight;
+    }));
+    await chipGuide.getByRole('link', { name: 'Back to downloads' }).click();
+    await page.getByRole('dialog', { name: 'Download Zuvi' }).waitFor();
+    await page.getByRole('link', { name: 'Install help', exact: true }).click();
+    await page.waitForURL('**/watch-party-guide.html#install-linux');
+    await page.locator('#install-linux:target').waitFor();
+
     await page.goto(origin + '/release-notes.html');
     await page.getByRole('heading', { name: 'Windows · Microsoft Store' }).waitFor();
     const history = page.locator('.release-history');

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=824e20558c49">
+  <link rel="stylesheet" href="style.css?v=7d55be7bde58">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Zuvi">
   <meta property="og:title" content="How to watch a video from your computer with friends online">
@@ -88,8 +88,16 @@
       <h2 id="installation-heading">Installation help</h2>
       <h3>Windows</h3>
       <p>Open Zuvi in the <a href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Microsoft Store</a> and select the install option.</p>
-      <h3 id="install-mac">macOS 15 or later</h3>
-      <p>Open <strong>Apple menu → About This Mac</strong>. If it shows an Apple chip, pick <strong>Apple Silicon</strong>. If it shows an Intel processor, pick <strong>Intel</strong>. Open the DMG and drag Zuvi into Applications. These preview builds are unnotarized, so macOS may ask you to review the app before opening it.</p>
+      <div id="install-mac" class="chip-guide">
+        <h3>Find your Mac’s chip</h3>
+        <p>On your Mac, open <strong>Apple menu → About This Mac</strong> and check what it lists.</p>
+        <dl>
+          <div><dt>Chip starts with Apple</dt><dd>Choose <strong>Apple Silicon</strong>.</dd></div>
+          <div><dt>Processor says Intel</dt><dd>Choose <strong>Intel</strong>.</dd></div>
+        </dl>
+        <p>Zuvi requires macOS 15 or later. Open the DMG and drag Zuvi into Applications. These builds are unnotarized, so macOS may ask you to review the app before opening it.</p>
+        <a href="./#download-details">Back to downloads</a>
+      </div>
       <h3 id="install-linux">Linux x64</h3>
       <p>On Ubuntu or Debian, open the <strong>.deb</strong> with your package installer. For the <strong>AppImage</strong>, make it executable in the file’s permissions and then open it. If the AppImage will not launch on Ubuntu, try the .deb package.</p>
     </section>

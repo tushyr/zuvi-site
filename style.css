@@ -1211,3 +1211,46 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .hero-actions {margin:8px 0 0}
     to { opacity: 1; translate: 0 0; }
   }
 }
+
+/* Give fragment links a visible destination, even with reduced motion. */
+#zuvi-midnight :is(.room-reference details[id], .room-reference h3[id], .chip-guide, #checksums) {
+  scroll-margin-block-start: 28px;
+}
+#zuvi-midnight :is(h2,h3):target,
+#zuvi-midnight :is(.room-setup,.room-reference section,.midnight-help):target > h2,
+#zuvi-midnight .story-chapter:target .chapter-heading > h2,
+#zuvi-midnight .guide-support details:target > summary {
+  color: var(--amber);
+}
+#zuvi-midnight :is(h2,h3):target,
+#zuvi-midnight :is(.room-setup,.room-reference section,.midnight-help):target > h2,
+#zuvi-midnight .guide-support details:target > summary {
+  text-decoration: underline;
+  text-decoration-color: #ffce876e;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+#zuvi-midnight .chip-guide {
+  padding: 12px clamp(12px, 2vw, 18px);
+  margin-block: 16px;
+  border: 1px solid var(--soft-line);
+  border-radius: 8px;
+  background: #291b2c;
+}
+#zuvi-midnight .chip-guide > h3 { margin-top: 0; }
+#zuvi-midnight .chip-guide dl { margin-block: 12px; }
+#zuvi-midnight .chip-guide dl > div { padding: 5px 0; border-top: 1px solid var(--soft-line); }
+#zuvi-midnight .chip-guide dd { margin: 1px 0 0; }
+#zuvi-midnight .chip-guide > a { display: inline-flex; min-height: 44px; align-items: center; }
+#zuvi-midnight .chip-guide:target { border-color: var(--amber); background: #362332; }
+#zuvi-midnight .chip-guide:target > h3 { color: var(--amber); }
+@media (prefers-reduced-motion: no-preference) {
+  #zuvi-midnight .chip-guide:target,
+  #zuvi-midnight :is(h2,h3,.room-setup,.room-reference section,.guide-support details,.midnight-help):target {
+    animation: destination-arrive 620ms ease-out;
+  }
+  @keyframes destination-arrive {
+    from { box-shadow: 0 0 0 3px #ffd08570; }
+    to { box-shadow: 0 0 0 3px transparent; }
+  }
+}
