@@ -64,8 +64,9 @@ async function check(label, engine, options, launch = {}) {
     assert(await opener.evaluate((link) => link === document.activeElement));
     await page.locator('.chapter-guide a[href="#invite"]').click();
     await page.getByRole('button', { name: 'Replay the invite' }).click();
-    await page.getByText('Amir joined from his browser.').waitFor();
-    assert.equal(await page.locator('.guest-window').evaluate(element => getComputedStyle(element).opacity), '1');
+    await page.getByText('Amir and Rowan joined from their browsers.').waitFor();
+    const rooms = page.locator('.host-window, .guest-window, .third-window');
+    assert.deepEqual(await rooms.evaluateAll(windows => windows.map(window => getComputedStyle(window).opacity)), ['1', '1', '1']);
     await page.locator('.chapter-guide a[href="#watch"]').click();
     const zoom = page.getByRole('link', { name: 'Enlarge screenshot of room chat' });
     await page.getByRole('button', { name: 'Play demo' }).click();

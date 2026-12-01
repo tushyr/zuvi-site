@@ -334,8 +334,8 @@
   const status = replay.nextElementSibling;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  scene.querySelector('.guest-window').addEventListener('animationend', () => {
-    status.textContent = 'Amir joined from his browser.';
+  scene.querySelector('.third-window').addEventListener('animationend', () => {
+    status.textContent = 'Amir and Rowan joined from their browsers.';
   });
   replay.hidden = false;
   replay.addEventListener('click', () => {
@@ -344,6 +344,6 @@
     // Flush the reset so a second click restarts the lighting sequence.
     void scene.offsetWidth;
     scene.classList.add('is-replaying');
-    if (reducedMotion.matches) status.textContent = 'Amir joined from his browser.';
+    if (reducedMotion.matches) status.textContent = 'Amir and Rowan joined from their browsers.';
   });
 })();
