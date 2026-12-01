@@ -36,7 +36,9 @@ function validate({ desktop, windows }) {
 }
 
 async function fetchData(url, text = false) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
+  const token = new URL(url).origin === 'https://api.github.com' && process.env.ZUVI_RELEASE_API_TOKEN;
+  const headers = token ? { Authorization: 'Bearer ' + token } : undefined;
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(25000) });
   if (!response.ok) throw Error(response.status + ' ' + url);
   return text ? response.text() : response.json();
 }
