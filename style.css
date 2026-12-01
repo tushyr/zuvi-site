@@ -33,11 +33,8 @@
   #zuvi-midnight .midnight-hero { overflow: clip; }
   #zuvi-midnight .midnight-beam {
     position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(100deg, transparent 39%, #ffcd80ad 67%, #ffab661d 88%);
-    clip-path: polygon(40% 33%,100% 53%,100% 91%);
-    opacity: var(--beam-light, .13);
-    transform: rotate(var(--beam-tilt, 0deg));
-    transform-origin: 40% 33%;
+    background: radial-gradient(ellipse at 70% 46%, #ffbc645c, transparent 60%);
+    opacity: .28;
     mix-blend-mode: screen;
   }
   #zuvi-midnight .midnight-inner { width: min(calc(100% - 2 * var(--content-gutter)), var(--content-width)); margin-inline: auto; }
@@ -46,8 +43,9 @@
   #zuvi-midnight .midnight-copy em { color: var(--amber); }
   #zuvi-midnight .midnight-nav-link {
     display: inline-flex; gap: 9px; align-items: center; min-height: 44px; padding: 0 13px;
-    border: 1px solid var(--soft-line); background: var(--night); text-decoration: none;
+    border: 1px solid #fff3e063; border-radius: 8px; background: #211522ed; text-decoration: none;
   }
+  #zuvi-midnight .nav-arrow { color: var(--amber); font-size: 1.12em; line-height: 1; }
   #zuvi-midnight .midnight-copy { padding-block: clamp(63px,9vw,110px) clamp(60px,8vw,91px); max-width: 500px; }
   #zuvi-midnight h1 { font: 600 clamp(50px,8.2vw,96px)/.98 'Playfair Display',Georgia,serif; letter-spacing: -.075em; }
   #zuvi-midnight .midnight-copy p { margin-top: 21px; max-width: 32ch; color: var(--paper); font-size: clamp(15px,2vw,19px); }
@@ -56,7 +54,7 @@
     display: inline-flex; justify-content: space-between; gap: 13px; align-items: center;
     min-height: 56px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px;
     color: var(--ink); font: 600 14px/1.2 'DM Sans',system-ui,sans-serif;
-    box-shadow: 0 3px 0 #13091488; transition: translate 160ms, filter 160ms;
+    box-shadow: 0 3px 0 #13091488, 0 6px 22px #0e081c55; transition: translate 160ms, filter 160ms;
   }
   #zuvi-midnight .midnight-download:hover { translate: 0 -2px; filter: brightness(1.09); }
   #zuvi-midnight .midnight-download strong { font-weight: 700; }
@@ -129,7 +127,7 @@
     #zuvi-midnight .midnight-hero::before { background: linear-gradient(180deg,#2110213b 0%,transparent 20%,#2110211a 27%,#211021eb 55%,#211021 74%); }
     #zuvi-midnight .midnight-copy { padding-block: 145px 38px; }
     #zuvi-midnight h1 { font-size: clamp(47px,10.8vw,65px); }
-    #zuvi-midnight .midnight-beam { display: none; }
+    #zuvi-midnight .midnight-beam { background: radial-gradient(ellipse at 64% 32%, #ffbc6450, transparent 52%); }
     #zuvi-midnight .chapter-guide nav { width: 100%; justify-content: space-between; }
     #zuvi-midnight .story-chapter { grid-template-columns: minmax(0,1fr); row-gap: 20px; }
     #zuvi-midnight .story-chapter :is(.chapter-heading,.story-lead,.story-inset,.midnight-grid) { grid-column: 1; grid-row: auto; }
@@ -149,6 +147,7 @@
     #zuvi-midnight .midnight-grid { grid-template-columns: 1fr; gap: 17px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    #zuvi-midnight .midnight-download:hover { translate: none; }
     #zuvi-midnight .midnight-download { transition: none; translate: none; }
     #zuvi-midnight .motion-ready [data-reveal] { opacity: 1; translate: none; filter: none; transition: none; }
     #zuvi-midnight .motion-ready .story-chapter .story-lead[data-reveal] { transform: none; }
@@ -161,6 +160,28 @@ body { margin: 0; }
 #zuvi-midnight .midnight-download.mac, #zuvi-midnight .midnight-download.linux { color: var(--ink); }
 #zuvi-midnight .midnight-compat { margin-top: 12px; color: var(--quiet); font-size: .875rem; }
 #zuvi-midnight .midnight-compat summary { width: fit-content; padding-block: 6px; cursor: pointer; }
+html:not([data-zuvi-os="mobile"]) #zuvi-midnight .midnight-compat > summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  list-style: none;
+}
+html:not([data-zuvi-os="mobile"]) #zuvi-midnight .midnight-compat > summary::-webkit-details-marker {
+  display: none;
+}
+html:not([data-zuvi-os="mobile"]) #zuvi-midnight .midnight-compat > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+}
+html:not([data-zuvi-os="mobile"]) #zuvi-midnight .midnight-compat[open] > summary::after {
+  rotate: 225deg;
+}
 #zuvi-midnight .midnight-compat p { max-width: 45ch; margin-top: 6px; color: inherit; font-size: inherit; }
 #zuvi-midnight .host-guide {
   display: grid;
@@ -511,9 +532,22 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-compat > summary:hover { color: var(--ink); filter: brightness(1.08); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #zuvi-midnight .midnight-copy > :is(h1,p,.midnight-downloads,.midnight-compat) { animation: site-reveal 460ms cubic-bezier(.2,.75,.25,1) backwards; }
-  #zuvi-midnight .midnight-copy > :is(p,.midnight-downloads,.midnight-compat) { animation-delay: 65ms; }
-  #zuvi-midnight #walkthrough:not([hidden]) .chapter-guide { animation: backdrop-in 200ms ease-out; }
+  #zuvi-midnight .midnight-art {
+    animation: cover-settle 2.7s cubic-bezier(.17,.62,.27,1) backwards;
+  }
+  #zuvi-midnight .midnight-beam { animation: projector-light 2.4s ease-out backwards; }
+  #zuvi-midnight .midnight-hero nav {
+    animation: backdrop-in 420ms ease-out backwards;
+  }
+  #zuvi-midnight .midnight-copy > :is(h1, p, .midnight-downloads, .midnight-compat) {
+    animation: site-reveal 600ms cubic-bezier(.18,.69,.26,1) backwards;
+  }
+  #zuvi-midnight .midnight-copy > p { animation-delay: 90ms; }
+  #zuvi-midnight .midnight-copy > :is(.midnight-downloads,.midnight-compat) { animation-delay: 150ms; }
+  #zuvi-midnight .nav-arrow { transition: translate 180ms ease; }
+  #zuvi-midnight .midnight-compat > summary::after { transition: rotate 180ms ease; }
+  #zuvi-midnight .midnight-nav-link:is(:hover, :focus-visible) .nav-arrow { translate: 0 3px; }
+  #zuvi-midnight #walkthrough:not([hidden]) .chapter-guide { animation: backdrop-in 320ms ease-out; }
   #zuvi-midnight .chapter-indicator { transition: transform 220ms ease, width 220ms ease; }
   #zuvi-midnight :is(.midnight-wordmark,.midnight-nav-link,.midnight-download,.midnight-compat > summary,
     .download-options a,.download-dismiss button,.chapter-guide a,.troubleshooting summary) {
@@ -523,7 +557,7 @@ html:has(.download-dialog[open]) { overflow: hidden; }
     .download-options a,.download-dismiss button,.chapter-guide a,.troubleshooting summary):active { scale: .975; }
   #zuvi-midnight .midnight-footer a { transition: color 140ms ease, text-decoration-color 140ms ease; }
   #zuvi-midnight .screenshot-zoom::after { transition: opacity 150ms ease; }
-  #zuvi-midnight .motion-ready [data-reveal] { opacity: .62; translate: 0 13px; }
+  #zuvi-midnight .motion-ready [data-reveal] { opacity: .72; translate: 0 18px; }
   #zuvi-midnight .motion-ready [data-reveal].in-view { opacity: 1; translate: 0 0; }
   #zuvi-midnight .motion-ready .story-lead.in-view { transition-delay: 55ms; }
   #zuvi-midnight .motion-ready .story-inset.in-view { transition-delay: 105ms; }
@@ -534,7 +568,15 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   #zuvi-midnight :is(.download-dialog,.screenshot-viewer)[data-closing]::backdrop { animation: backdrop-out 180ms ease-in forwards; }
   #zuvi-midnight .screenshot-frame img { animation: backdrop-in 150ms ease-out backwards; }
   #zuvi-midnight .troubleshooting summary::after { transition: rotate 180ms ease; }
-  @keyframes site-reveal { from { opacity: 0; translate: 0 12px; } }
+  @keyframes cover-settle {
+    from { scale: 1.055; }
+  }
+  @keyframes projector-light {
+    0% { opacity: 0; }
+    30% { opacity: .66; }
+    100% { opacity: .28; }
+  }
+  @keyframes site-reveal { from { opacity: 0; translate: 0 17px; } }
   @keyframes backdrop-in { from { opacity: 0; } }
   @keyframes backdrop-out { to { opacity: 0; } }
   @keyframes download-arrive { from { opacity: 0; transform: translateY(14px) scale(.985); } }
@@ -746,4 +788,143 @@ html:has(.download-dialog[open]) { overflow: hidden; }
     border-block: 1px solid var(--soft-line);
     border-left: 0;
   }
+}
+#zuvi-midnight.reference-page {
+  background: radial-gradient(ellipse at 90% 0, #2c1a32 0, transparent 480px), var(--night);
+}
+#zuvi-midnight .guide-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+  padding-bottom: clamp(26px, 5vw, 55px);
+  border-bottom: 1px solid var(--soft-line);
+}
+#zuvi-midnight .guide-hero h1 em {
+  display: block;
+}
+#zuvi-midnight .guide-hero .guide-intro {
+  margin-top: 21px;
+}
+#zuvi-midnight .guide-jumps {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding-top: 12px;
+}
+#zuvi-midnight .guide-jumps a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--amber);
+  font-size: .875rem;
+  text-decoration-color: #ffd08580;
+  text-underline-offset: .22em;
+}
+#zuvi-midnight .guide-preview {
+  min-width: 0;
+  padding: clamp(8px, 1.1vw, 14px);
+  border: 1px solid var(--soft-line);
+  border-radius: 12px;
+  background: #26182a;
+}
+#zuvi-midnight .guide-preview figcaption {
+  padding-inline: 3px;
+}
+#zuvi-midnight .guide-body {
+  max-width: 710px;
+}
+#zuvi-midnight .guide-body > section,
+#zuvi-midnight .guide-body > .guide-links {
+  border-top: 1px solid var(--soft-line);
+}
+#zuvi-midnight .guide-body > section {
+  margin-top: 28px;
+}
+#zuvi-midnight .guide-body > section:first-child {
+  border: 0;
+  margin: 0;
+}
+#zuvi-midnight .guide-support summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  list-style: none;
+}
+#zuvi-midnight .guide-support summary::-webkit-details-marker { display: none; }
+#zuvi-midnight .guide-support summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-inline: 4px;
+  border: solid var(--amber);
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+}
+#zuvi-midnight .guide-support details[open] summary::after { rotate: 225deg; }
+#zuvi-midnight .privacy-topics a[aria-current="location"] {
+  color: var(--amber);
+  text-decoration-color: currentColor;
+}
+#zuvi-midnight .privacy-sections h2:target { color: var(--amber); }
+#zuvi-midnight .release-checksums dt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+#zuvi-midnight .checksum-copy {
+  min-height: 44px;
+  min-width: 60px;
+  padding: 0 9px;
+  border: 1px solid var(--soft-line);
+  border-radius: 7px;
+  background: #211624;
+  color: var(--paper);
+  font: 500 .875rem system-ui, sans-serif;
+  cursor: pointer;
+}
+#zuvi-midnight .checksum-copy:is(:hover,:focus-visible,[data-copied]) {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+#zuvi-midnight .reference-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#zuvi-midnight.missing-page {
+  background: linear-gradient(90deg, #180e1b 10%, #180e1bf2 35%, #180e1b38 98%),
+    var(--night) url('assets/midnight-projection.webp') 60% center / cover no-repeat;
+}
+#zuvi-midnight.missing-page .release-inner {
+  width: min(100%, 1124px);
+}
+#zuvi-midnight.missing-page .guide-links a {
+  color: var(--amber);
+}
+@media (max-width: 725px) {
+  #zuvi-midnight .guide-hero { grid-template-columns: minmax(0, 1fr); }
+  #zuvi-midnight.missing-page {
+    background-position: center, 70% center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #zuvi-midnight.reference-page .release-inner > :is(h1, .guide-hero, .guide-intro, .release-jumps) {
+    animation: site-reveal 440ms cubic-bezier(.18,.69,.26,1) backwards;
+  }
+  #zuvi-midnight .guide-support details[open] ol {
+    animation: backdrop-in 230ms ease-out backwards;
+  }
+  #zuvi-midnight .guide-support summary::after { transition: rotate 180ms ease; }
+}
+@media (max-width: 435px) {
+  #zuvi-midnight .midnight-hero nav { gap: 12px; }
+  #zuvi-midnight .midnight-hero .midnight-wordmark { gap: 7px; font-size: 27px; }
+  #zuvi-midnight .midnight-hero .midnight-wordmark img { width: 36px; height: 36px; }
+  #zuvi-midnight .midnight-nav-link { gap: 6px; padding-inline: 10px; font-size: .875rem; }
 }

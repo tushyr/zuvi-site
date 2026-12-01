@@ -85,8 +85,6 @@
     }
     if (walkthrough.hidden || reducedMotion.matches) {
       hero.style.removeProperty('--cover-offset');
-      hero.style.removeProperty('--beam-tilt');
-      hero.style.removeProperty('--beam-light');
     }
     if (walkthrough.hidden) return;
     const bounds = story.getBoundingClientRect();
@@ -113,8 +111,6 @@
     if (!reducedMotion.matches) {
       const phase = clamp(window.scrollY / Math.max(1, hero.offsetHeight));
       hero.style.setProperty('--cover-offset', `${Math.round(phase * 62)}px`);
-      hero.style.setProperty('--beam-tilt', `${(phase * 6).toFixed(2)}deg`);
-      hero.style.setProperty('--beam-light', (.15 + phase * .32).toFixed(2));
     }
   }
 

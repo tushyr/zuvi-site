@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=d4c6cc516e80">
+  <link rel="stylesheet" href="style.css?v=640e6ad85239">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Zuvi">
   <meta property="og:title" content="How to watch a video from your computer with friends online">
@@ -47,21 +47,37 @@
   </script>
 </head>
 <body>
-<main id="zuvi-midnight" class="release-page watch-guide">
+<main id="zuvi-midnight" class="release-page reference-page watch-guide guide-page">
   <article class="release-inner">
     <header class="release-header">
       <a href="./" class="midnight-wordmark" aria-label="Zuvi home"><img src="/favicon.png" width="44" height="44" alt=""><span>Zuvi</span></a>
       <a href="./#system-requirements">System requirements</a>
     </header>
-    <h1>How to host a <em>watch party</em></h1>
-    <p class="guide-intro">If the video is on your <span data-device-copy="name">computer</span>, you can host it with Zuvi. Friends open your invite link in a browser and watch in sync. They can join from a phone, tablet, or computer.</p>
-    <h2>Start a watch party</h2>
-    <ol>
-      <li><strong>Install Zuvi.</strong> <span data-device-copy="install">Install the app on the computer with the video.</span> <a href="./#download-details">Open downloads</a>.</li>
-      <li><strong>Choose the video.</strong> Open Zuvi and drop in the file or browse for it. If Zuvi needs to prepare the video, give it time before your friends are ready to watch.</li>
-      <li><strong>Start the room.</strong> Select <strong>Prepare screening</strong> for a new video or <strong>Open screening</strong> when it’s ready. Once the invite is available, select <strong>Copy invite link</strong> and send it to your friends.</li>
-      <li><strong>Keep Zuvi open while you watch.</strong> Your <span data-device-copy="name">computer</span> sends the video stream. Friends can use room chat or join voice if they grant microphone access.</li>
-    </ol>
+    <div class="guide-hero">
+      <div>
+        <h1>How to host a <em>watch party</em></h1>
+        <p class="guide-intro">Host from a video on your <span data-device-copy="name">computer</span>. Share the invite and friends can watch in sync from their browser.</p>
+        <nav class="guide-jumps" aria-label="Guide sections">
+          <a href="#start-a-room">Start a room</a>
+          <a href="#installation-heading">Install help</a>
+          <a href="#troubleshooting">Troubleshooting</a>
+        </nav>
+      </div>
+      <figure class="guide-preview">
+        <img src="assets/full/host-setup.webp" width="1606" height="597" alt="Zuvi’s Choose a video screen with a drop area and recent videos" decoding="async">
+        <figcaption>Choose and review a video in the Zuvi desktop app.</figcaption>
+      </figure>
+    </div>
+    <div class="guide-body">
+    <section aria-labelledby="start-a-room">
+      <h2 id="start-a-room">Start a watch party</h2>
+      <ol>
+        <li><strong>Install Zuvi.</strong> <span data-device-copy="install">Install the app on the computer with the video.</span> <a href="./#download-details">Open downloads</a>.</li>
+        <li><strong>Choose the video.</strong> Open Zuvi and drop in the file or browse for it. If Zuvi needs to prepare the video, give it time before your friends are ready to watch.</li>
+        <li><strong>Start the room.</strong> Select <strong>Prepare screening</strong> for a new video or <strong>Open screening</strong> when it’s ready. Once the invite is available, select <strong>Copy invite link</strong> and send it to your friends.</li>
+        <li><strong>Keep Zuvi open while you watch.</strong> Your <span data-device-copy="name">computer</span> sends the video stream. Friends can use room chat or join voice if they grant microphone access.</li>
+      </ol>
+    </section>
     <section class="guide-install" aria-labelledby="installation-heading">
       <h2 id="installation-heading">Install on Mac or Linux</h2>
       <h3 id="install-mac">macOS 15 or later</h3>
@@ -104,10 +120,11 @@
     </section>
     <h2>Where the video stays</h2>
     <p>When you host, the original video and any prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
-    <div class="guide-links">
+    <nav class="guide-links" aria-label="Helpful links">
       <a href="./#download-details">Get Zuvi</a>
       <a href="release-notes.html">Release notes and checksums</a>
       <a href="privacy.html">Privacy policy</a>
+    </nav>
     </div>
   </article>
 </main>
