@@ -73,6 +73,20 @@
   }
 
   if (mobile) {
+    const share = document.querySelector('.mobile-share');
+    if (share && navigator.clipboard?.writeText) {
+      share.hidden = false;
+      share.querySelector('button').addEventListener('click', async () => {
+        const status = share.querySelector('[role="status"]');
+        try {
+          await navigator.clipboard.writeText('https://getzuvi.in/');
+          status.textContent = 'Link copied. Send it to your computer.';
+        } catch {
+          status.textContent = 'Open getzuvi.in on your computer.';
+        }
+      });
+    }
+
     // Some iOS browsers still bounce the document at its edges.
     if (/iPhone|iPad|iPod|Mac/i.test(device)) {
       let previousTouch;
@@ -144,10 +158,10 @@
         target === 'mac-x64' ? 'Download for Mac · Intel' : 'Choose your Mac chip';
     } else {
       target = x64 ? 'linux' : undefined;
-      label = x64 ? 'Download for Linux · x64' : undefined;
+      label = x64 ? 'Download for Linux' : undefined;
       if (arm) {
         const notice = panel.querySelector('.download-compatibility');
-        notice.textContent = 'This device uses ARM. Zuvi for Linux currently requires an x64 PC.';
+        notice.textContent = 'Zuvi for Linux currently requires an Intel or AMD computer.';
         notice.hidden = false;
       }
     }

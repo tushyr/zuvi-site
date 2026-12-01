@@ -21,27 +21,10 @@
   document.documentElement.dataset.zuviOs = os;
   window.zuviDevice = { os, mobile, description, hints };
 
-  const pc = {
-    name: 'PC',
-    recommended: 'AMD Ryzen 5 5600G or Intel Core i5-12400 for typical 1080p hosting.'
-  };
   const copy = {
-    windows: {
-      ...pc,
-      support: 'Windows 11 on a 64-bit (x64) PC.',
-      install: 'Get Zuvi from the Microsoft Store on the PC with the video.'
-    },
-    mac: {
-      name: 'Mac',
-      support: 'macOS 15 or later on Apple Silicon or Intel. Check About This Mac for your chip.',
-      recommended: 'On Apple Silicon, an Apple M1 or newer is a practical starting point.',
-      install: 'Download Zuvi for your Mac. Check About This Mac to choose Apple Silicon or Intel.'
-    },
-    linux: {
-      ...pc,
-      support: 'Linux x64. Tested on Ubuntu and Xubuntu 24.04.',
-      install: 'Get the x64 AppImage or the Debian / Ubuntu package for the PC with the video.'
-    }
+    windows: { name: 'PC' },
+    mac: { name: 'Mac' },
+    linux: { name: 'PC' }
   }[os];
   if (!copy) return;
 

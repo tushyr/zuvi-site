@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=7d55be7bde58">
+  <link rel="stylesheet" href="style.css?v=f4911ba8acad">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Zuvi">
   <meta property="og:title" content="How to watch a video from your computer with friends online">
@@ -21,7 +21,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="device.js?v=a9875900fd9b" defer></script>
+  <script src="device.js?v=f4b27b9ba7da" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +45,7 @@
     "inLanguage": "en"
   }
   </script>
-  <script src="reference.js?v=ba851e6780d0" defer></script>
+  <script src="reference.js?v=60a0266fc634" defer></script>
 </head>
 <body>
 <main id="zuvi-midnight" class="release-page reference-page watch-guide guide-page">
@@ -61,21 +61,22 @@
           <a href="#start-a-room">I’m hosting</a>
           <a href="#join-room">I’m joining</a>
           <a href="#installation-heading">Install help</a>
+          <a href="#check-setup">Check my setup</a>
           <a href="#troubleshooting">Something went wrong</a>
         </nav>
       </div>
       <figure class="guide-preview">
-        <img src="assets/full/host-setup.webp" width="1606" height="597" alt="Zuvi’s Choose a video screen with a drop area and recent videos" decoding="async">
-        <figcaption>Choose and review a video in the Zuvi desktop app.</figcaption>
+        <img src="assets/choose-video.png" width="405" height="440" alt="Zuvi’s Choose a video screen and its drop area" decoding="async">
+        <figcaption>Choose a local file in the Zuvi desktop app.</figcaption>
       </figure>
     </div>
     <section id="start-a-room" class="room-setup" aria-labelledby="room-setup-heading">
       <h2 id="room-setup-heading">Open your first screening</h2>
       <ol class="room-steps">
-        <li><div><h3>Choose your movie</h3><p>Install Zuvi on the computer with the video. Open the app and drop in your file, or browse for it.</p><a href="./#download-details">Choose a download</a></div></li>
-        <li><div><h3>Prepare the screening</h3><p>Review the video and choose a playback quality. Select <strong>Prepare screening</strong> if Zuvi needs to get the file ready, or <strong>Open screening</strong> if it’s ready to use.</p></div></li>
-        <li><div><h3>Send the invite</h3><p>When it’s available, select <strong>Copy invite link</strong> and send it to your guests. In the browser, they can enter a name and select <strong>Join screening</strong>.</p><a href="#join-room">See what guests do</a></div></li>
-        <li><div><h3>Keep the room running</h3><p>Open the player and keep Zuvi running on an awake computer. It streams the video while you watch. Guests can use chat or grant microphone access to join voice.</p></div></li>
+        <li><div><h3>Choose your video</h3><p>Install Zuvi on the computer with the video. Open the app and drop in your file, or browse for it.</p><a href="./#download-details">Choose a download</a></div></li>
+        <li><div><h3>Prepare the screening</h3><p>Review the video and choose a playback quality. Select <strong>Prepare screening</strong> if Zuvi needs to get the file ready, or <strong>Open screening</strong> if it’s ready to use. When available, Zuvi shows your progress and an estimated time remaining.</p></div></li>
+        <li><div><h3>Send the invite</h3><p>When you see <strong>Invite ready</strong>, select <strong>Copy invite link</strong>. You can send it while the video is getting ready. In the browser, they can enter a name and select <strong>Join screening</strong>.</p><a href="#join-room">See what guests do</a></div></li>
+        <li><div><h3>Keep the room running</h3><p>Open the player and keep Zuvi running on an awake computer. It streams the video while you watch. Guests can use chat or choose to join voice. To let only the host pause or seek, open the <strong>Room</strong> menu and turn on <strong>Host-only playback controls</strong>.</p></div></li>
       </ol>
     </section>
     <div class="guide-body room-reference">
@@ -95,10 +96,15 @@
           <div><dt>Chip starts with Apple</dt><dd>Choose <strong>Apple Silicon</strong>.</dd></div>
           <div><dt>Processor says Intel</dt><dd>Choose <strong>Intel</strong>.</dd></div>
         </dl>
-        <p>Zuvi requires macOS 15 or later. Open the DMG and drag Zuvi into Applications. These builds are unnotarized, so macOS may ask you to review the app before opening it.</p>
+        <p>Zuvi requires macOS 15 or later. Open the DMG and drag Zuvi into Applications.</p>
+        <details class="mac-first-open">
+          <summary>If macOS blocks Zuvi on first launch</summary>
+          <p>Apple hasn’t notarized this build. If you trust the download and have verified its checksum, try opening Zuvi once, then go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> and confirm.</p>
+          <p><a href="release-notes.html#checksums">Verify the installer</a> · <a href="https://support.apple.com/en-us/102445">Apple’s first-open instructions</a></p>
+        </details>
         <a href="./#download-details">Back to downloads</a>
       </div>
-      <h3 id="install-linux">Linux x64</h3>
+      <h3 id="install-linux">Linux on Intel or AMD</h3>
       <p>On Ubuntu or Debian, open the <strong>.deb</strong> with your package installer. For the <strong>AppImage</strong>, make it executable in the file’s permissions and then open it. If the AppImage will not launch on Ubuntu, try the .deb package.</p>
     </section>
     <section class="guide-support" aria-labelledby="troubleshooting">
@@ -132,6 +138,29 @@
       <h2 id="report-bug">Report a bug</h2>
       <p>Email <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report">tushyplee@gmail.com</a>. Include the Zuvi version, device and browser, what you expected, and what happened. For a room issue, say whether it affected the host, one guest, or every guest.</p>
       <div class="report-tools"><button type="button" data-copy-report="address" hidden>Copy email address</button><button type="button" data-copy-report="template" hidden>Copy report template</button><span role="status"></span></div>
+    </section>
+    <section class="setup-check-section" aria-labelledby="setup-check-title">
+      <details id="check-setup" class="setup-check">
+        <summary id="setup-check-title">Check my setup</summary>
+        <p>Use this on the computer that will host. The numbers are planning estimates for a watch party.</p>
+        <dl class="setup-reference">
+          <div><dt>Computer</dt><dd>Windows 11 or Linux on a 64-bit Intel or AMD PC, or macOS 15 or later on Apple Silicon or Intel. Linux testing covers Ubuntu and Xubuntu 24.04.</dd></div>
+          <div><dt>Memory and processor</dt><dd>For typical 1080p hosting, 8 GB RAM and a mid-range processor are a practical starting point, such as a Ryzen 5 5600G, Core i5-12400, or Apple M1.</dd></div>
+          <div><dt>Working space</dt><dd>If Zuvi needs to make a playback copy, allow about 15 GB of extra space for a full-length video. Remove copies from Storage &amp; prepared videos whenever you need the space back. Your originals stay in place.</dd></div>
+        </dl>
+        <form class="setup-estimate" hidden>
+          <label for="setup-room-size">Example screening</label>
+          <select id="setup-room-size" name="room">
+            <option value="small">2 guests at 720p</option>
+            <option value="large">4 guests at 1080p</option>
+          </select>
+          <label for="setup-upload">Host upload speed in Mbps</label>
+          <input id="setup-upload" name="upload" type="number" min="0" step="any" required placeholder="From your speed test">
+          <button type="submit">Compare upload speed</button>
+          <output aria-live="polite"></output>
+        </form>
+        <noscript><p>Allow about 10 Mbps for 2 guests at 720p or 30–40 Mbps for 4 guests at 1080p.</p></noscript>
+      </details>
     </section>
     <section class="guide-local"><h2>Where the video stays</h2>
     <p>When you host, the original video and any prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p></section>

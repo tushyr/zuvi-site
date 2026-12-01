@@ -54,10 +54,28 @@
 
   function openHelp() {
     const target = document.getElementById(location.hash.slice(1));
-    if (target?.matches('.guide-support details')) target.open = true;
+    if (target?.matches('.guide-support details, .setup-check')) target.open = true;
   }
   openHelp();
   window.addEventListener('hashchange', openHelp);
+  const estimate = document.querySelector('.setup-estimate');
+  if (estimate) {
+    const output = estimate.querySelector('output');
+    estimate.hidden = false;
+    estimate.addEventListener('input', () => { output.textContent = ''; });
+    estimate.addEventListener('submit', event => {
+      event.preventDefault();
+      const upload = estimate.elements.upload.valueAsNumber;
+      const large = estimate.elements.room.value === 'large';
+      const range = large ? '30–40 Mbps' : 'about 10 Mbps';
+      if (upload < (large ? 30 : 10)) {
+        output.textContent = 'Below the planning estimate of ' + range + '. Try fewer guests or a lower video quality.';
+      } else {
+        output.textContent = 'Planning estimate: ' + range + '. Your upload reaches the lower end. Try the invite with one guest first.';
+      }
+    });
+  }
+
   const report = document.querySelector('.report-tools');
   if (report && navigator.clipboard?.writeText) {
     for (const button of report.querySelectorAll('button')) {

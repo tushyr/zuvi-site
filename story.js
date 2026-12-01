@@ -281,53 +281,6 @@
 })();
 
 (() => {
-  const toggle = document.querySelector('#sync-toggle');
-  if (!toggle) return;
-  const demo = toggle.closest('.sync-example');
-  const state = demo.querySelector('#sync-state');
-  const clocks = demo.querySelectorAll('time');
-  const frames = demo.querySelectorAll('.film-count');
-  const duration = 6000;
-  let elapsed = 0;
-  let started;
-  let frame;
-  function render() {
-    const seconds = Math.floor(elapsed / 1000);
-    for (const frame of frames) frame.textContent = Math.max(1, 5 - seconds);
-    demo.toggleAttribute('data-film-started', seconds >= 5);
-    for (const clock of clocks) clock.textContent = '0:' + String(seconds).padStart(2, '0');
-    demo.style.setProperty('--sweep', (elapsed % 1000 / 1000) + 'turn');
-  }
-  function pause() {
-    cancelAnimationFrame(frame);
-    started = undefined;
-    toggle.textContent = elapsed >= duration ? 'Replay demo' : 'Play demo';
-    state.textContent = elapsed >= duration ? 'Both screens finished' : 'Both screens paused';
-  }
-  function tick(now) {
-    elapsed = Math.min(now - started, duration);
-    render();
-    if (elapsed >= duration) pause();
-    else frame = requestAnimationFrame(tick);
-  }
-  demo.classList.add('demo-ready');
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    if (started !== undefined) return pause();
-    if (elapsed >= duration) elapsed = 0;
-    started = performance.now() - elapsed;
-    toggle.textContent = 'Pause demo';
-    state.textContent = 'Both screens playing';
-    frame = requestAnimationFrame(tick);
-  });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && started !== undefined) pause(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting && started !== undefined) pause();
-  }).observe(demo);
-})();
-
-
-(() => {
   const replay = document.querySelector('.invite-replay');
   if (!replay) return;
   const scene = document.querySelector('.invite-scene');
@@ -335,7 +288,7 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   scene.querySelector('.third-window').addEventListener('animationend', () => {
-    status.textContent = 'Amir and Rowan joined from their browsers.';
+    status.textContent = 'Both guests joined from their browsers.';
   });
   replay.hidden = false;
   replay.addEventListener('click', () => {
@@ -344,6 +297,27 @@
     // Flush the reset so a second click restarts the lighting sequence.
     void scene.offsetWidth;
     scene.classList.add('is-replaying');
-    if (reducedMotion.matches) status.textContent = 'Amir and Rowan joined from their browsers.';
+    if (reducedMotion.matches) status.textContent = 'Both guests joined from their browsers.';
   });
+})();
+
+(() => {
+  const demo = document.querySelector('.hero-demo-screen');
+  if (!demo) return;
+  const video = demo.querySelector('video');
+  const play = demo.querySelector('button');
+  play.hidden = false;
+  play.addEventListener('click', () => {
+    for (const source of video.querySelectorAll('source[data-src]')) {
+      source.src = source.dataset.src;
+      source.removeAttribute('data-src');
+    }
+    video.controls = true;
+    play.hidden = true;
+    video.focus({ preventScroll: true });
+    video.load();
+    video.play().catch(() => {
+      // The native control still lets viewers retry after a blocked or interrupted play.
+    });
+  }, { once: true });
 })();

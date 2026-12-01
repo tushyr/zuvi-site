@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { chromium, firefox, webkit, devices } from 'playwright';
 
 const root = new URL('../', import.meta.url);
-const types = { html: 'text/html', css: 'text/css', js: 'application/javascript', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
+const types = { html: 'text/html', css: 'text/css', js: 'application/javascript', png: 'image/png', mp4: 'video/mp4', webm: 'video/webm', svg: 'image/svg+xml', webp: 'image/webp' };
 const server = createServer(async (request, response) => {
   const file = new URL(request.url, 'http://localhost').pathname.slice(1) || 'index.html';
   const extension = file.split('.').at(-1);
@@ -26,8 +26,16 @@ async function check(label, engine, options, launch = {}) {
     const page = await browser.newPage({ ...options, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(origin);
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
     assert.equal(await page.evaluate(() => scrollY), 0);
+    const roomDemo = page.locator('.hero-demo video');
+    await roomDemo.waitFor();
+    assert.equal(await roomDemo.locator('source').count(), 2);
+    if (engine !== webkit) {
+      await page.getByRole('button', { name: 'Play the 15-second demo' }).click();
+      await page.waitForFunction(() => document.querySelector('.hero-demo video').currentTime > 0);
+      await roomDemo.evaluate(video => video.pause());
+    }
     const footer = page.locator('#site-footer');
     assert.equal(await footer.isVisible(), false, 'The landing page should hide the footer');
     await page.getByRole('link', { name: 'See how it works' }).click();
@@ -39,7 +47,7 @@ async function check(label, engine, options, launch = {}) {
       ['Watch party guide', 'Release notes', 'Privacy policy', 'Report a bug']);
     await page.getByRole('link', { name: 'Zuvi home', exact: true }).click();
     await footer.waitFor({ state: 'hidden' });
-    await page.goto(origin);
+    await page.goto(origin, { waitUntil: 'domcontentloaded' });
     if (engine === webkit) await page.getByRole('link', { name: 'Skip to screening checklist' }).focus();
     else await page.keyboard.press('Tab');
     assert(await page.getByRole('link', { name: 'Skip to screening checklist' }).evaluate((link) => document.activeElement === link));
@@ -50,7 +58,7 @@ async function check(label, engine, options, launch = {}) {
     await opener.click();
     const modal = page.getByRole('dialog', { name: 'Download Zuvi' });
     await modal.waitFor();
-    assert.equal(await modal.locator('.download-size').count(), 4);
+    assert.equal(await modal.locator('.download-size').count(), 0);
     const logos = modal.locator('.platform-logo');
     assert.equal(await logos.count(), 3);
     await page.waitForFunction(() => [...document.querySelectorAll('.platform-logo')].every(image => image.complete && image.naturalWidth > 0));
@@ -64,19 +72,11 @@ async function check(label, engine, options, launch = {}) {
     assert(await opener.evaluate((link) => link === document.activeElement));
     await page.locator('.chapter-guide a[href="#invite"]').click();
     await page.getByRole('button', { name: 'Replay the invite' }).click();
-    await page.getByText('Amir and Rowan joined from their browsers.').waitFor();
+    await page.getByText('Both guests joined from their browsers.').waitFor();
     const rooms = page.locator('.host-window, .guest-window, .third-window');
     assert.deepEqual(await rooms.evaluateAll(windows => windows.map(window => getComputedStyle(window).opacity)), ['1', '1', '1']);
     await page.locator('.chapter-guide a[href="#watch"]').click();
     const zoom = page.getByRole('link', { name: 'Enlarge screenshot of room chat' });
-    await page.getByRole('button', { name: 'Play demo' }).click();
-    await page.waitForFunction(() => document.querySelector('.film-count').textContent === '4');
-    await page.getByRole('button', { name: 'Pause demo' }).click();
-    const frames = await page.locator('.film-count').allTextContents();
-    assert.equal(frames[0], frames[1]);
-    assert.notEqual(frames[0], '5');
-    const times = await page.locator('.screen-credit time').allTextContents();
-    assert.equal(times[0], times[1]);
     await zoom.click();
     await page.getByRole('button', { name: 'Next screenshot' }).click();
     await page.getByRole('button', { name: 'Previous screenshot' }).click();
@@ -113,6 +113,15 @@ async function check(label, engine, options, launch = {}) {
     assert.equal(await page.locator('.release-checksums code').count(), 4);
     await page.getByRole('link', { name: 'Checksums', exact: true }).click();
     assert.equal(new URL(page.url()).hash, '#checksums');
+    await page.goto(origin + '/watch-party-guide.html#check-setup');
+    await page.locator('.setup-check[open]').waitFor();
+    await page.getByLabel('Host upload speed in Mbps').fill('5');
+    await page.getByRole('button', { name: 'Compare upload speed' }).click();
+    await page.getByText('Below the planning estimate', { exact: false }).waitFor();
+    await page.getByLabel('Example screening').selectOption('large');
+    await page.getByLabel('Host upload speed in Mbps').fill('40');
+    await page.getByRole('button', { name: 'Compare upload speed' }).click();
+    await page.getByText('Your upload reaches the lower end', { exact: false }).waitFor();
     await page.goto(origin + '/watch-party-guide.html#troubleshooting');
     const inviteHelp = page.locator('.guide-support summary').filter({ hasText: 'The invite won’t open' });
     if (options.hasTouch) await inviteHelp.tap();
