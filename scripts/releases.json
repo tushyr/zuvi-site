@@ -48,10 +48,22 @@
     "desktopTag": "v6.2.134-desktop",
     "windowsVersion": "6.2.134.0",
     "notes": [
-      "HDR10 and HLG movies are converted to SDR during preparation for compatible playback.",
-      "Voice refreshes its relay settings after a reconnect. Private Tailscale invites use HTTPS for microphone access.",
-      "Subtitle imports preserve dialogue. Chat recognizes mentions after opening punctuation. Removing a guest blocks that browser from rejoining.",
-      "The opening animation runs across all three desktop editions. Phones and portrait tablets can open Movie Info from the Room menu without an automatic interruption."
+      {
+        "title": "Video preparation",
+        "body": "HDR10 and HLG movies are converted to SDR during preparation for compatible playback."
+      },
+      {
+        "title": "Voice and invites",
+        "body": "Voice refreshes its relay settings after a reconnect. Private Tailscale invites use HTTPS for microphone access."
+      },
+      {
+        "title": "Subtitles and room chat",
+        "body": "Subtitle imports preserve dialogue. Chat recognizes mentions after opening punctuation. Removing a guest blocks that browser from rejoining."
+      },
+      {
+        "title": "Desktop and mobile",
+        "body": "The opening animation runs across all three desktop editions. Phones and portrait tablets can open Movie Info from the Room menu without an automatic interruption."
+      }
     ]
   }
 }

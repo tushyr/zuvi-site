@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2d4845b0e83d">
+  <link rel="stylesheet" href="style.css?v=47f95a170c57">
   <link rel="canonical" href="https://getzuvi.in/release-notes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zuvi">
@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://getzuvi.in/assets/midnight-projection-share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
-  <script src="reference.js?v=ea1cf721ba9b" defer></script>
+  <script src="reference.js?v=ba851e6780d0" defer></script>
 </head>
 <body>
 <main id="zuvi-midnight" class="release-page reference-page release-notes-page">
@@ -35,20 +35,16 @@
       <a href="#desktop-notes">macOS and Linux</a>
       <a href="#checksums">Checksums</a>
     </nav>
-    <section class="shared-changes"><h2>What changed in 6.2.134</h2><ul>
-      <li>HDR10 and HLG movies are converted to SDR during preparation for compatible playback.</li>
-      <li>Voice refreshes its relay settings after a reconnect. Private Tailscale invites use HTTPS for microphone access.</li>
-      <li>Subtitle imports preserve dialogue. Chat recognizes mentions after opening punctuation. Removing a guest blocks that browser from rejoining.</li>
-      <li>The opening animation runs across all three desktop editions. Phones and portrait tablets can open Movie Info from the Room menu without an automatic interruption.</li>
-    </ul></section>
+    <section class="shared-changes" aria-labelledby="shared-changes-title"><h2 id="shared-changes-title">What changed in 6.2.134</h2><dl><div><dt>Video preparation</dt><dd>HDR10 and HLG movies are converted to SDR during preparation for compatible playback.</dd></div><div><dt>Voice and invites</dt><dd>Voice refreshes its relay settings after a reconnect. Private Tailscale invites use HTTPS for microphone access.</dd></div><div><dt>Subtitles and room chat</dt><dd>Subtitle imports preserve dialogue. Chat recognizes mentions after opening punctuation. Removing a guest blocks that browser from rejoining.</dd></div><div><dt>Desktop and mobile</dt><dd>The opening animation runs across all three desktop editions. Phones and portrait tablets can open Movie Info from the Room menu without an automatic interruption.</dd></div></dl></section>
+    <h2 class="package-heading">Current builds</h2>
     <div class="current-releases">
       <section aria-labelledby="windows-notes">
-        <h2 id="windows-notes">Windows · Microsoft Store</h2>
+        <h3 id="windows-notes"><img src="assets/download-windows.svg" width="20" height="20" alt="">Windows · Microsoft Store</h3>
         <p class="release-label">6.2.134.0 · x64</p>
         <p class="release-action"><a href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Open in Microsoft Store</a></p>
       </section>
       <section aria-labelledby="desktop-notes">
-        <h2 id="desktop-notes">macOS and Linux</h2>
+        <h3 id="desktop-notes"><img class="platform-apple" src="assets/download-apple.svg" width="19" height="19" alt=""><img class="platform-linux" src="assets/download-linux.svg" width="19" height="19" alt="">macOS and Linux</h3>
         <p class="release-label">Zuvi 6.2.134 · <time datetime="2026-11-30">30 November 2026</time></p>
         <p>Choose the text encoding when importing older subtitle files.</p>
         <p class="release-action"><a href="./#download-details">Choose a download</a></p>
@@ -64,7 +60,13 @@
     <section class="checksum-section" aria-labelledby="checksums">
       <h2 id="checksums">SHA-256 checksums</h2>
       <p>Match your Mac or Linux installer’s filename to its checksum below.</p>
-      <details class="verify-file"><summary>Verify a download</summary><p>Open a terminal in your download folder. On macOS, run <code>shasum -a 256 Zuvi-mac-arm64.dmg</code>. On Linux, run <code>sha256sum Zuvi-linux-x64.AppImage</code>. Substitute your installer’s filename and compare the entire hash with the matching value below.</p></details>
+      <details class="verify-file">
+        <summary>How to verify a download</summary>
+        <p>Open a terminal in your Downloads folder and substitute the name of your installer in the command for your system.</p>
+        <dl><div><dt>macOS</dt><dd><code>shasum -a 256 Zuvi-mac-arm64.dmg</code></dd></div>
+        <div><dt>Linux</dt><dd><code>sha256sum Zuvi-linux-x64.AppImage</code></dd></div></dl>
+        <p>Compare all 64 characters with the matching checksum below.</p>
+      </details>
       <dl class="release-checksums">
         <div><dt>Zuvi-mac-arm64.dmg</dt><dd><code>2ce788a135e5a4a396606ef0500d6323cd118e33679bf755b75ede5dd4f26269</code></dd></div>
         <div><dt>Zuvi-mac-x64.dmg</dt><dd><code>c2899920147dad4155b2a9acf3ff6472a7842cfb292d10242151f1b8f58d733a</code></dd></div>
@@ -74,7 +76,7 @@
     </section>
     <!-- release:end -->
     <p class="reference-status" role="status"></p>
-    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p>Zuvi™　© 2026 Zuvi. All rights reserved.</p></footer>
+    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p></footer>
   </div>
 </main>
 </body>

@@ -36,6 +36,22 @@
     }
   }
 
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  if ('IntersectionObserver' in window) {
+    const entrance = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        if (motion.matches && target.animate) target.animate([
+          { opacity: .72, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'none' },
+        ], { duration: 320, easing: 'ease-out' });
+        entrance.unobserve(target);
+      }
+    }, { threshold: .12 });
+    document.querySelectorAll('.guide-page .room-steps li, .guide-page .room-reference > section, .release-notes-page .shared-changes, .release-notes-page .current-releases > section, .release-notes-page .checksum-section, .privacy-page .privacy-sections > section, .reference-page .ref-footer')
+      .forEach(element => entrance.observe(element));
+  }
+
   function openHelp() {
     const target = document.getElementById(location.hash.slice(1));
     if (target?.matches('.guide-support details')) target.open = true;

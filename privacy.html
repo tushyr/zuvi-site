@@ -8,8 +8,10 @@
   <title>Privacy policy | Zuvi</title>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="canonical" href="https://getzuvi.in/privacy.html">
-  <link rel="stylesheet" href="style.css?v=2d4845b0e83d">
-  <script src="reference.js?v=ea1cf721ba9b" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=47f95a170c57">
+  <script src="reference.js?v=ba851e6780d0" defer></script>
 </head>
 <body>
 <main id="zuvi-midnight" class="release-page reference-page privacy-page">
@@ -21,6 +23,7 @@
     <p class="guide-intro">This policy covers the Zuvi desktop app, its screening rooms, and getzuvi.in.</p>
     <div class="privacy-layout">
       <nav class="privacy-topics" aria-label="Privacy topics">
+        <strong>On this page</strong>
         <a href="#stored-data">What stays on your computer</a>
         <a href="#screening">What guests can see</a>
         <a href="#services">When services receive information</a>
@@ -40,16 +43,16 @@
         <section aria-labelledby="services">
           <h2 id="services">When services receive information</h2>
           <p>Zuvi asks for microphone access when you join voice. Audio travels to other voice participants over WebRTC, directly or through a configured relay. Leaving voice releases the microphone. Zuvi has no built-in voice recording feature.</p>
-          <ul>
-            <li>Public invites use Cloudflare Tunnel. Private invites can use Tailscale. Voice uses STUN and may use a TURN relay. These services process connection information, including IP addresses.</li>
-            <li>Movie Info sends title searches to TMDB when lookup is configured. TMDB also serves artwork.</li>
-            <li>When you browse or view GIFs, GIPHY receives requests such as searches or GIF identifiers and connection information. Recent GIF identifiers are stored in your browser.</li>
-            <li>For previews of links shared in chat, the host’s computer requests the linked page and any redirects. The destination receives the URL and the host’s connection information. Clicking a link contacts the destination from your own browser.</li>
-          </ul>
+          <dl class="privacy-services">
+            <div><dt>Invites and voice</dt><dd>Public invites use Cloudflare Tunnel. Private invites can use Tailscale. Voice uses STUN and may use a TURN relay. These services process connection information, including IP addresses.</dd></div>
+            <div><dt>Movie Info</dt><dd>Movie Info sends title searches to TMDB when lookup is configured. TMDB also serves artwork.</dd></div>
+            <div><dt>GIFs in chat</dt><dd>When you browse or view GIFs, GIPHY receives requests such as searches or GIF identifiers and connection information. Recent GIF identifiers are stored in your browser.</dd></div>
+            <div><dt>Link previews</dt><dd>For previews of links shared in chat, the host’s computer requests the linked page and any redirects. The destination receives the URL and the host’s connection information. Clicking a link contacts the destination from your own browser.</dd></div>
+          </dl>
         </section>
         <section aria-labelledby="website">
           <h2 id="website">Website and downloads</h2>
-          <p>GitHub Pages hosts getzuvi.in. The homepage, guide, and release notes may request typefaces from Google Fonts. These services can receive your browser’s connection information. Windows downloads open Microsoft Store. Mac and Linux downloads are hosted by GitHub. Those services process visits and downloads under their own policies.</p>
+          <p>GitHub Pages hosts getzuvi.in. Website pages may request typefaces from Google Fonts. These services can receive your browser’s connection information. Windows downloads open Microsoft Store. Mac and Linux downloads are hosted by GitHub. Those services process visits and downloads under their own policies.</p>
         </section>
         <section aria-labelledby="support">
           <h2 id="support">Analytics and support</h2>
@@ -61,7 +64,7 @@
         </section>
       </div>
     </div>
-    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p>Zuvi™　© 2026 Zuvi. All rights reserved.</p></footer>
+    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p></footer>
   </article>
 </main>
 </body>

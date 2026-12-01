@@ -108,15 +108,17 @@ function notesMarkup({ desktop, windows, sharedEdition }) {
       <a href="#desktop-notes">macOS and Linux</a>
       <a href="#checksums">Checksums</a>
     </nav>
-    ${shared ? '<section class="shared-changes"><h2>What changed in ' + version + '</h2>' + list(sharedEdition.notes) + '</section>' : ''}
+    ${shared ? '<section class="shared-changes" aria-labelledby="shared-changes-title"><h2 id="shared-changes-title">What changed in ' + version +
+      '</h2><dl>' + sharedEdition.notes.map(({ title, body }) => '<div><dt>' + escape(title) + '</dt><dd>' + escape(body) + '</dd></div>').join('') + '</dl></section>' : ''}
+    <h2 class="package-heading">Current builds</h2>
     <div class="current-releases">
       <section aria-labelledby="windows-notes">
-        <h2 id="windows-notes">Windows · Microsoft Store</h2>
+        <h3 id="windows-notes"><img src="assets/download-windows.svg" width="20" height="20" alt="">Windows · Microsoft Store</h3>
         <p class="release-label">${windows[0].version} · x64</p>
 ${shared ? '' : '        ' + list(windows[0].notes) + '\n'}        <p class="release-action"><a href="${store}">Open in Microsoft Store</a></p>
       </section>
       <section aria-labelledby="desktop-notes">
-        <h2 id="desktop-notes">macOS and Linux</h2>
+        <h3 id="desktop-notes"><img class="platform-apple" src="assets/download-apple.svg" width="19" height="19" alt=""><img class="platform-linux" src="assets/download-linux.svg" width="19" height="19" alt="">macOS and Linux</h3>
         <p class="release-label">Zuvi ${version} · <time datetime="${desktop.date}">${dateFormat.format(new Date(desktop.date))}</time></p>
         ${shared ? '<p>Choose the text encoding when importing older subtitle files.</p>' : list(desktop.notes)}
         <p class="release-action"><a href="./#download-details">Choose a download</a></p>
@@ -125,7 +127,13 @@ ${shared ? '' : '        ' + list(windows[0].notes) + '\n'}        <p class="rel
     <section class="checksum-section" aria-labelledby="checksums">
       <h2 id="checksums">SHA-256 checksums</h2>
       <p>Match your Mac or Linux installer’s filename to its checksum below.</p>
-      <details class="verify-file"><summary>Verify a download</summary><p>Open a terminal in your download folder. On macOS, run <code>shasum -a 256 Zuvi-mac-arm64.dmg</code>. On Linux, run <code>sha256sum Zuvi-linux-x64.AppImage</code>. Substitute your installer’s filename and compare the entire hash with the matching value below.</p></details>
+      <details class="verify-file">
+        <summary>How to verify a download</summary>
+        <p>Open a terminal in your Downloads folder and substitute the name of your installer in the command for your system.</p>
+        <dl><div><dt>macOS</dt><dd><code>shasum -a 256 Zuvi-mac-arm64.dmg</code></dd></div>
+        <div><dt>Linux</dt><dd><code>sha256sum Zuvi-linux-x64.AppImage</code></dd></div></dl>
+        <p>Compare all 64 characters with the matching checksum below.</p>
+      </details>
       <dl class="release-checksums">
         ${artifacts.map(([file]) => '<div><dt>' + file + '</dt><dd><code>' + desktop.assets[file].sha256 + '</code></dd></div>').join('\n        ')}
       </dl>

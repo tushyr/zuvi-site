@@ -221,8 +221,8 @@ html:not([data-zuvi-os="mobile"]) #zuvi-midnight .midnight-compat[open] > summar
   font-size: .875rem;
 }
 #zuvi-midnight:has(#walkthrough[hidden]) .midnight-footer { display: none; }
-#zuvi-midnight .midnight-footer nav { padding-top: 0; flex-wrap: wrap; justify-content: flex-start; gap: 2px 20px; }
-#zuvi-midnight .midnight-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+#zuvi-midnight :is(.midnight-footer,.ref-footer) nav { padding: 0; flex-wrap: wrap; justify-content: flex-start; gap: 0 24px; }
+
 #zuvi-midnight .footer-legal { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .8125rem; }
 #zuvi-midnight .midnight-closing > .midnight-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
 #zuvi-midnight .midnight-closing h2 { font-size: clamp(36px, 5vw, 60px); }
@@ -518,13 +518,31 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   .download-options a,.download-dismiss button,.chapter-guide a,.troubleshooting summary):active {
   filter: brightness(.9);
 }
-#zuvi-midnight .midnight-footer a {
-  text-decoration-color: #e8cdd65e;
-  text-underline-offset: .22em;
-}
-#zuvi-midnight .midnight-footer a:is(:hover,:focus-visible,:active) {
+#zuvi-midnight :is(.midnight-footer,.ref-footer) nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--paper);
-  text-decoration-color: currentColor;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+#zuvi-midnight :is(.midnight-footer,.ref-footer) nav a:is(:hover,:focus-visible,:active) {
+  color: var(--amber);
+}
+#zuvi-midnight :is(.midnight-footer,.ref-footer) nav a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+#zuvi-midnight :is(.midnight-footer,.ref-footer) .footer-legal { margin-top: 6px; color: var(--quiet); }
+@media (max-width: 480px) {
+  #zuvi-midnight :is(.midnight-footer,.ref-footer) nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 14px;
+  }
+  #zuvi-midnight :is(.midnight-footer,.ref-footer) nav a { justify-self: start; }
 }
 #zuvi-midnight .troubleshooting summary { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; list-style: none; }
 #zuvi-midnight .troubleshooting summary::-webkit-details-marker { display: none; }
@@ -569,7 +587,7 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   }
   #zuvi-midnight :is(.midnight-wordmark,.midnight-nav-link,.midnight-download,.midnight-compat > summary,
     .download-options a,.download-dismiss button,.chapter-guide a,.troubleshooting summary):active { scale: .975; }
-  #zuvi-midnight .midnight-footer a { transition: color 140ms ease, text-decoration-color 140ms ease; }
+  #zuvi-midnight :is(.midnight-footer,.ref-footer) nav a { transition: color 140ms ease; }
   #zuvi-midnight .screenshot-zoom::after { transition: opacity 150ms ease; }
   #zuvi-midnight .motion-ready [data-reveal] { opacity: .72; translate: 0 18px; }
   #zuvi-midnight .motion-ready [data-reveal].in-view { opacity: 1; translate: 0 0; }
@@ -604,7 +622,7 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 #zuvi-midnight.release-page { min-height: 100svh; font-size: 1rem; }
 #zuvi-midnight .release-inner { width: min(100%, 760px); margin-inline: auto; padding: 20px clamp(16px, 5vw, 44px) 54px; }
 #zuvi-midnight .release-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: clamp(25px, 5vw, 48px); }
-#zuvi-midnight .release-header > a:last-child { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: var(--quiet); }
+#zuvi-midnight .release-header > a:not(.midnight-wordmark) { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem; color: var(--quiet); }
 #zuvi-midnight .release-inner h1 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); line-height: 1.08; text-wrap: balance; }
 #zuvi-midnight .release-inner em { color: var(--amber); }
 #zuvi-midnight .release-inner .release-version { margin-top: 18px; color: var(--quiet); }
@@ -968,7 +986,7 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .guest-title { display:block }
 .demo-transport button,.report-tools button {min-height:44px;background:#ffd18c;color:#271525;font:inherit;font-weight:600;padding:6px 18px;border:0;border-radius:6px;cursor:pointer}
 #zuvi-midnight .chapter-watch .room-shot {max-width:760px;margin:auto}
 #zuvi-midnight .ref-footer {margin:3rem auto 0;border-top:1px solid #ffffff24;padding:1.4rem 0;color:var(--quiet);font-size:.9rem}
-.ref-footer nav,.report-tools {display:flex;gap:12px 22px;flex-wrap:wrap}.ref-footer p {margin-top:1rem}
+.report-tools {display:flex;gap:12px 22px;flex-wrap:wrap}
 #zuvi-midnight .verify-file {margin:1.3rem 0}.verify-file summary {cursor:pointer}.verify-file code {overflow-wrap:anywhere}
 @media(max-width:750px){
  #zuvi-midnight .night-chapter {display:block}
@@ -996,7 +1014,6 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .guest-title { display:block }
  #zuvi-midnight .night-chapter .chapter-heading h2 {font-size:clamp(42px,4.8vw,70px)}
 }
 html[data-zuvi-os="mobile"] #zuvi-midnight .hero-actions {margin:8px 0 0}
-#zuvi-midnight .ref-footer nav {justify-content:flex-start;flex-wrap:wrap;gap:8px 18px;padding:0}
 
 
 
@@ -1054,4 +1071,115 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .hero-actions {margin:8px 0 0}
 @media (prefers-reduced-motion: reduce) {
   .invite-scene.is-replaying .invite-light { animation: none; opacity: 1; }
   #zuvi-midnight .sync-example .film-count { --sweep: 0turn; }
+}
+
+/* The guide and reference pages share the landing page's palette and light. */
+#zuvi-midnight.reference-page {
+  background:
+    radial-gradient(ellipse at 82% -6%, #cc884725, transparent 35rem),
+    radial-gradient(ellipse at 97% 2%, #56335950, transparent 38rem),
+    var(--night);
+}
+#zuvi-midnight.reference-page { isolation: isolate; position: relative; }
+#zuvi-midnight.reference-page::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto auto;
+  width: min(740px, 70%);
+  height: clamp(180px, 31vw, 425px);
+  pointer-events: none;
+  opacity: .23;
+  background: url(assets/midnight-projection.webp) right 42% / cover;
+  mask-image: radial-gradient(ellipse at 89% 0%, black 6%, transparent 74%);
+}
+#zuvi-midnight.reference-page .release-header { border-bottom-color: #e8cdd637; }
+#zuvi-midnight.reference-page h1 em { color: var(--amber); }
+#zuvi-midnight.reference-page :is(.room-setup, .room-reference section, .privacy-sections h2, .current-releases h3) {
+  scroll-margin-top: 24px;
+}
+#zuvi-midnight .room-setup { padding-block: clamp(24px, 4vw, 52px); }
+#zuvi-midnight .room-setup h2, #zuvi-midnight .room-reference h2,
+#zuvi-midnight.release-notes-page h2, #zuvi-midnight .privacy-sections h2 {
+  font: 600 clamp(1.5rem, 3vw, 2rem)/1.16 'Playfair Display', Georgia, serif;
+  letter-spacing: -.035em;
+}
+#zuvi-midnight .room-setup h2 { margin: 0 0 18px; }
+#zuvi-midnight .release-inner .room-steps {
+  counter-reset: room-step;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 clamp(22px,4vw,50px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#zuvi-midnight .release-inner .room-steps li {
+  counter-increment: room-step;
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr);
+  align-items: start;
+  gap: 10px;
+  border-top: 1px solid var(--soft-line);
+  margin: 0;
+  padding: 18px 0;
+}
+#zuvi-midnight .room-steps li::before {
+  content: counter(room-step,decimal-leading-zero);
+  padding-top: 3px;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+#zuvi-midnight .room-steps h3 { margin: 0 0 4px; font-size: 1rem; }
+#zuvi-midnight .room-steps p, #zuvi-midnight .room-reference p { color: var(--quiet); }
+#zuvi-midnight .room-steps a, #zuvi-midnight .guest-guide > a { display: inline-flex; align-items: center; min-height: 44px; }
+#zuvi-midnight .room-reference {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0,1.45fr) minmax(0,1fr);
+  align-items: start;
+  gap: 28px clamp(24px,5vw,64px);
+}
+#zuvi-midnight .room-reference > section { margin: 0; }
+#zuvi-midnight .room-reference > section:first-child { border-top: 1px solid var(--soft-line); }
+#zuvi-midnight .room-reference .guide-install { grid-row: span 2; }
+#zuvi-midnight .room-reference .report-tools { margin-top: 12px; gap: 8px; }
+#zuvi-midnight .report-tools button { background: #302033; color: var(--paper); border: 1px solid #765e70; }
+#zuvi-midnight .report-tools button:is(:hover,:focus-visible) { border-color: var(--amber); }
+#zuvi-midnight .report-tools [role="status"] { white-space: pre-line; }
+
+#zuvi-midnight .shared-changes { padding: clamp(18px, 3vw, 32px); border-block: 1px solid var(--soft-line); background: linear-gradient(110deg,#392032,#221727); }
+#zuvi-midnight .shared-changes h2 { margin: 0 0 18px; }
+#zuvi-midnight .shared-changes dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 18px 26px; margin: 0; }
+#zuvi-midnight .shared-changes dt, #zuvi-midnight .privacy-services dt { font-weight: 700; color: var(--amber); }
+#zuvi-midnight :is(.shared-changes,.privacy-services,.verify-file) dd { margin: 4px 0 0; color: var(--quiet); }
+#zuvi-midnight.release-notes-page .package-heading { margin-bottom: 14px; }
+#zuvi-midnight .current-releases h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 1rem; }
+#zuvi-midnight .current-releases .release-action { margin-top: auto; padding-top: 8px; }
+#zuvi-midnight .checksum-section { margin-top: 30px; }
+#zuvi-midnight .verify-file { border-block: 1px solid var(--soft-line); padding: 4px 0 8px; }
+#zuvi-midnight .verify-file summary { min-height: 44px; padding-block: 9px; color: var(--amber); }
+#zuvi-midnight .verify-file dl { display: grid; gap: 10px; padding-left: 14px; border-left: 1px solid var(--soft-line); }
+
+#zuvi-midnight .privacy-topics strong { font-size: .78rem; color: var(--amber); margin-block: 0 5px; }
+#zuvi-midnight .privacy-topics a { color: var(--paper); text-decoration: none; }
+#zuvi-midnight .privacy-topics a:is(:hover,:focus-visible) { color: var(--amber); }
+#zuvi-midnight .privacy-services { display:grid; gap: 14px; }
+#zuvi-midnight .privacy-services > div { padding: 2px 0 2px 14px; border-left: 1px solid #ffd08559; }
+
+@media (max-width: 725px) {
+  #zuvi-midnight :is(.room-steps,.room-reference,.shared-changes dl) { grid-template-columns: minmax(0,1fr); }
+  #zuvi-midnight .room-reference .guide-install { grid-row: auto; }
+  #zuvi-midnight .privacy-topics strong { grid-column: 1 / -1; }
+  #zuvi-midnight .privacy-topics a { align-items: flex-start; padding-block: 5px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #zuvi-midnight :is(.guide-jumps a,.privacy-topics a,.release-jumps a,.release-action a,.report-tools button) { transition: color 160ms ease, border-color 160ms ease, translate 160ms ease; }
+  #zuvi-midnight :is(.guide-jumps a,.privacy-topics a,.release-jumps a,.release-action a,.report-tools button):active { translate: 0 1px; }
+  #zuvi-midnight :is(.verify-file,.release-history)[open] > :not(summary) { animation: reference-expand 230ms ease-out both; }
+  @keyframes reference-expand {
+    from { opacity: .65; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+  }
 }

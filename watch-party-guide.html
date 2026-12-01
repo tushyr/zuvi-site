@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=2d4845b0e83d">
+  <link rel="stylesheet" href="style.css?v=47f95a170c57">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Zuvi">
   <meta property="og:title" content="How to watch a video from your computer with friends online">
@@ -45,7 +45,8 @@
     "inLanguage": "en"
   }
   </script>
-<script src="reference.js?v=ea1cf721ba9b" defer></script></head>
+  <script src="reference.js?v=ba851e6780d0" defer></script>
+</head>
 <body>
 <main id="zuvi-midnight" class="release-page reference-page watch-guide guide-page">
   <article class="release-inner">
@@ -68,28 +69,33 @@
         <figcaption>Choose and review a video in the Zuvi desktop app.</figcaption>
       </figure>
     </div>
-    <div class="guide-body">
-    <section aria-labelledby="start-a-room">
-      <h2 id="start-a-room">Open your first screening</h2>
-      <ol>
-        <li><strong>Install Zuvi.</strong> <span data-device-copy="install">Install the app on the computer with the video.</span> <a href="./#download-details">Open downloads</a>.</li>
-        <li><strong>Choose the video.</strong> Open Zuvi and drop in the file or browse for it. If Zuvi needs to prepare the video, give it time before your friends are ready to watch.</li>
-        <li><strong>Start the room.</strong> Select <strong>Prepare screening</strong> for a new video or <strong>Open screening</strong> when it’s ready. Once the invite is available, select <strong>Copy invite link</strong> and send it to your friends.</li>
-        <li><strong>Keep Zuvi open while you watch.</strong> Your <span data-device-copy="name">computer</span> sends the video stream. Friends can use room chat or join voice if they grant microphone access.</li>
+    <section id="start-a-room" class="room-setup" aria-labelledby="room-setup-heading">
+      <h2 id="room-setup-heading">Open your first screening</h2>
+      <ol class="room-steps">
+        <li><div><h3>Choose your movie</h3><p>Install Zuvi on the computer with the video. Open the app and drop in your file, or browse for it.</p><a href="./#download-details">Choose a download</a></div></li>
+        <li><div><h3>Prepare the screening</h3><p>Review the video and choose a playback quality. Select <strong>Prepare screening</strong> if Zuvi needs to get the file ready, or <strong>Open screening</strong> if it’s ready to use.</p></div></li>
+        <li><div><h3>Send the invite</h3><p>When it’s available, select <strong>Copy invite link</strong> and send it to your guests. In the browser, they can enter a name and select <strong>Join screening</strong>.</p><a href="#join-room">See what guests do</a></div></li>
+        <li><div><h3>Keep the room running</h3><p>Open the player and keep Zuvi running on an awake computer. It streams the video while you watch. Guests can use chat or grant microphone access to join voice.</p></div></li>
       </ol>
     </section>
+    <div class="guide-body room-reference">
+      <section id="join-room" class="guest-guide" aria-labelledby="guest-guide-heading">
+        <h2 id="guest-guide-heading">Joining a screening</h2>
+        <p>Open the link your host sent in a browser on your phone, tablet, or computer. Enter a name if you’d like, then select <strong>Join screening</strong>. You only need to install Zuvi if you’re hosting.</p>
+        <a href="#invite-help">My invite won’t open</a>
+      </section>
     <section class="guide-install" aria-labelledby="installation-heading">
-      <h2 id="installation-heading">Install on Mac or Linux</h2>
+      <h2 id="installation-heading">Installation help</h2>
+      <h3>Windows</h3>
+      <p>Open Zuvi in the <a href="https://apps.microsoft.com/detail/9NR2LKPSXPN9">Microsoft Store</a> and select the install option.</p>
       <h3 id="install-mac">macOS 15 or later</h3>
       <p>Open <strong>Apple menu → About This Mac</strong>. If it shows an Apple chip, pick <strong>Apple Silicon</strong>. If it shows an Intel processor, pick <strong>Intel</strong>. Open the DMG and drag Zuvi into Applications. These preview builds are unnotarized, so macOS may ask you to review the app before opening it.</p>
       <h3 id="install-linux">Linux x64</h3>
       <p>On Ubuntu or Debian, open the <strong>.deb</strong> with your package installer. For the <strong>AppImage</strong>, make it executable in the file’s permissions and then open it. If the AppImage will not launch on Ubuntu, try the .deb package.</p>
     </section>
-    <h2 id="join-room">Join on a phone or tablet</h2>
-    <p>Open the invite link in your phone or tablet’s browser. Only the host needs to install Zuvi. Guests can join from a browser on a phone, tablet, or computer.</p>
     <section class="guide-support" aria-labelledby="troubleshooting">
       <h2 id="troubleshooting">Troubleshoot a screening</h2>
-      <details>
+      <details id="invite-help">
         <summary>The invite won’t open</summary>
         <ol>
           <li>Ask the host to confirm that the screening is still open and that you have the latest invite.</li>
@@ -117,13 +123,13 @@
     <section aria-labelledby="report-bug">
       <h2 id="report-bug">Report a bug</h2>
       <p>Email <a href="mailto:tushyplee@gmail.com?subject=Zuvi%20bug%20report">tushyplee@gmail.com</a>. Include the Zuvi version, device and browser, what you expected, and what happened. For a room issue, say whether it affected the host, one guest, or every guest.</p>
+      <div class="report-tools"><button type="button" data-copy-report="address" hidden>Copy email address</button><button type="button" data-copy-report="template" hidden>Copy report template</button><span role="status"></span></div>
     </section>
-    <div class="report-tools"><button type="button" data-copy-report="address" hidden>Copy email address</button><button type="button" data-copy-report="template" hidden>Copy report template</button><span role="status"></span></div>
-    <h2>Where the video stays</h2>
-    <p>When you host, the original video and any prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p>
+    <section class="guide-local"><h2>Where the video stays</h2>
+    <p>When you host, the original video and any prepared copies stay on your <span data-device-copy="name">computer</span>. Guests receive a stream while the room is open.</p></section>
 
     </div>
-    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p>Zuvi™　© 2026 Zuvi. All rights reserved.</p></footer>
+    <footer class="ref-footer"><nav aria-label="Helpful links"><a href="watch-party-guide.html">Watch party guide</a><a href="release-notes.html">Release notes</a><a href="privacy.html">Privacy policy</a><a href="watch-party-guide.html#report-bug">Report a bug</a></nav><p class="footer-legal"><span>Zuvi<sup>™</sup></span> <span>© 2026 Zuvi. All rights reserved.</span></p></footer>
   </article>
 </main>
 </body>
