@@ -286,30 +286,35 @@
   const demo = toggle.closest('.sync-example');
   const state = demo.querySelector('#sync-state');
   const clocks = demo.querySelectorAll('time');
+  const frames = demo.querySelectorAll('.film-count');
+  const duration = 6000;
   let elapsed = 0;
   let started;
   let frame;
   function render() {
-    const seconds = Math.floor(elapsed / 1000) + 4;
+    const seconds = Math.floor(elapsed / 1000);
+    for (const frame of frames) frame.textContent = Math.max(1, 5 - seconds);
+    demo.toggleAttribute('data-film-started', seconds >= 5);
     for (const clock of clocks) clock.textContent = '0:' + String(seconds).padStart(2, '0');
-    demo.style.setProperty('--pan', (elapsed / 12000 * 4) + '%');
+    demo.style.setProperty('--sweep', (elapsed % 1000 / 1000) + 'turn');
   }
   function pause() {
     cancelAnimationFrame(frame);
     started = undefined;
-    toggle.textContent = elapsed >= 12000 ? 'Replay demo' : 'Play demo';
-    state.textContent = 'Both screens paused';
+    toggle.textContent = elapsed >= duration ? 'Replay demo' : 'Play demo';
+    state.textContent = elapsed >= duration ? 'Both screens finished' : 'Both screens paused';
   }
   function tick(now) {
-    elapsed = Math.min(now - started, 12000);
+    elapsed = Math.min(now - started, duration);
     render();
-    if (elapsed >= 12000) pause();
+    if (elapsed >= duration) pause();
     else frame = requestAnimationFrame(tick);
   }
+  demo.classList.add('demo-ready');
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     if (started !== undefined) return pause();
-    if (elapsed >= 12000) elapsed = 0;
+    if (elapsed >= duration) elapsed = 0;
     started = performance.now() - elapsed;
     toggle.textContent = 'Pause demo';
     state.textContent = 'Both screens playing';
@@ -325,14 +330,20 @@
 (() => {
   const replay = document.querySelector('.invite-replay');
   if (!replay) return;
+  const scene = document.querySelector('.invite-scene');
+  const status = replay.nextElementSibling;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  scene.querySelector('.guest-window').addEventListener('animationend', () => {
+    status.textContent = 'Amir joined from his browser.';
+  });
   replay.hidden = false;
   replay.addEventListener('click', () => {
-    const guest = replay.previousElementSibling.lastElementChild;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && guest.animate) {
-      guest.animate([{ opacity: .15, transform: 'translateY(7px)' }, { opacity: 1, transform: 'none' }], { duration: 450 });
-    }
-    replay.nextElementSibling.textContent = 'Amir joined the room.';
-    replay.textContent = 'Replay arrival';
+    status.textContent = '';
+    scene.classList.remove('is-replaying');
+    // Flush the reset so a second click restarts the lighting sequence.
+    void scene.offsetWidth;
+    scene.classList.add('is-replaying');
+    if (reducedMotion.matches) status.textContent = 'Amir joined from his browser.';
   });
 })();
-

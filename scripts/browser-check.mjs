@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { chromium, firefox, webkit, devices } from 'playwright';
 
 const root = new URL('../', import.meta.url);
-const types = { html: 'text/html', css: 'text/css', js: 'application/javascript', png: 'image/png', webp: 'image/webp' };
+const types = { html: 'text/html', css: 'text/css', js: 'application/javascript', png: 'image/png', svg: 'image/svg+xml', webp: 'image/webp' };
 const server = createServer(async (request, response) => {
   const file = new URL(request.url, 'http://localhost').pathname.slice(1) || 'index.html';
   const extension = file.split('.').at(-1);
@@ -51,6 +51,10 @@ async function check(label, engine, options, launch = {}) {
     const modal = page.getByRole('dialog', { name: 'Download Zuvi' });
     await modal.waitFor();
     assert.equal(await modal.locator('.download-size').count(), 4);
+    const logos = modal.locator('.platform-logo');
+    assert.equal(await logos.count(), 3);
+    await page.waitForFunction(() => [...document.querySelectorAll('.platform-logo')].every(image => image.complete && image.naturalWidth > 0));
+    assert(await modal.evaluate(element => element.scrollWidth <= element.clientWidth));
     assert.equal(await modal.locator('a[href*="/latest/"]').count(), 0);
     assert.equal(await modal.locator('a[href*="/releases/download/"]').count(), 4);
     await page.addScriptTag({ path: axe });
@@ -58,10 +62,18 @@ async function check(label, engine, options, launch = {}) {
     await page.getByRole('button', { name: 'Close downloads' }).click();
     await modal.waitFor({ state: 'hidden' });
     assert(await opener.evaluate((link) => link === document.activeElement));
+    await page.locator('.chapter-guide a[href="#invite"]').click();
+    await page.getByRole('button', { name: 'Replay the invite' }).click();
+    await page.getByText('Amir joined from his browser.').waitFor();
+    assert.equal(await page.locator('.guest-window').evaluate(element => getComputedStyle(element).opacity), '1');
     await page.locator('.chapter-guide a[href="#watch"]').click();
     const zoom = page.getByRole('link', { name: 'Enlarge screenshot of room chat' });
     await page.getByRole('button', { name: 'Play demo' }).click();
+    await page.waitForFunction(() => document.querySelector('.film-count').textContent === '4');
     await page.getByRole('button', { name: 'Pause demo' }).click();
+    const frames = await page.locator('.film-count').allTextContents();
+    assert.equal(frames[0], frames[1]);
+    assert.notEqual(frames[0], '5');
     const times = await page.locator('.screen-credit time').allTextContents();
     assert.equal(times[0], times[1]);
     await zoom.click();

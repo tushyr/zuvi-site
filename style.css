@@ -360,7 +360,7 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .midnight-compat summary::-webkit-det
 html:has(.download-dialog[open]) { overflow: hidden; }
 #zuvi-midnight .download-dialog {
   position: fixed;
-  width: min(610px, calc(100% - 32px));
+  width: min(670px, calc(100% - 32px));
   max-width: none;
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
@@ -418,27 +418,41 @@ html:has(.download-dialog[open]) { overflow: hidden; }
 }
 #zuvi-midnight .download-platforms section {
   display: grid;
-  grid-template-columns: minmax(145px, 1fr) auto;
-  grid-template-areas: 'name choices' 'note choices';
+  grid-template-columns: 30px minmax(140px, 1fr) minmax(0, 1.65fr);
+  gap: 12px;
   align-items: center;
-  column-gap: 12px;
-  padding-block: 13px;
-  border-top: 1px solid #e8cdd629;
+  padding-block: 16px;
+  border-top: 1px solid var(--soft-line);
 }
-#zuvi-midnight .download-platforms h3 { grid-area: name; margin: 0; font-size: 1rem; }
-#zuvi-midnight .download-panel p { grid-area: note; color: var(--quiet); font-size: .875rem; margin: 2px 0 0; }
-#zuvi-midnight .download-options { grid-area: choices; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+#zuvi-midnight .download-platforms h3 { margin: 0; font-size: 1.08rem; }
+#zuvi-midnight .download-panel p { color: var(--quiet); font-size: .8rem; margin: 2px 0 0; }
+#zuvi-midnight .platform-logo { object-fit: contain; }
+#zuvi-midnight .platform-apple { filter: invert(94%) sepia(15%) saturate(420%); }
+#zuvi-midnight .platform-linux { filter: invert(85%) sepia(78%) saturate(510%) hue-rotate(337deg); }
+#zuvi-midnight .download-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 #zuvi-midnight .download-options a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 3px;
-  text-decoration: underline;
-  text-decoration-color: #e8cdd659;
-  text-underline-offset: .28em;
+  display: grid;
+  align-content: center;
+  min-height: 52px;
+  padding: 7px 10px;
+  border: 1px solid #684f66;
+  border-radius: 8px;
+  background: #2c2030;
+  color: var(--paper);
+  text-decoration: none;
   font-size: .875rem;
   font-weight: 600;
+  line-height: 1.28;
 }
+#zuvi-midnight .download-options a:only-child {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#zuvi-midnight .download-options .download-size { color: var(--quiet); font-size: .75rem; }
+#zuvi-midnight .download-options a:is(:hover, :focus-visible) { border-color: var(--amber); }
+#zuvi-midnight .download-platforms section:has(:focus) { scroll-margin-block-start: 75px; }
 #zuvi-midnight .download-dismiss button:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
 
 @media (max-width: 615px) {
@@ -449,11 +463,11 @@ html:has(.download-dialog[open]) { overflow: hidden; }
   }
   #zuvi-midnight .download-dialog .download-panel { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
   #zuvi-midnight .download-platforms section {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'name' 'note' 'choices';
-    padding-block: 10px 5px;
+    grid-template-columns: 27px minmax(0, 1fr);
+    gap: 7px 12px;
+    padding-block: 11px;
   }
-  #zuvi-midnight .download-options { gap: 0 18px; }
+  #zuvi-midnight .download-options { grid-column: 1 / -1; }
 }
 
 #zuvi-midnight .chapter-guide nav { position: relative; }
@@ -945,12 +959,9 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .guest-title { display:block }
 #zuvi-midnight .room-shot .screenshot-zoom::before { display:none }
 #zuvi-midnight .room-shot .screenshot-zoom span { position:absolute; bottom:8px;right:8px;background:#180f1ced;color:#fff3df;padding:4px 10px;border-radius:5px;font-size:.75rem }
 #zuvi-midnight .room-shot figcaption,.screen-credit span,.demo-transport span { color:var(--quiet);font-size:.86rem }
-#zuvi-midnight .invite-scene { min-height:clamp(200px,23vw,330px);display:flex;gap:12px;align-items:end;justify-content:space-between;padding:clamp(14px,3vw,32px);background:linear-gradient(0deg,#1c1022 0%,transparent 78%),url(assets/midnight-projection.webp) 88% 50%/cover;border-radius:12px;border:1px solid #ffffff25 }
-.invite-scene div { display:grid;background:#1e1325e8;padding:8px 13px;border-left:2px solid #ffce86 }
-.invite-scene span {font-size:.78rem;color:#e4d2dc}.invite-scene b{color:#ffce86;align-self:end;padding-bottom:10px}
 .window-pair { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,24px) }
 .screen-window { min-width:0;border:1px solid #ffffff27;background:#201620;border-radius:10px;overflow:hidden }
-.screen-still { overflow:hidden }.screen-still img { width:100%;height:auto;display:block;transform:scale(1.12) translateX(var(--pan,0%)) }
+.screen-still { overflow:hidden }.screen-still img { width:100%;height:auto;display:block; }
 .screen-credit,.demo-transport { display:flex;align-items:center;gap:8px;padding:10px 14px }
 .screen-credit time { margin-left:auto;color:#ffcf89;font-variant-numeric:tabular-nums }
 .demo-transport {justify-content:center;flex-wrap:wrap;margin:8px 0 30px}
@@ -966,7 +977,6 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .guest-title { display:block }
  .screen-credit {flex-wrap:wrap;gap:3px 6px;padding:8px}.screen-credit span {font-size:.72rem}
  .screen-credit time {font-size:.78rem}
 }
-@media(prefers-reduced-motion:reduce){.screen-still img {transform:none}}
 
 
 #zuvi-midnight .viewer-bar { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px;background:#201523;color:#f5e6d5 }
@@ -988,3 +998,60 @@ html[data-zuvi-os="mobile"] #zuvi-midnight .guest-title { display:block }
 html[data-zuvi-os="mobile"] #zuvi-midnight .hero-actions {margin:8px 0 0}
 #zuvi-midnight .ref-footer nav {justify-content:flex-start;flex-wrap:wrap;gap:8px 18px;padding:0}
 
+
+
+#zuvi-midnight .invite-scene {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  border: 1px solid var(--soft-line);
+  border-radius: 12px;
+  background: #211525;
+}
+.invite-art { position: absolute; inset: 0 0 auto auto; width: 119%; }
+.invite-art img { display: block; width: 100%; height: auto; filter: brightness(.65); }
+.invite-light {
+  position: absolute;
+  inset: 0;
+  background: url(assets/midnight-projection.webp) center / 100% 100%;
+  filter: brightness(1.15);
+  opacity: 0;
+}
+.invite-light.projector { clip-path: polygon(39% 27%, 44% 26%, 75% 36%, 60% 54%, 43% 31%); }
+.invite-light.host-window { clip-path: polygon(59% 46%, 73% 40%, 73% 61%, 59% 64%); }
+.invite-light.guest-window { clip-path: polygon(82% 30%, 96% 22%, 97% 43%, 83% 47%); }
+.invite-label {
+  position: absolute;
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #1d1325;
+  color: #fff3df;
+  font-size: clamp(.72rem, 1.4vw, .9rem);
+}
+.host-label { top: 62%; right: 24%; }
+.guest-label { top: 46%; right: 4%; }
+.invite-scene.is-replaying .invite-light { animation: room-lights-up 420ms ease-out both; }
+.invite-scene.is-replaying .host-window { animation-delay: 260ms; }
+.invite-scene.is-replaying .guest-window { animation-delay: 900ms; }
+@keyframes room-lights-up { to { opacity: 1; } }
+
+#zuvi-midnight .screen-still { position: relative; aspect-ratio: 810 / 433; background: #29212b; }
+#zuvi-midnight .screen-still img { transform: none; }
+#zuvi-midnight .film-count { display: none; }
+#zuvi-midnight .sync-example.demo-ready:not([data-film-started]) .screen-still img { visibility: hidden; }
+#zuvi-midnight .sync-example.demo-ready:not([data-film-started]) .film-count {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  color: #fff2dc;
+  font: 600 clamp(2rem, 7vw, 6rem)/1 'Playfair Display', Georgia, serif;
+  background:
+    radial-gradient(circle, transparent 24%, #fff2dc55 24.4%, transparent 25%, transparent 32%, #fff2dc44 32.4%, transparent 33%),
+    conic-gradient(#d6af7580 var(--sweep, 0turn), #332735 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-scene.is-replaying .invite-light { animation: none; opacity: 1; }
+  #zuvi-midnight .sync-example .film-count { --sweep: 0turn; }
+}

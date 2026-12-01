@@ -11,8 +11,8 @@ const mac = [
   ['Zuvi-mac-x64.dmg', 'Intel', 'mac-x64'],
 ];
 const linux = [
-  ['Zuvi-linux-x64.AppImage', 'Other distributions · AppImage', 'linux'],
-  ['Zuvi-linux-x64.deb', 'Debian / Ubuntu (.deb)'],
+  ['Zuvi-linux-x64.AppImage', 'AppImage', 'linux'],
+  ['Zuvi-linux-x64.deb', 'Debian / Ubuntu'],
 ];
 const artifacts = [...mac, ...linux];
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -70,21 +70,24 @@ function downloadMarkup({ desktop, windows }) {
   const link = ([file, label, platform]) => {
     const hook = platform ? ' data-platform="' + platform + '"' : '';
     const url = repo + '/releases/download/' + desktop.tag + '/' + file;
-    return '<a' + hook + ' href="' + url + '">' + label + ' <span class="download-size">' + mb(desktop.assets[file].bytes) + '</span></a>';
+    return '<a' + hook + ' href="' + url + '">' + '<span>' + label + '</span><span class="download-size">' + (file.endsWith('.dmg') ? 'DMG · ' : file.endsWith('.deb') ? '.deb · ' : '') + mb(desktop.assets[file].bytes) + '</span></a>';
   };
   return `<section aria-labelledby="windows-downloads">
-                <h3 id="windows-downloads">Windows</h3>
-                <p>Windows 11 · x64 · ${windows[0].version}</p>
-                <div class="download-options"><a data-platform="windows" href="${store}">Microsoft Store</a></div>
+                <img class="platform-logo platform-windows" src="assets/download-windows.svg" alt="" width="28" height="28">
+                <div class="platform-summary"><h3 id="windows-downloads">Windows</h3>
+                <p>Windows 11 · x64 · ${windows[0].version}</p></div>
+                <div class="download-options"><a data-platform="windows" href="${store}">Microsoft Store <span aria-hidden="true">↗</span></a></div>
               </section>
               <section aria-labelledby="mac-downloads">
-                <h3 id="mac-downloads" tabindex="-1">macOS</h3>
-                <p>macOS 15+ · ${version} · Unnotarized DMGs · <a href="watch-party-guide.html#install-mac">Find my chip and install</a></p>
+                <img class="platform-logo platform-apple" src="assets/download-apple.svg" alt="" width="28" height="28">
+                <div class="platform-summary"><h3 id="mac-downloads" tabindex="-1">macOS</h3>
+                <p>macOS 15+ · ${version}</p><p>Unnotarized · <a href="watch-party-guide.html#install-mac">Find your chip</a></p></div>
                 <div class="download-options">${mac.map(link).join('\n                  ')}</div>
               </section>
               <section aria-labelledby="linux-downloads">
-                <h3 id="linux-downloads">Linux</h3>
-                <p>x64 · ${version} · <a href="watch-party-guide.html#install-linux">Install help</a></p>
+                <img class="platform-logo platform-linux" src="assets/download-linux.svg" alt="" width="28" height="28">
+                <div class="platform-summary"><h3 id="linux-downloads">Linux</h3>
+                <p>x64 · ${version} · <a href="watch-party-guide.html#install-linux">Install help</a></p></div>
                 <div class="download-options">${linux.map(link).join('\n                  ')}</div>
               </section>`;
 }
