@@ -65,6 +65,12 @@ export function relightStudio(imageData, platform) {
   }
 
   const coverage = mask.getImageData(0, 0, width, height).data;
+  const phone = outlines[platform][1];
+  const phoneLeft = Math.min(...phone.map(([x]) => x));
+  const phoneRight = Math.max(...phone.map(([x]) => x));
+  const phoneBase = Math.max(...phone.map(([, y]) => y)) / 1024 * height;
+  const phoneCenter = (phoneLeft + phoneRight) / 3072 * width;
+  const phoneShadowWidth = (phoneRight - phoneLeft) / 2304 * width;
   for (let y = 0; y < height; y++) {
     const centerY = 2 * y / height - 1;
     for (let x = 0; x < width; x++) {
@@ -75,8 +81,11 @@ export function relightStudio(imageData, platform) {
       const centerX = 2 * x / width - 1;
       const light = Math.max(0, 1 - centerX ** 2 - centerY ** 2);
       // Keep the photographed floor shadows while replacing the cream paper.
-      const shadow = Math.max(0, .91 - original) * 22;
-      const floor = 16 + light * 19 - shadow;
+      const photoShadow = Math.max(0, .91 - original) * 29;
+      const contact = Math.max(0, 1 -
+        ((x - phoneCenter) / phoneShadowWidth) ** 2 -
+        ((y - phoneBase - 4) / (height * .016)) ** 2) ** 2;
+      const floor = 16 + light * 19 - photoShadow - contact * 15;
       const background = 1 - device;
       data[index] = data[index] * device + floor * background;
       data[index + 1] = data[index + 1] * device + (floor - light * 4) * background;

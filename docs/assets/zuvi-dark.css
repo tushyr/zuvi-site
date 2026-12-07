@@ -195,6 +195,41 @@
 
   html:has(.hero-photo-dialog[open]) { background: #101014; }
   .hero-photo-shade,
+  #zuvi-come-over :is([data-platform-panel="windows"], .install-guide[data-platform="windows"]) {
+    --installer-start: #233759;
+    --installer-end: #1c2540;
+    --installer-edge: #526b9c;
+    --installer-text: #d4e4ff;
+  }
+
+  #zuvi-come-over :is([data-platform-panel="mac"], .install-guide[data-platform="mac"]) {
+    --installer-start: #3b2d57;
+    --installer-end: #291e3b;
+    --installer-edge: #806e9f;
+    --installer-text: #ebddff;
+  }
+
+  #zuvi-come-over :is([data-platform-panel="linux"], .install-guide[data-platform="linux"]) {
+    --installer-start: #463020;
+    --installer-end: #2e221d;
+    --installer-edge: #906847;
+    --installer-text: #ffe0b9;
+  }
+
+  #zuvi-come-over :is(.download-options a:not(.download-store), .install-guide[data-platform] .install-secondary) {
+    background: linear-gradient(135deg, var(--installer-start), var(--installer-end));
+    border-color: var(--installer-edge);
+    color: var(--installer-text);
+  }
+
+  #zuvi-come-over :is(.download-options a:not(.download-store), .install-guide[data-platform] .install-secondary) :is(small, .download-action) {
+    color: var(--installer-text);
+  }
+
+  #zuvi-come-over :is(.download-options a:not(.download-store), .install-guide[data-platform] .install-secondary):hover {
+    background: var(--installer-start);
+  }
+
   #zuvi-come-over .help-dialog::backdrop { background: #000a; }
 
   #zuvi-come-over .install-preview img { filter: brightness(.88); }

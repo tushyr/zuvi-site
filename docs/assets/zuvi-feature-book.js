@@ -1,3 +1,5 @@
+import {onSwipe, swipeBetween} from './zuvi-touch.js';
+
 const section = document.getElementById('screening-invite');
 const spread = section?.querySelector('.feature-cluster');
 
@@ -161,6 +163,29 @@ if (spread) {
     if (button.hasAttribute('data-book-page')) turnTo(Number(button.dataset.bookPage));
     else turnTo(current + Number(button.dataset.bookTurn));
   });
+
+  onSwipe(spread, 'horizontal', direction => {
+    const next = current + direction;
+    if (next >= 0 && next < pages.length) turnTo(next);
+  });
+
+  const viewer = document.querySelector('.feature-detail');
+  if (viewer) {
+    const close = () => viewer.querySelector('button[type="submit"]').click();
+    onSwipe(viewer.querySelector('.feature-detail-header'), 'down', close, {
+      ignore: target => Boolean(target.closest('button')),
+    });
+    onSwipe(viewer.querySelector('.feature-detail-content img'), 'down', close, {
+      allowPan: true,
+      ignore: () => viewer.scrollHeight > viewer.clientHeight + 2,
+    });
+  }
+
+  const setup = document.querySelector('.screening-desktop-setup');
+  if (setup) {
+    swipeBetween(setup.querySelector('.screening-setup-frame'),
+      [...setup.querySelectorAll('.screening-setup-dots button')], '[aria-current="step"]');
+  }
 
   const saved = document.documentElement.dataset.screeningMobileReload;
   const initialSpread = saved ? JSON.parse(saved).spread : 0;
