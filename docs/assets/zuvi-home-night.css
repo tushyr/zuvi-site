@@ -1,0 +1,76 @@
+#zuvi-come-over .room-scene {
+  --room-card-edge: var(--rule);
+}
+
+#zuvi-come-over :is(.room-film, .room-thread, .room-features) {
+  background: var(--dark-panel);
+}
+
+#zuvi-come-over :is(.room-film-info, .room-thread-heading, .feature-tabs) {
+  border-color: var(--rule);
+}
+
+#zuvi-come-over .room-thread .room-message-text {
+  background: #33262e;
+  color: var(--ink);
+}
+
+#zuvi-come-over .room-message-meta time { color: var(--quiet); }
+#zuvi-come-over .room-voice { color: var(--dark-accent); }
+
+#zuvi-come-over .feature-tabs button { color: var(--quiet); }
+
+#zuvi-come-over .feature-tabs button[aria-selected="true"] {
+  color: var(--ink);
+}
+
+#zuvi-come-over .feature-tabs button:hover:not([aria-selected="true"]) {
+  background: var(--dark-hover);
+  color: var(--ink);
+}
+
+#zuvi-come-over #zuvi-comparison .comparison-card {
+  background: var(--dark-panel);
+}
+
+#zuvi-come-over #zuvi-comparison :is(thead th:nth-child(2), tbody td:nth-child(2)) {
+  background: #34242e;
+}
+
+#zuvi-come-over #zuvi-comparison thead th:nth-child(2) {
+  border-radius: .55rem .55rem 0 0;
+}
+
+#zuvi-come-over #zuvi-comparison tbody tr:last-child td:nth-child(2) {
+  border-radius: 0 0 .55rem .55rem;
+}
+
+#zuvi-come-over #zuvi-comparison .mark.yes { color: #b0dfc8; }
+#zuvi-come-over #zuvi-comparison .mark.no { color: #baa6ae; }
+
+#zuvi-come-over .zuvi-signoff h2,
+#zuvi-come-over .zuvi-signoff h2::before {
+  background: var(--signoff-paper);
+  border-color: var(--rule);
+}
+
+#zuvi-come-over .zuvi-signoff-mark {
+  background: #442c3b;
+}
+
+@media (min-width: 1050px) {
+  #zuvi-come-over .hero-invite h1 {
+    font-size: min(clamp(2.5rem, 4.5vw, 3.85rem), 14cqi);
+  }
+}
+
+@media (max-width: 600px) {
+  #zuvi-come-over .feature-tabs button[aria-selected="true"] {
+    color: var(--dark-accent);
+    border-bottom-color: var(--dark-accent);
+  }
+
+  #zuvi-come-over #zuvi-comparison .comparison-picker input:checked + span {
+    color: var(--ink);
+  }
+}

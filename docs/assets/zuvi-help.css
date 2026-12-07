@@ -155,10 +155,8 @@
   display: grid;
   grid-auto-rows: 1fr;
   margin: 0;
-  padding: .22rem .9rem;
-  border: 1px solid var(--help-edge);
-  border-radius: .85rem;
-  background: var(--help-paper);
+  padding: 0;
+  border-block: 1px solid var(--help-edge);
   list-style: none;
 }
 #zuvi-come-over .help-common a {
@@ -213,14 +211,11 @@
 #zuvi-come-over .help-topic-cards a:hover { background: #f5e8e4; color: var(--help-accent); }
 #zuvi-come-over .help-topic-cards svg {
   flex: none;
-  width: 2rem;
-  height: 2rem;
-  padding: .34rem;
-  border-radius: .5rem;
-  background: #f6ebe7;
+  width: 1.2rem;
+  height: 1.2rem;
   color: var(--help-accent);
 }
-#zuvi-come-over .help-card-arrow { flex: none; margin-inline-start: auto; color: var(--help-accent); }
+#zuvi-come-over .help-card-arrow { flex: none; margin-inline-start: auto; color: var(--quiet); }
 
 #zuvi-come-over .help-dialog {
   width: min(42rem, calc(100% - 3rem));

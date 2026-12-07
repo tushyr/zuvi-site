@@ -71,13 +71,12 @@
   border-top: 0;
   border-radius: 0 0 .95rem .95rem;
   background: #fffbf5;
-  box-shadow: 0 18px 34px -30px #633b4a61;
 }
 
 #zuvi-come-over .release-meta {
   padding: var(--release-gutter);
   border-bottom: 1px solid #e9dcd5;
-  background: linear-gradient(135deg, #f6ebe8 0%, #fcf6ed 82%);
+  background: #f7efe7;
 }
 
 #zuvi-come-over .release-version {

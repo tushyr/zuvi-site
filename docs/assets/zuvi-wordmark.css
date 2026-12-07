@@ -35,8 +35,8 @@
   inset: -4px;
   border: 1px solid #e0d0cb;
   border-radius: 999px;
-  background: linear-gradient(165deg, #fffdf9, #f7ece6);
-  box-shadow: inset 0 1px #fff, 0 4px 14px #41243716;
+  background: #fcf7ef;
+  box-shadow: 0 3px 10px #4124370d;
 }
 
 #zuvi-come-over .home-header[data-navigation-dock] .dock-label,

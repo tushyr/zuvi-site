@@ -1,44 +1,50 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    background: #101014;
+    background: #0b0c10;
   }
 
   #zuvi-come-over.homepage,
-  #zuvi-come-over.install-page {
-    --paper: #101014;
-    --ink: #f5eff2;
-    --quiet: #d1c3ce;
-    --rule: #504052;
-    --button: #744468;
-    --wash: #352631;
-    --dark-panel: #1c1720;
-    --dark-raised: #271e2d;
-    --dark-hover: #37273a;
-    --dark-selected: #492c44;
-    --dark-accent: #f3b3cf;
-    --home-accent: #513049;
+  #zuvi-come-over.install-page,
+  #zuvi-midnight:is(.privacy-page, .missing-page) {
+    --paper: #0b0c10;
+    --ink: #fff3eb;
+    --quiet: #dbc8c5;
+    --rule: #564147;
+    --button: #744452;
+    --wash: #382830;
+    --dark-panel: #21191e;
+    --dark-raised: #2c2027;
+    --dark-hover: #382832;
+    --dark-selected: #4c303e;
+    --dark-accent: #f3b7a6;
+    --home-accent: #4f303f;
     --intro-accent: var(--dark-accent);
-    --signoff-paper: #251d28;
+    --signoff-paper: #33242d;
+    --dark-action: #fbceb7;
+    --dark-action-ink: #351d24;
   }
 
+  #zuvi-midnight:is(.privacy-page, .missing-page) {
+    --night: #0b0c10;
+    --paper: var(--ink);
+    --amber: var(--dark-accent);
+    --soft-line: var(--rule);
+    background: var(--night);
+    color: var(--ink);
+  }
+
+  #zuvi-midnight.privacy-page::before { background: none; }
+
   #zuvi-come-over :is(.pill, .download-options .download-store, .install-guide .install-download:not(.install-secondary)) {
-    background: linear-gradient(135deg, #ffd0ad, #edb3c8 68%, #d7afea);
-    border-color: #e6b4c9;
-    color: #2d182b;
+    background: var(--dark-action);
+    border-color: var(--dark-action);
+    color: var(--dark-action-ink);
   }
 
   #zuvi-come-over :is(.pill, .download-options .download-store, .install-guide .install-download:not(.install-secondary)):hover {
-    background: linear-gradient(135deg, #ffdabf, #f5c0d5 68%, #e2bcf3);
-  }
-
-  #zuvi-come-over {
-    background-image: radial-gradient(ellipse 46rem 32rem at 50% 0, #2b1b2d80, transparent 75%);
-  }
-
-  #zuvi-come-over.homepage:has(.cinema-hero) {
-    --paper: #0b0c10;
-    background: var(--paper);
+    background: #ffe1cf;
+    border-color: #ffe1cf;
   }
 
   #zuvi-come-over .cinema-hero { background: transparent; }
@@ -50,14 +56,14 @@
   #zuvi-come-over .download-release { border-top-color: var(--rule); }
 
   #zuvi-come-over .home-header[data-navigation-dock]:not(.is-merged)::before {
-    background: #1a171e;
+    background: var(--dark-panel);
     border-color: var(--rule);
     box-shadow: 0 6px 22px #0006;
   }
 
   #zuvi-come-over :is(.home-header .dock-selection, .home-header.is-fanned nav a[aria-current="page"]) {
     background: var(--dark-selected);
-    border-color: var(--rule);
+    border-color: #72515d;
     box-shadow: none;
   }
 
@@ -88,22 +94,11 @@
   }
 
   #zuvi-come-over .hero-invite h1 [data-hero-message],
-  #zuvi-come-over .help-intro h1 em {
+  #zuvi-come-over .help-intro h1 em,
+  #zuvi-come-over #zuvi-come-over-download-title em,
+  #zuvi-come-over #release-title em,
+  #zuvi-come-over .install-guide h1 em {
     color: var(--dark-accent);
-  }
-
-  @supports (background-clip: text) {
-    #zuvi-come-over .hero-invite h1 [data-hero-message],
-    #zuvi-come-over .help-intro h1 em,
-    #zuvi-come-over #zuvi-come-over-download-title em,
-    #zuvi-come-over #release-title em,
-    #zuvi-come-over .install-guide h1 em {
-      background: linear-gradient(100deg, #ffd0bb, #f3b3cf 48%, #dcbdfd);
-      background-clip: text;
-      padding-inline: .04em .12em;
-      margin-inline: -.04em -.12em;
-      color: transparent;
-    }
   }
 
   #zuvi-come-over :is(.room-features, .comparison-card, .download-panel, .release-entry, .install-card,
@@ -138,6 +133,10 @@
 
   #zuvi-come-over :is(.zuvi-app-intro-copy, .comparison-notes, #zuvi-comparison .grid-label,
     .screening-setup-preview figcaption) { color: var(--quiet); }
+
+  #zuvi-come-over :is(.release-changes + .release-changes, .release-version time, .install-step + .install-step) {
+    border-color: var(--rule);
+  }
 
   #zuvi-come-over :is(.comparison-notes, #zuvi-comparison thead th, #zuvi-comparison tbody tr,
     .zuvi-signoff-utility) { border-color: var(--rule); }
@@ -178,8 +177,7 @@
   }
 
   #zuvi-come-over :is(.install-choice, .release-meta, .install-launch, .download-release dl,
-    .install-guide pre, .help-dialog-head button, .help-dialog-content details p, .help-edit-search,
-    .help-topic-cards svg) {
+    .install-guide pre, .help-dialog-head button, .help-dialog-content details p, .help-edit-search) {
     background: var(--dark-raised);
     border-color: var(--rule);
   }
@@ -198,30 +196,26 @@
     background: var(--dark-hover);
   }
 
-  html:has(.hero-photo-dialog[open]) { background: #101014; }
   #zuvi-come-over :is([data-platform-panel="windows"], .install-guide[data-platform="windows"]) {
-    --installer-start: #a8d9fb;
-    --installer-end: #9eb5f5;
-    --installer-edge: #b4d7ff;
-    --installer-text: #152747;
+    --installer-surface: #23364c;
+    --installer-edge: #566f8e;
+    --installer-text: #e1edff;
   }
 
   #zuvi-come-over :is([data-platform-panel="mac"], .install-guide[data-platform="mac"]) {
-    --installer-start: #d3bdf1;
-    --installer-end: #ae9be5;
-    --installer-edge: #dbcbf3;
-    --installer-text: #302343;
+    --installer-surface: #393047;
+    --installer-edge: #786394;
+    --installer-text: #f0e3ff;
   }
 
   #zuvi-come-over :is([data-platform-panel="linux"], .install-guide[data-platform="linux"]) {
-    --installer-start: #f6d390;
-    --installer-end: #eeb078;
-    --installer-edge: #f7d5a2;
-    --installer-text: #442917;
+    --installer-surface: #3e3023;
+    --installer-edge: #8c6b4d;
+    --installer-text: #fce1b6;
   }
 
   #zuvi-come-over :is(.download-options a:not(.download-store), .install-guide[data-platform] .install-download:not([href*="apps.microsoft.com"])) {
-    background: linear-gradient(135deg, var(--installer-start), var(--installer-end));
+    background: var(--installer-surface);
     border-color: var(--installer-edge);
     color: var(--installer-text);
   }
@@ -231,51 +225,24 @@
   }
 
   #zuvi-come-over :is(.download-options a:not(.download-store), .install-guide[data-platform] .install-download:not([href*="apps.microsoft.com"])):hover {
-    background: var(--installer-start);
+    background: color-mix(in srgb, var(--installer-surface) 82%, var(--installer-edge));
   }
 
   .hero-photo-shade,
   #zuvi-come-over .help-dialog::backdrop { background: #000a; }
 
-  #zuvi-come-over .install-preview img { filter: brightness(.88); }
   #zuvi-come-over .help-search-control {
-    background: #241a2a;
-    border-color: #63465f;
+    background: var(--dark-panel);
+    border-color: var(--rule);
   }
-  #zuvi-come-over .help-search-control input::placeholder { color: #c9b5c6; opacity: 1; }
-  #zuvi-come-over .help-common ul {
-    background: linear-gradient(145deg, #301f33, #211824);
-    border-color: #5a3d57;
-  }
-
-  #zuvi-come-over .help-topic-cards a {
-    --topic-ink: #f3b3cf;
-    --topic-surface: #352337;
-  }
-  #zuvi-come-over .help-topic-cards :is([href="#joining"], [href="#playback"], [href="#room"]) {
-    --topic-ink: #bbd4f9;
-    --topic-surface: #202d45;
-  }
-  #zuvi-come-over .help-topic-cards :is([href="#privacy"], [href="#audio"]) {
-    --topic-ink: #b7e3d0;
-    --topic-surface: #213830;
-  }
-  #zuvi-come-over .help-topic-cards :is([href="#preparation"], [href="#chat"]) {
-    --topic-ink: #f2c79e;
-    --topic-surface: #3c2a26;
-  }
-  #zuvi-come-over .help-topic-cards a svg {
-    color: var(--topic-ink);
-    background: var(--topic-surface);
-  }
-  #zuvi-come-over .help-topic-cards .help-card-arrow { color: var(--topic-ink); }
-
-  #zuvi-come-over :is(.release-meta, .install-choice) {
-    background: linear-gradient(125deg, #342239, #211923 85%);
-  }
-
+  #zuvi-come-over .help-search-control input::placeholder { color: var(--quiet); opacity: 1; }
   #zuvi-come-over .help-search-control button[type="submit"] {
-    background: linear-gradient(135deg, #834f78, #673f6c);
+    background: var(--dark-action);
+    color: var(--dark-action-ink);
+  }
+
+  #zuvi-come-over .help-search-control button[type="submit"]:hover {
+    background: #ffe1cf;
   }
 
   #zuvi-come-over [data-screening-walkthrough] .screening-inner { --mobile-rule: var(--rule); }
@@ -287,7 +254,7 @@
   }
 
   #zuvi-come-over #screening-invite[data-desktop-photobook] .feature-cluster {
-    background: linear-gradient(90deg, #201a22 46%, #151117 50%, #2e222d 50.2%, #201a22 55%);
+    background-color: var(--dark-panel);
     border-color: var(--rule);
   }
 

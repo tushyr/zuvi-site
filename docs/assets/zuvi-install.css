@@ -90,13 +90,12 @@
   border-top: 0;
   border-radius: 0 0 .95rem .95rem;
   background: #fffbf5;
-  box-shadow: 0 18px 34px -30px #633b4a61;
 }
 
 #zuvi-come-over .install-choice {
   padding: var(--guide-gutter);
   border-bottom: 1px solid #e9dcd5;
-  background: linear-gradient(135deg, #f6ebe8, #fcf6ed 80%);
+  background: #f7efe7;
 }
 
 #zuvi-come-over .install-actions {
@@ -139,22 +138,6 @@
   padding-block: var(--guide-gutter);
 }
 #zuvi-come-over .install-step + .install-step { border-top: 1px solid #e9dcd5; }
-#zuvi-come-over .install-step-with-preview {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
-  align-items: center;
-  gap: var(--guide-gutter);
-}
-
-#zuvi-come-over .install-preview { margin: 0; }
-#zuvi-come-over .install-preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--guide-edge);
-  border-radius: .55rem;
-}
-
 #zuvi-come-over .install-launch {
   margin: 0 var(--guide-gutter) var(--guide-gutter);
   padding: clamp(.85rem, 2.6vw, 1.3rem);
@@ -229,7 +212,6 @@
   #zuvi-come-over .install-guide { width: calc(100% - 2 * var(--mobile-gutter, 20px)); }
   #zuvi-come-over .install-platforms a { gap: .28rem; font-size: .83rem; }
   #zuvi-come-over .install-platforms img { width: .95rem; height: .95rem; }
-  #zuvi-come-over .install-step-with-preview { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 390px) {

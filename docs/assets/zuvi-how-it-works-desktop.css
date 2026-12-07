@@ -323,8 +323,7 @@
     padding: clamp(1.1rem, 2.5vw, 2.2rem);
     border: 1px solid #e0d2c9;
     border-radius: 1.3rem;
-    background: linear-gradient(90deg, #fff9ef 0%, #fff9ef 46%, #eee2d7 50%, #f7ede3 50.2%, #fff9ef 55%, #fff9ef 100%);
-    box-shadow: 0 .85rem 1.9rem -.95rem #6b435338;
+    background: #fff9ef linear-gradient(var(--rule), var(--rule)) center / 1px calc(100% - 3rem) no-repeat;
   }
 
   #zuvi-come-over #screening-invite[data-desktop-photobook] .feature-tile:not([data-book-position]) {
@@ -427,14 +426,6 @@
     text-wrap: balance;
   }
 
-  #zuvi-come-over .screening-question-lead {
-    display: block;
-    margin-bottom: .32rem;
-    color: var(--quiet);
-    font: italic 400 clamp(1.15rem, 1.65vw, 1.45rem)/1.1 Newsreader, Georgia, serif;
-    letter-spacing: -.015em;
-  }
-
   #zuvi-come-over .screening-questions > h2 em { color: #854958; }
 
   #zuvi-come-over .screening-question-spread,
@@ -512,7 +503,6 @@
     transition-delay: var(--screening-reveal-delay, 0ms);
   }
 
-  #zuvi-come-over [data-screening-writing]:not([data-screening-intro-ready]) .screening-question-cutaway[data-screening-reveal],
   #zuvi-come-over [data-screening-reveal="waiting"]:not(:focus-within) {
     opacity: var(--screening-reveal-opacity, 0);
     translate: 0 var(--screening-reveal-rise, 12px);
@@ -584,35 +574,6 @@
   #zuvi-come-over .screening-book-turn[data-direction="backward"] > .feature-cluster { left: -1px; }
 }
 
-@media (width > 600px) and (prefers-reduced-motion: no-preference) {
-  #zuvi-come-over [data-screening-writing] {
-    --screening-divider-draw: 260ms;
-  }
-
-  #zuvi-come-over .screening-questions[data-screening-writing="waiting"]::before {
-    scale: 0 1;
-  }
-
-  #zuvi-come-over .screening-questions[data-screening-writing="active"]::before {
-    animation: screening-draw-divider var(--screening-divider-draw) ease-out both;
-  }
-
-  #zuvi-come-over [data-screening-writing] .screening-writing-letter { opacity: 0; }
-
-  #zuvi-come-over [data-screening-writing="active"] .screening-writing-letter {
-    animation: screening-write-letter 1ms step-end calc(var(--screening-divider-draw) + var(--letter-delay)) forwards;
-  }
-}
-
-@keyframes screening-draw-divider {
-  from { scale: 0 1; }
-  to { scale: 1 1; }
-}
-
-@keyframes screening-write-letter {
-  to { opacity: 1; }
-}
-
 #zuvi-come-over #screening-invite { --screening-cover-art: enabled; }
 
 @media (width > 600px) and (prefers-reduced-motion: no-preference) {
@@ -635,4 +596,11 @@
 @media (width > 600px) and (pointer: coarse) {
   #zuvi-come-over .screening-setup-dots { --dot-target: 44px; }
   #zuvi-come-over .screening-setup-dots button { height: 44px; }
+}
+
+#zuvi-come-over #screening-invite .feature-tile-label::after {
+  content: " ↗" / "";
+  margin-inline-start: .2em;
+  color: var(--intro-accent, #854958);
+  font: 500 .8rem/1 Zuvi Sans, system-ui, sans-serif;
 }

@@ -104,7 +104,6 @@ html[data-download-platform="linux"] #zuvi-come-over .download-platforms [data-p
   border: 1px solid var(--download-edge);
   border-radius: .95rem;
   background: #fffbf5;
-  box-shadow: 0 18px 34px -30px #633b4a61;
   scroll-margin-top: 5rem;
 }
 
