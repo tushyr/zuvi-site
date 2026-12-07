@@ -623,3 +623,8 @@
   justify-content: center;
   margin-top: clamp(2rem, 5vw, 4rem);
 }
+
+@media (width > 600px) and (pointer: coarse) {
+  #zuvi-come-over .screening-setup-dots { --dot-target: 44px; }
+  #zuvi-come-over .screening-setup-dots button { height: 44px; }
+}

@@ -29,6 +29,31 @@
   #zuvi-come-over .zuvi-signoff-message .pill { margin-left: .2rem; }
 }
 
+@media (601px <= width <= 1024px) {
+  #zuvi-come-over .after-hero,
+  #zuvi-come-over .zuvi-app-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+  }
+
+  #zuvi-come-over .after-hero h2 span { display: inline; }
+  #zuvi-come-over .after-hero p,
+  #zuvi-come-over .zuvi-app-intro-copy { max-width: 58ch; }
+
+  #zuvi-come-over .room-scene {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 40%);
+    grid-template-rows: max-content auto;
+    align-items: start;
+  }
+
+  #zuvi-come-over .room-messages[aria-hidden="true"] { display: none; }
+  #zuvi-come-over .room-typing:empty { min-height: 0; }
+  #zuvi-come-over .feature-tabs button { min-height: 44px; }
+
+  #zuvi-come-over #zuvi-comparison,
+  #zuvi-come-over .zuvi-signoff { width: min(46rem, calc(100% - 76px)); }
+}
+
 @media (max-width: 600px) {
   #zuvi-come-over .room-scene { grid-template-areas: "film" "chat" "tools"; }
 }
