@@ -1,2 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Zuvi</title><meta http-equiv="refresh" content="0; url=/how-it-works/"><link rel="canonical" href="https://getzuvi.in/how-it-works/"></head><body><a href="/how-it-works/">Continue to Zuvi</a></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zuvi watch party guide</title>
+  <link rel="canonical" href="https://getzuvi.in/how-it-works/">
+  <script>
+    const destinations = new Map([
+      ['#install-mac', '/download/mac/'],
+      ['#install-linux', '/download/linux/'],
+      ['#invite-help', '/help/#joining'],
+      ['#slow-prep', '/help/#preparation'],
+      ['#buffering', '/help/#buffering'],
+      ['#voice-help', '/help/#voice'],
+      ['#troubleshooting', '/help/'],
+      ['#report-bug', '/privacy.html#support'],
+    ]);
+    location.replace(destinations.get(location.hash) || '/how-it-works/');
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/how-it-works/"></noscript>
+</head>
+<body><a href="/how-it-works/">Continue to the Zuvi guide</a></body>
+</html>
