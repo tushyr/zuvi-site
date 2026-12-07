@@ -1,0 +1,269 @@
+.zuvi-install-page #zuvi-come-over { min-height: 100svh; }
+
+#zuvi-come-over .install-guide {
+  --guide-edge: #e0cfc6;
+  --guide-accent: #854958;
+  --guide-gutter: clamp(1rem, 3.4vw, 1.75rem);
+  width: min(48rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding-block: clamp(2.15rem, 5vw, 4.5rem);
+}
+
+#zuvi-come-over .install-guide-intro {
+  margin-bottom: clamp(1.5rem, 3.4vw, 2.2rem);
+  text-align: center;
+}
+#zuvi-come-over .install-guide h1 {
+  font-size: clamp(2.25rem, 4.5vw, 3.55rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+#zuvi-come-over .install-guide h1 em { color: var(--guide-accent); }
+#zuvi-come-over .install-guide-intro p { margin-top: .65rem; }
+
+#zuvi-come-over .install-platforms {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .18rem;
+  padding: .3rem;
+  border: 1px solid var(--guide-edge);
+  border-radius: .95rem .95rem 0 0;
+  background: #f2e9e2;
+}
+
+#zuvi-come-over .install-platforms a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .42rem;
+  min-height: 48px;
+  padding: .25rem;
+  border: 1px solid transparent;
+  border-radius: .62rem;
+  color: var(--quiet);
+  font-size: .9rem;
+  text-decoration: none;
+}
+
+#zuvi-come-over .install-platforms a[aria-current] {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+#zuvi-come-over .install-platforms a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 1px solid #dfcec5;
+  border-radius: inherit;
+  background: #fffbf5;
+  box-shadow: 0 1px 3px #50333d0e;
+}
+#zuvi-come-over .install-platforms a:hover { color: var(--ink); }
+#zuvi-come-over .install-platforms img {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  object-fit: contain;
+}
+
+#zuvi-come-over .install-guide h2 {
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
+  line-height: 1.1;
+}
+
+#zuvi-come-over .install-guide :is(p, ol) { color: var(--quiet); }
+#zuvi-come-over .install-guide :is(h2, pre, ol) + p,
+#zuvi-come-over .install-guide p + p { margin-top: .55rem; }
+#zuvi-come-over .install-guide ol { margin: .65rem 0 0; padding-inline-start: 1.25rem; }
+#zuvi-come-over .install-guide li { padding-inline-start: .15rem; }
+#zuvi-come-over .install-guide li + li { margin-top: .32rem; }
+#zuvi-come-over .install-guide :is(section, [id]) { scroll-margin-top: 5rem; }
+
+#zuvi-come-over .install-card {
+  border: 1px solid var(--guide-edge);
+  border-top: 0;
+  border-radius: 0 0 .95rem .95rem;
+  background: #fffbf5;
+  box-shadow: 0 18px 34px -30px #633b4a61;
+}
+
+#zuvi-come-over .install-choice {
+  padding: var(--guide-gutter);
+  border-bottom: 1px solid #e9dcd5;
+  background: linear-gradient(135deg, #f6ebe8, #fcf6ed 80%);
+}
+
+#zuvi-come-over .install-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin-top: .9rem;
+}
+
+#zuvi-come-over .install-guide .install-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 58px;
+  padding: .55rem .8rem;
+  border: 1px solid var(--button);
+  border-radius: .55rem;
+  background: var(--button);
+  color: #fffaf4;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+}
+#zuvi-come-over .install-download small {
+  display: block;
+  margin-top: .22rem;
+  color: #f2dfe7;
+  font-size: .78rem;
+  font-weight: 450;
+}
+#zuvi-come-over .install-guide .install-secondary { background: #fffdfa; color: var(--ink); border-color: #d8c4bc; }
+#zuvi-come-over .install-secondary small { color: var(--quiet); }
+#zuvi-come-over .install-guide .install-download:hover { background: #503047; }
+#zuvi-come-over .install-guide .install-secondary:hover { background: #f5e9e2; }
+
+#zuvi-come-over .install-step {
+  margin-inline: var(--guide-gutter);
+  padding-block: var(--guide-gutter);
+}
+#zuvi-come-over .install-step + .install-step { border-top: 1px solid #e9dcd5; }
+#zuvi-come-over .install-step-with-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: var(--guide-gutter);
+}
+
+#zuvi-come-over .install-preview { margin: 0; }
+#zuvi-come-over .install-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--guide-edge);
+  border-radius: .55rem;
+}
+
+#zuvi-come-over .install-launch {
+  margin: 0 var(--guide-gutter) var(--guide-gutter);
+  padding: clamp(.85rem, 2.6vw, 1.3rem);
+  border: 1px solid #e8d8d1;
+  border-radius: .65rem;
+  background: #f5ebe6;
+  font-size: .92rem;
+}
+#zuvi-come-over .install-launch h2 { font-size: clamp(1.28rem, 2.6vw, 1.62rem); }
+
+#zuvi-come-over .install-disclosure {
+  margin-top: .6rem;
+  color: var(--quiet);
+  font-size: .87rem;
+}
+#zuvi-come-over .install-disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  list-style: none;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: .45rem .2rem .45rem 0;
+  cursor: pointer;
+  font-weight: 620;
+}
+#zuvi-come-over .install-disclosure summary:hover { color: var(--guide-accent); }
+#zuvi-come-over .install-disclosure summary::-webkit-details-marker { display: none; }
+#zuvi-come-over .install-disclosure summary::after {
+  content: "";
+  width: .34rem;
+  flex: none;
+  height: .34rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+#zuvi-come-over .install-disclosure[open] summary::after { transform: translateY(.06rem) rotate(225deg); }
+#zuvi-come-over .install-detail-content { padding-bottom: .75rem; }
+#zuvi-come-over .install-trouble {
+  margin: 0 var(--guide-gutter);
+  padding-block: .3rem;
+  border-top: 1px solid #e9dcd5;
+}
+#zuvi-come-over .install-reference { font-size: .85rem; }
+
+#zuvi-come-over .install-guide pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: .65rem 0 0;
+  padding: .6rem .75rem;
+  border-radius: .4rem;
+  background: #eee4de;
+  color: var(--ink);
+  font-size: .8rem;
+}
+
+#zuvi-come-over .install-guide-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--guide-edge);
+  font-size: .85rem;
+}
+#zuvi-come-over .install-next-link { margin-inline-start: auto; color: var(--guide-accent); }
+#zuvi-come-over .install-guide a:not(.install-download) { text-decoration-color: #b28e9a; text-underline-offset: .2em; }
+#zuvi-come-over .install-guide :is(a, summary):focus-visible { outline: 2px solid var(--guide-accent); outline-offset: 3px; }
+
+@media (max-width: 660px) {
+  #zuvi-come-over .install-guide { width: calc(100% - 2 * var(--mobile-gutter, 20px)); }
+  #zuvi-come-over .install-platforms a { gap: .28rem; font-size: .83rem; }
+  #zuvi-come-over .install-platforms img { width: .95rem; height: .95rem; }
+  #zuvi-come-over .install-step-with-preview { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 390px) {
+  #zuvi-come-over .install-guide .install-download { padding-inline: .52rem; font-size: .83rem; }
+  #zuvi-come-over .install-download small { font-size: .72rem; }
+  #zuvi-come-over .install-next-link { flex-basis: 100%; margin-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:active-view-transition-type(install-guide) #zuvi-come-over .install-platforms a[aria-current]::before {
+    view-transition-name: install-selection;
+  }
+
+  html:active-view-transition-type(install-guide) #zuvi-come-over .install-choice {
+    view-transition-name: install-choices;
+  }
+
+  html:active-view-transition-type(install-guide)::view-transition-old(root),
+  html:active-view-transition-type(install-guide)::view-transition-new(root) {
+    animation-duration: 170ms;
+  }
+
+  ::view-transition-group(install-selection),
+  ::view-transition-group(install-choices) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(.22, .75, .25, 1);
+  }
+
+  ::view-transition-old(install-selection) { animation: none; opacity: 0; }
+  ::view-transition-new(install-selection) { animation: none; }
+  ::view-transition-old(install-choices) { animation: zuvi-page-out 150ms ease-out both; }
+  ::view-transition-new(install-choices) { animation: install-choices-in 260ms ease-out both; }
+}
+
+@keyframes install-choices-in {
+  from { opacity: 0; transform: translateY(5px); }
+}

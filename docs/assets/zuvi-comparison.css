@@ -1,0 +1,286 @@
+.zuvi-app-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.1rem, 3vw, 2rem);
+  margin: 0 0 clamp(.95rem, 2.5vw, 1.4rem);
+  color: #31253a;
+}
+
+.zuvi-app-intro h2 {
+  margin: 0;
+  font: 400 clamp(2.15rem, 4vw, 3.45rem)/1 Newsreader, Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.zuvi-app-intro h2 em { color: #885073; }
+
+.zuvi-app-intro-copy {
+  color: #564859;
+  font-size: clamp(.95rem, 1.35vw, 1.06rem);
+  line-height: 1.6;
+}
+
+.zuvi-app-intro-copy p { margin: 0; }
+.zuvi-app-intro-copy p + p { margin-top: .85rem; }
+
+@media (max-width: 580px) {
+  .zuvi-app-intro {
+    grid-template-columns: 1fr;
+    gap: .65rem;
+  }
+
+  .zuvi-app-intro h2 br { display: none; }
+}
+
+#zuvi-comparison {
+  width: min(46rem, 100% - 2rem);
+  margin: clamp(3rem, 7vw, 6.5rem) auto 0;
+  padding-bottom: clamp(1.9rem, 5vw, 3.75rem);
+  scroll-margin-top: 5.5rem;
+  color: #31253a;
+}
+
+#zuvi-come-over .zuvi-signoff {
+  width: min(46rem, 100% - 2rem);
+  margin-inline: auto;
+  color: var(--ink);
+}
+
+.zuvi-signoff-message {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.55rem;
+}
+
+.zuvi-signoff-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  background: var(--home-accent, #412437);
+}
+
+.zuvi-signoff-mark img { display: block; object-fit: contain; }
+
+#zuvi-come-over .zuvi-signoff h2 {
+  position: relative;
+  width: fit-content;
+  min-width: 0;
+  padding: .62em .7em .55em;
+  border: 1px solid #e2c9d2;
+  border-radius: 1em 1em 1em .25em;
+  background: #f4e0e8;
+  font: 400 clamp(1.65rem, 4.4vw, 3.25rem)/.98 Newsreader, Georgia, serif;
+  letter-spacing: -.045em;
+}
+
+.zuvi-signoff h2::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-bottom: 1px solid #e2c9d2;
+  border-left: 1px solid #e2c9d2;
+  background: #f4e0e8;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.zuvi-signoff h2 em { color: #854958; }
+
+#zuvi-come-over .zuvi-signoff-message .pill {
+  flex: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.zuvi-signoff-utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  padding: .6rem 0 1rem;
+  border-top: 1px solid #e5d8d3;
+}
+
+.zuvi-signoff-utility nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(.8rem, 2vw, 1.5rem);
+}
+
+.zuvi-signoff-utility nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .84rem;
+  text-decoration: none;
+}
+
+.zuvi-signoff-utility nav a:hover { text-decoration: underline; }
+.zuvi-signoff-utility small { color: var(--quiet); font-size: .75rem; white-space: nowrap; }
+
+@media (max-width: 540px) {
+  .zuvi-signoff-message {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: .7rem;
+  }
+
+  .zuvi-signoff h2::before { top: calc(100% - 1.175rem); }
+
+  #zuvi-come-over .zuvi-signoff-message .pill {
+    grid-column: 2;
+    justify-self: start;
+    margin-left: 0;
+  }
+}
+
+.comparison-card {
+  padding: .85rem clamp(.85rem, 3vw, 1.5rem) .95rem;
+  border: 1px solid #e9ddd8;
+  border-radius: 1.3rem;
+  background: #fffcf8;
+}
+
+#zuvi-comparison table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#zuvi-comparison .feature-col { width: 33%; }
+#zuvi-comparison th { text-align: left; }
+#zuvi-comparison thead th {
+  height: 3.8rem;
+  border-bottom: 1px solid #e9ddd8;
+}
+#zuvi-comparison th:first-child { padding-inline-start: 0; }
+#zuvi-comparison .grid-label { color: #6d5e6e; font-size: .75rem; font-weight: 550; }
+#zuvi-comparison tbody th { padding-block: .3rem; font-size: .875rem; font-weight: 550; line-height: 1.23; }
+#zuvi-comparison td { height: 35px; text-align: center; }
+
+#zuvi-comparison .comparison-app {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #382c3a;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .875rem;
+  line-height: 1.1;
+}
+
+.comparison-app img { width: clamp(20px, 2.7vw, 24px); height: clamp(20px, 2.7vw, 24px); object-fit: contain; }
+
+#zuvi-comparison .mark { display: inline-grid; vertical-align: middle; }
+#zuvi-comparison .mark::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  mask: var(--mark-shape) center / contain no-repeat;
+}
+#zuvi-comparison .mark.yes {
+  color: #39634d;
+  --mark-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8 3.2 3.2L13 4.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+#zuvi-comparison .mark.no {
+  color: #827480;
+  --mark-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m5 5 6 6m0-6-6 6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+#zuvi-comparison .mark.no::before { width: 14px; height: 14px; }
+#zuvi-comparison .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (forced-colors: active) {
+  #zuvi-comparison .mark::before { forced-color-adjust: none; background-color: CanvasText; }
+}
+.comparison-notes {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: .5rem clamp(.9rem, 4.5vw, 2.35rem);
+  margin: .65rem 0 0;
+  padding-top: .7rem;
+  border-top: 1px solid #e9ddd8;
+  color: #65586a;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.comparison-notes dt { color: #382c3a; font-weight: 650; }
+.comparison-notes dd { margin: .1rem 0 0; }
+
+@media (max-width: 460px) {
+  #zuvi-comparison { width: calc(100% - 1.15rem); }
+  .comparison-card { padding: .55rem .68rem .7rem; border-radius: 1rem; }
+  .comparison-notes { grid-template-columns: 1fr; }
+  #zuvi-comparison .comparison-app { font-size: .6875rem; }
+  #zuvi-comparison tbody th { font-size: .8125rem; }
+}
+@media (max-width: 350px) {
+  #zuvi-comparison .feature-col { width: 31%; }
+  #zuvi-comparison .comparison-app { font-size: .625rem; }
+}
+
+#zuvi-comparison .comparison-picker { display: none; }
+
+@media (max-width: 600px) {
+  #zuvi-comparison[data-opponent] .comparison-picker:not([hidden]) {
+    display: block;
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0 0 .35rem;
+    border: 0;
+  }
+  #zuvi-comparison .comparison-picker legend { padding: 0; margin-bottom: .35rem; color: var(--quiet); font-size: .79rem; font-weight: 550; }
+  #zuvi-comparison .comparison-picker > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.25rem, 1vw, .5rem); }
+  #zuvi-comparison .comparison-picker label { position: relative; min-width: 0; }
+  #zuvi-comparison .comparison-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #zuvi-comparison .comparison-picker label span {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .25rem;
+    border: 1px solid #e2d4cf;
+    border-radius: .7rem;
+    color: #41313d;
+    font-size: .8rem;
+    font-weight: 550;
+  }
+  #zuvi-comparison .comparison-picker input:checked + span { background: #f2e1e7; border-color: #dabfc9; }
+  #zuvi-comparison .comparison-picker input:focus-visible + span { outline: 2px solid #854958; outline-offset: 2px; }
+
+  #zuvi-comparison[data-opponent="discord"] table [data-app]:not([data-app="discord"],[data-app="zuvi"]),
+  #zuvi-comparison[data-opponent="plex"] table [data-app]:not([data-app="plex"],[data-app="zuvi"]),
+  #zuvi-comparison[data-opponent="teleparty"] table [data-app]:not([data-app="teleparty"],[data-app="zuvi"]) { display: none; }
+
+  #zuvi-comparison[data-opponent] .feature-col { width: 55%; }
+  #zuvi-comparison[data-opponent] .grid-label { font-size: .76rem; }
+  #zuvi-comparison[data-opponent] .comparison-app { font-size: .76rem; }
+  #zuvi-comparison[data-opponent] tbody th { font-size: .82rem; }
+  #zuvi-comparison[data-opponent] tbody tr + tr { border-top: 1px solid #eee3dd; }
+}
+
+#zuvi-comparison .comparison-plan { color: #793f50; font-size: .69rem; font-weight: 650; }

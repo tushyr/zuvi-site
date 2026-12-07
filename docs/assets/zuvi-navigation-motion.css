@@ -1,0 +1,29 @@
+@view-transition {
+  navigation: auto;
+}
+
+#zuvi-come-over .home-header[data-navigation-dock] {
+  view-transition-name: zuvi-navigation;
+}
+
+::view-transition-group(zuvi-navigation) {
+  animation-duration: 170ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(root) {
+  animation: zuvi-page-out 150ms ease-out both;
+}
+
+::view-transition-new(root) {
+  animation: zuvi-page-in 195ms cubic-bezier(.2, .65, .3, 1) both;
+}
+
+@keyframes zuvi-page-out {
+  to { opacity: 0; }
+}
+
+@keyframes zuvi-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

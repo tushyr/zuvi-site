@@ -1,0 +1,36 @@
+#zuvi-come-over .room-stage { grid-area: film; }
+#zuvi-come-over .room-thread { grid-area: chat; }
+#zuvi-come-over .room-features { grid-area: tools; align-self: start; }
+
+#zuvi-come-over .photo-grid:not([hidden]) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: clip;
+}
+
+#zuvi-come-over .photo-tile {
+  aspect-ratio: auto;
+}
+
+#zuvi-come-over .room-showcase { padding-bottom: clamp(.9rem, 2.3vw, 2rem); }
+#zuvi-come-over #zuvi-comparison { margin-top: clamp(1.55rem, 3.5vw, 2.8rem); }
+
+#zuvi-come-over #zuvi-comparison .grid-label {
+  color: var(--ink);
+  font-size: .85rem;
+  font-weight: 650;
+}
+
+@media (min-width: 601px) {
+  #zuvi-come-over .room-scene { grid-template-areas: "film chat" "tools chat"; }
+  #zuvi-come-over .zuvi-signoff-message { gap: 1rem; }
+  #zuvi-come-over .zuvi-signoff-message .pill { margin-left: .2rem; }
+}
+
+@media (max-width: 600px) {
+  #zuvi-come-over .room-scene { grid-template-areas: "film" "chat" "tools"; }
+}
+
+.comparison-mobile-copy { display: none; }

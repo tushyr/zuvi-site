@@ -1,0 +1,116 @@
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 60%) {
+  #zuvi-come-over .cinema-hero { view-timeline-name: --zuvi-hero-scroll; }
+
+  #zuvi-come-over .hero-visual {
+    --hero-drift: clamp(18px, 3vw, 42px);
+    animation: zuvi-hero-drift 1ms linear both;
+    animation-timeline: --zuvi-hero-scroll;
+    animation-range: exit-crossing 0% exit-crossing 100%;
+  }
+
+  #zuvi-come-over .room-scene { view-timeline-name: --zuvi-room-entry; }
+
+  #zuvi-come-over :is(.after-hero, .room-film, .room-thread) {
+    animation: zuvi-scroll-arrive 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+
+  #zuvi-come-over .room-film {
+    --scroll-start-opacity: .56;
+    --scroll-rise: 34px;
+    animation-timeline: --zuvi-room-entry;
+    animation-range: entry 0% entry 36%;
+  }
+
+  #zuvi-come-over .room-film-art {
+    animation: zuvi-open-frame 1ms linear both;
+    animation-timeline: --zuvi-room-entry;
+    animation-range: entry 0% entry 32%;
+  }
+
+  #zuvi-come-over .room-thread {
+    --scroll-start-opacity: .12;
+    --scroll-slide: 32px;
+    --scroll-rise: 14px;
+    animation-timeline: --zuvi-room-entry;
+    animation-range: entry 24% entry 61%;
+  }
+
+  /* Match the travel and easing as each block crosses the same viewport edge. */
+  #zuvi-come-over :is(.room-features, .comparison, .zuvi-signoff) {
+    --scroll-start-opacity: .38;
+    --scroll-rise: 25px;
+    animation: zuvi-scroll-arrive 1ms cubic-bezier(.22, .7, .27, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0px entry 96px;
+  }
+
+  #zuvi-come-over .room-film:is([data-scroll-arrived], :focus-within) .room-film-art,
+  #zuvi-come-over [data-scroll-arrived],
+  #zuvi-come-over :is(.hero-visual, .after-hero, .room-film, .room-thread, .room-features, .comparison, .zuvi-signoff):focus-within {
+    animation: none;
+  }
+
+  @media (max-width: 700px) {
+    #zuvi-come-over .hero-visual { --hero-drift: 18px; }
+    #zuvi-come-over .room-film { --scroll-rise: 22px; }
+    #zuvi-come-over .room-thread { --scroll-slide: 18px; }
+  }
+
+  @media (max-width: 600px) {
+    #zuvi-come-over .after-hero { --scroll-start-opacity: .7; --scroll-rise: 10px; }
+
+    #zuvi-come-over .room-stage { view-timeline-name: --zuvi-film-entry; }
+
+    #zuvi-come-over :is(.room-film, .room-film-art) {
+      animation-timeline: --zuvi-film-entry;
+      animation-range: entry 0px entry 215px;
+    }
+
+    #zuvi-come-over .room-film {
+      --scroll-start-opacity: .84;
+      --scroll-rise: 0px;
+    }
+
+    #zuvi-come-over .room-film-art { animation-name: zuvi-mobile-open-frame; }
+
+    #zuvi-come-over .room-film-info {
+      --scroll-start-opacity: 0;
+      --scroll-rise: 0px;
+      animation: zuvi-scroll-arrive 1ms linear both;
+      animation-timeline: --zuvi-film-entry;
+      animation-range: entry 145px entry 215px;
+    }
+
+    #zuvi-come-over .room-film:is([data-scroll-arrived], :focus-within) .room-film-info {
+      animation: none;
+    }
+
+    #zuvi-come-over .room-thread {
+      --scroll-slide: 0px;
+      animation-timeline: view();
+      animation-range: entry 72px entry 177px;
+    }
+  }
+}
+
+@keyframes zuvi-hero-drift {
+  from { translate: 0 0; }
+  to { translate: 0 var(--hero-drift); }
+}
+
+@keyframes zuvi-scroll-arrive {
+  from { opacity: var(--scroll-start-opacity, .55); translate: var(--scroll-slide, 0px) var(--scroll-rise, 14px); }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes zuvi-open-frame {
+  from { clip-path: inset(10% 0 26%); scale: 1.08; }
+  to { clip-path: inset(0); scale: 1; }
+}
+
+@keyframes zuvi-mobile-open-frame {
+  from { clip-path: inset(9% 0 67% round .45rem); }
+  to { clip-path: inset(0 round 0px); }
+}

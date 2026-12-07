@@ -1,0 +1,535 @@
+.zuvi-help-page #zuvi-come-over { min-height: 100svh; }
+
+#zuvi-come-over .help-center {
+  --help-accent: #854958;
+  --help-edge: #e2d2c8;
+  --help-paper: #fffbf5;
+  display: block;
+  width: min(70rem, calc(100% - 5rem));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 4.8vw, 4.55rem) 3.75rem;
+}
+
+#zuvi-come-over .help-lead {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  column-gap: clamp(1.75rem, 5vw, 4.5rem);
+  padding: .75rem 0 1.65rem;
+}
+
+#zuvi-come-over .help-intro h1 {
+  font: 400 clamp(3rem, 5.35vw, 5rem)/.94 Newsreader, Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+#zuvi-come-over .help-intro h1 em { color: var(--help-accent); }
+
+#zuvi-come-over .help-search { max-width: 31rem; margin-top: 1.55rem; }
+#zuvi-come-over .help-search label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+#zuvi-come-over .help-search-control {
+  display: flex;
+  min-height: 54px;
+  padding: 4px;
+  border: 1px solid var(--help-edge);
+  border-radius: .85rem;
+  background: var(--help-paper);
+}
+
+#zuvi-come-over .help-search { position: relative; }
+#zuvi-come-over .help-intro:has(.help-suggestions:not([hidden])) { position: relative; z-index: 1; }
+#zuvi-come-over .help-suggestions {
+  position: absolute;
+  inset: calc(100% + .4rem) 0 auto;
+  z-index: 2;
+  max-height: min(19rem, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: .3rem;
+  border: 1px solid var(--help-edge);
+  border-radius: .7rem;
+  background: var(--help-paper);
+  box-shadow: 0 12px 28px #2b17291a;
+  list-style: none;
+}
+#zuvi-come-over .help-suggestions button {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  text-align: start;
+  cursor: pointer;
+}
+#zuvi-come-over .help-suggestions button:is(:hover, :focus-visible) { background: #f4e5e9; }
+
+#zuvi-come-over .help-search-control input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: .7rem .95rem;
+  border: 0;
+  border-radius: .55rem 0 0 .55rem;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .95rem;
+}
+
+#zuvi-come-over .help-search-control:focus-within {
+  outline: 2px solid var(--help-accent);
+  outline-offset: 2px;
+}
+#zuvi-come-over .help-center .help-search-control input:focus { outline: none; }
+#zuvi-come-over .help-center .help-search-control button:focus-visible { outline-offset: -4px; }
+#zuvi-come-over .help-search-control:has(.help-search-clear[data-ready]) input::-webkit-search-cancel-button {
+  display: none;
+}
+#zuvi-come-over .help-search-clear {
+  flex: 0 0 44px;
+  align-self: center;
+  min-height: 44px;
+  margin-inline-end: .2rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: var(--quiet);
+  cursor: pointer;
+}
+#zuvi-come-over .help-search-clear:not([hidden]) { display: grid; place-items: center; }
+#zuvi-come-over .help-search-clear:hover { background: #f4e5e9; color: var(--help-accent); }
+
+#zuvi-come-over .help-search-control button[type="submit"] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  border: 0;
+  border-radius: .6rem;
+  background: #3a243a;
+  color: #fff8f5;
+  cursor: pointer;
+  font: inherit;
+}
+#zuvi-come-over .help-search-control button[type="submit"]:hover { background: #58324c; }
+
+#zuvi-come-over .help-common-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  margin-bottom: .35rem;
+}
+#zuvi-come-over .help-common-controls { display: flex; align-items: center; gap: .1rem; }
+#zuvi-come-over :is(.help-common-next, .help-common-pause) {
+  min-height: 44px;
+  padding: .35rem .5rem;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: var(--help-accent);
+  font: 600 .82rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+#zuvi-come-over .help-common-pause { min-width: 44px; }
+#zuvi-come-over :is(.help-common-next, .help-common-pause):hover { background: #f4e5e9; }
+
+#zuvi-come-over .help-common h2 {
+  margin: 0;
+  color: var(--quiet);
+  font: 600 .82rem/1.3 system-ui, sans-serif;
+}
+
+#zuvi-come-over .help-common ul {
+  display: grid;
+  grid-auto-rows: 1fr;
+  margin: 0;
+  padding: .22rem .9rem;
+  border: 1px solid var(--help-edge);
+  border-radius: .85rem;
+  background: var(--help-paper);
+  list-style: none;
+}
+#zuvi-come-over .help-common a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  height: 100%;
+  min-height: 54px;
+  padding: .65rem .3rem;
+  border-radius: .4rem;
+  color: var(--ink);
+  font-size: .94rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+#zuvi-come-over .help-common li + li { border-top: 1px solid var(--help-edge); }
+#zuvi-come-over .help-common a:hover { background: #f6ebe7; }
+#zuvi-come-over .help-common a:hover,
+#zuvi-come-over .help-common a span { color: var(--help-accent); }
+#zuvi-come-over .help-common a span { flex: none; }
+
+#zuvi-come-over .help-topic-directory {
+  margin-top: 1.65rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--help-edge);
+}
+#zuvi-come-over .help-topic-directory h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+#zuvi-come-over .help-topic-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.6vw, 2.4rem);
+  margin-top: 1rem;
+}
+#zuvi-come-over .help-topic-cards a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 60px;
+  padding: .65rem .5rem;
+  border-bottom: 1px solid var(--help-edge);
+  background: transparent;
+  color: var(--ink);
+  font-size: .91rem;
+  text-decoration: none;
+}
+#zuvi-come-over .help-topic-cards a:hover { background: #f5e8e4; color: var(--help-accent); }
+#zuvi-come-over .help-topic-cards svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: .34rem;
+  border-radius: .5rem;
+  background: #f6ebe7;
+  color: var(--help-accent);
+}
+#zuvi-come-over .help-card-arrow { flex: none; margin-inline-start: auto; color: var(--help-accent); }
+
+#zuvi-come-over .help-dialog {
+  width: min(42rem, calc(100% - 3rem));
+  max-height: min(78dvh, calc(100dvh - 3rem));
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--help-edge);
+  border-radius: .9rem;
+  background: var(--help-paper);
+  color: var(--ink);
+  box-shadow: 0 24px 75px #2b17294d;
+}
+#zuvi-come-over .help-dialog[open] {
+  display: flex;
+}
+html:has(.help-dialog[open]) { overflow: hidden; }
+#zuvi-come-over .help-dialog::backdrop { background: #2b172954; }
+#zuvi-come-over .help-dialog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem .9rem;
+  border-bottom: 1px solid var(--help-edge);
+  background: var(--help-paper);
+}
+#zuvi-come-over .help-dialog-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.12; }
+#zuvi-come-over .help-dialog-heading { min-width: 0; }
+#zuvi-come-over .help-search-context {
+  margin: .35rem 0 0;
+  color: var(--quiet);
+  font-size: .86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  max-height: 2.8em;
+  overflow: auto;
+}
+#zuvi-come-over .help-dialog-head h2:focus { outline: none; }
+#zuvi-come-over .help-dialog-head button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--help-edge);
+  border-radius: 50%;
+  background: #f8eee7;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+#zuvi-come-over .help-dialog-head button:hover { background: #eedce4; }
+#zuvi-come-over .help-dialog-content {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #b695a1 transparent;
+  padding: .4rem 1.5rem 1.25rem;
+}
+#zuvi-come-over .help-dialog-content:focus-visible { outline: 2px solid var(--help-accent); outline-offset: -3px; }
+#zuvi-come-over .help-dialog-content details + details { border-top: 1px solid var(--help-edge); }
+#zuvi-come-over .help-dialog-content summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  min-height: 46px;
+  padding: .55rem .18rem .55rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+#zuvi-come-over .help-dialog-content summary::-webkit-details-marker { display: none; }
+#zuvi-come-over .help-dialog-content summary:hover,
+#zuvi-come-over .help-dialog-content details[open] > summary { color: var(--help-accent); }
+#zuvi-come-over .help-dialog-content summary::after {
+  content: "";
+  flex: none;
+  width: .7rem;
+  height: .7rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
+}
+#zuvi-come-over .help-dialog-content details[open] > summary::after { background-size: 100% 1px, 1px 0; }
+#zuvi-come-over .help-dialog-content p {
+  margin: .5rem 0;
+  color: var(--quiet);
+  line-height: 1.65;
+}
+#zuvi-come-over .help-dialog-content details p {
+  margin: 0 0 .8rem;
+  padding: .5rem .8rem;
+  border-inline-start: 2px solid #c6a0a8;
+  border-radius: 0 .45rem .45rem 0;
+  background: #f8efe9;
+}
+
+#zuvi-come-over .help-edit-search {
+  min-height: 44px;
+  margin-top: .3rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--help-edge);
+  border-radius: .5rem;
+  background: #f4e5e9;
+  color: var(--help-accent);
+  font: inherit;
+  cursor: pointer;
+}
+#zuvi-come-over .help-edit-search:hover { background: #ecd5de; }
+
+#zuvi-come-over .help-answer-source {
+  margin-top: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--help-edge);
+}
+#zuvi-come-over .help-center:not([data-help-ready]) .help-search,
+#zuvi-come-over .help-center[data-help-ready] .help-answer-source,
+#zuvi-come-over .help-answer-source:has(:target) .help-topic:not(:target, :has(:target)) {
+  display: none;
+}
+#zuvi-come-over .help-answer-source :target { scroll-margin-top: 6rem; }
+#zuvi-come-over .help-answer-source details:target > summary { color: var(--help-accent); }
+#zuvi-come-over .help-answer-source summary { padding: .4rem 0; cursor: pointer; }
+
+#zuvi-come-over .help-center :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--help-accent);
+  outline-offset: 3px;
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  #zuvi-come-over .help-center { width: calc(100% - 2.5rem); }
+  #zuvi-come-over .help-common a { font-size: .88rem; }
+}
+
+@media (min-width: 761px) {
+  html:has(.help-dialog[open]) { scrollbar-gutter: stable; }
+}
+
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
+  html:has(.help-dialog[open]) { scrollbar-gutter: auto; }
+  #zuvi-come-over .help-center {
+    width: min(32rem, calc(100% - max(1.125rem, env(safe-area-inset-left)) - max(1.125rem, env(safe-area-inset-right))));
+    padding-block: 1.55rem calc(2.75rem + env(safe-area-inset-bottom));
+  }
+  #zuvi-come-over .help-lead {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.25rem;
+    padding: 0;
+  }
+  #zuvi-come-over .help-intro h1 {
+    font-size: clamp(2.65rem, 10.5vw, 4.5rem);
+    line-height: .96;
+    text-wrap: initial;
+  }
+  #zuvi-come-over .help-intro h1 em { display: block; }
+  #zuvi-come-over .help-search { max-width: none; margin-top: 1rem; }
+  #zuvi-come-over .help-search-control input { font-size: 1rem; }
+
+  #zuvi-come-over .help-common a {
+    min-height: 54px;
+    font-size: .92rem;
+    line-height: 1.4;
+  }
+
+  #zuvi-come-over .help-topic-directory { margin-top: 1.65rem; padding-top: 1.2rem; }
+  #zuvi-come-over .help-topic-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: .8rem;
+    padding-inline: .75rem;
+    border: 1px solid var(--help-edge);
+    border-radius: .85rem;
+    background: var(--help-paper);
+  }
+  #zuvi-come-over .help-topic-cards a:nth-child(n) {
+    grid-column: auto;
+    min-height: 54px;
+    padding: .5rem .1rem;
+    border: 0;
+    border-bottom: 1px solid var(--help-edge);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #zuvi-come-over .help-topic-cards a:last-child { border-bottom: 0; }
+
+  #zuvi-come-over .help-dialog {
+    --help-dialog-enter: translateY(24px);
+    --help-dialog-exit: translateY(16px);
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: min(86dvh, calc(100dvh - env(safe-area-inset-top) - 1.5rem));
+    margin: 0;
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    box-shadow: 0 -10px 40px #2b17292b;
+  }
+  #zuvi-come-over .help-dialog-head {
+    position: relative;
+    gap: .75rem;
+    padding: 1.15rem max(1.1rem, env(safe-area-inset-right)) .65rem max(1.1rem, env(safe-area-inset-left));
+    touch-action: pinch-zoom;
+  }
+  #zuvi-come-over .help-dialog-head::before {
+    content: "";
+    position: absolute;
+    top: .45rem;
+    left: 50%;
+    width: 2rem;
+    height: .23rem;
+    border-radius: 1rem;
+    background: #c7a7b0;
+    transform: translateX(-50%);
+  }
+  #zuvi-come-over .help-dialog-head h2 { font-size: clamp(1.45rem, 5.8vw, 1.9rem); }
+  #zuvi-come-over .help-dialog-head button { width: 44px; height: 44px; }
+  #zuvi-come-over .help-dialog-content {
+    padding: .25rem max(1.1rem, env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) max(1.1rem, env(safe-area-inset-left));
+  }
+  #zuvi-come-over .help-dialog-content summary { min-height: 50px; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #zuvi-come-over .help-intro,
+  #zuvi-come-over .help-common li { animation: help-arrive 320ms cubic-bezier(.22,.75,.24,1) both; }
+  #zuvi-come-over .help-common li:nth-child(1) { animation-delay: 65ms; }
+  #zuvi-come-over .help-common li:nth-child(2) { animation-delay: 115ms; }
+  #zuvi-come-over .help-common li:nth-child(3) { animation-delay: 165ms; }
+
+  #zuvi-come-over :is(.help-topic-cards a, .help-common a) {
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  #zuvi-come-over :is(.help-card-arrow, .help-common a span) { transition: transform 160ms ease; }
+  #zuvi-come-over :is(.help-topic-cards a:hover .help-card-arrow, .help-common a:hover span) { transform: translateX(3px); }
+  #zuvi-come-over .help-dialog-content summary::after { transition: background-size 180ms ease; }
+
+  #zuvi-come-over .help-dialog[open] { animation: help-dialog-in 230ms cubic-bezier(.22,.75,.24,1) both; }
+  #zuvi-come-over .help-dialog[open]::backdrop { animation: help-backdrop-in 210ms ease-out both; }
+
+  @supports (overlay: auto) and (transition-behavior: allow-discrete) {
+    #zuvi-come-over .help-dialog {
+      opacity: 0;
+      transform: var(--help-dialog-exit, translateY(6px) scale(.99));
+      transition: opacity 160ms ease-in, transform 160ms ease-in,
+        display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+
+    #zuvi-come-over .help-dialog[open] {
+      animation: none;
+      opacity: 1;
+      transform: none;
+      transition-duration: 230ms;
+      transition-timing-function: cubic-bezier(.22,.75,.24,1);
+    }
+
+    #zuvi-come-over .help-dialog::backdrop {
+      opacity: 0;
+      transition: opacity 160ms ease-in,
+        display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+
+    #zuvi-come-over .help-dialog[open]::backdrop {
+      animation: none;
+      opacity: 1;
+      transition-duration: 210ms;
+      transition-timing-function: ease-out;
+    }
+
+    @starting-style {
+      #zuvi-come-over .help-dialog[open] {
+        opacity: 0;
+        transform: var(--help-dialog-enter, translateY(8px) scale(.985));
+      }
+      #zuvi-come-over .help-dialog[open]::backdrop { opacity: 0; }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    #zuvi-come-over .help-topic-cards > a {
+      animation: help-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    #zuvi-come-over .help-dialog-content details { interpolate-size: allow-keywords; }
+
+    #zuvi-come-over .help-dialog-content details::details-content {
+      overflow: clip;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size 230ms cubic-bezier(.22,.75,.24,1),
+        opacity 170ms ease, content-visibility 230ms allow-discrete;
+    }
+    #zuvi-come-over .help-dialog-content details[open]::details-content { block-size: auto; opacity: 1; }
+  }
+
+  @keyframes help-arrive {
+    from { opacity: .48; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes help-dialog-in {
+    from { opacity: 0; transform: var(--help-dialog-enter, translateY(8px) scale(.985)); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes help-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+}
