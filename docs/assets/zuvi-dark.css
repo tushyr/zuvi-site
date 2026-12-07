@@ -36,6 +36,11 @@
     background-image: radial-gradient(ellipse 46rem 32rem at 50% 0, #2b1b2d80, transparent 75%);
   }
 
+  #zuvi-come-over.homepage:has(.cinema-hero) {
+    --paper: #0b0c10;
+    background: var(--paper);
+  }
+
   #zuvi-come-over .cinema-hero { background: transparent; }
 
   #zuvi-come-over :is(.download-store, .install-guide .install-download:not(.install-secondary)) :is(small, .download-action) {

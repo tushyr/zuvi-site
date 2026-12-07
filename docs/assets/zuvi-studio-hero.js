@@ -16,7 +16,7 @@ const lightScenes = {
   },
 };
 const nightScene = {
-  image: '/assets/zuvi-studio-night.webp',
+  image: '/assets/zuvi-studio-neutral.webp',
   laptop: [[121, 197], [969, 199], [998, 695], [142, 715]],
   phone: [[1196, 251], [1444, 251], [1447, 813], [1197, 819]],
 };
