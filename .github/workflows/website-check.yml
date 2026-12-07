@@ -1,4 +1,4 @@
-name: Check and publish website
+name: Check website
 on:
   pull_request:
   push:
@@ -9,8 +9,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: website-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
-  cancel-in-progress: false
+  group: website-check-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -26,26 +26,3 @@ jobs:
       - run: node scripts/releases.mjs --remote
         env:
           ZUVI_RELEASE_API_TOKEN: ${{ github.token }}
-      - if: github.event_name != 'pull_request'
-        run: |
-          for page in index.html how-it-works/index.html download/index.html help/index.html releases/index.html robots.txt sitemap.xml; do
-            test -s "docs/$page" || { echo "Missing production file: docs/$page"; exit 1; }
-          done
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-  publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - name: Publish verified site
-        id: deploy
-        uses: actions/deploy-pages@v4

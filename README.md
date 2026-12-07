@@ -1,6 +1,6 @@
 # Zuvi website
 
-The production site lives in `docs/`. GitHub Actions publishes that directory from `main` on pushes and scheduled runs.
+The production site lives in `docs/`. GitHub Pages publishes `main:/docs`. GitHub Actions checks that directory on pushes, pull requests and scheduled runs.
 
 Run `npm ci`, `npx playwright install chromium firefox webkit`, and `npm run check` to check the production site locally.
 
