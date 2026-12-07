@@ -87,25 +87,19 @@
   }
   #zuvi-come-over .after-hero p { font-size: .94rem; max-width: 34ch; }
   #zuvi-come-over.homepage {
-    --room-light: 220 157 87;
     --signoff-paper: #f4e8ec;
   }
   #zuvi-come-over .room-showcase { padding-block: .45rem .5rem; }
   #zuvi-come-over .room-scene { gap: .7rem; }
-  #zuvi-come-over.homepage:has([data-room-frame="ramen"]:not([hidden])) { --room-light: 237 132 68; }
-  #zuvi-come-over.homepage:has([data-room-frame="cat"]:not([hidden])) { --room-light: 146 157 221; }
-  #zuvi-come-over.homepage:has([data-room-frame="cookies"]:not([hidden])) { --room-light: 216 131 107; }
-  #zuvi-come-over.homepage:has([data-room-frame="coffee"]:not([hidden])) { --room-light: 113 183 186; }
   #zuvi-come-over .room-stage {
     border-radius: 1.05rem 1.05rem 0 0;
-    box-shadow: 0 -10px 36px rgb(var(--room-light) / .24);
+    box-shadow: none;
   }
   #zuvi-come-over .room-film { border-radius: 1.05rem 1.05rem 0 0; }
   #zuvi-come-over .room-film-info {
     align-items: center;
     padding: .65rem .85rem;
     gap: .45rem;
-    background: linear-gradient(180deg, rgb(var(--room-light) / .17), transparent 92%);
   }
   #zuvi-come-over .room-film-info [data-room-title] { font-size: 1rem; font-weight: 650; }
   #zuvi-come-over .room-film-info .room-film-detail {
@@ -117,10 +111,9 @@
   }
   #zuvi-come-over .room-thread {
     margin-top: -.7rem;
-    border-top: 1px solid rgb(var(--room-light) / .22);
+    border-top: 1px solid #fff2;
     border-radius: 0 0 1.05rem 1.05rem;
     padding: .85rem;
-    background: radial-gradient(ellipse at 50% -55%, rgb(var(--room-light) / .21), transparent 70%), #161316;
     box-shadow: none;
   }
   #zuvi-come-over .room-thread-heading { padding-bottom: .5rem; }
@@ -135,7 +128,6 @@
   #zuvi-come-over .room-attachment img { max-height: 86px; }
   #zuvi-come-over .room-typing:empty { min-height: 0; margin: 0; }
   #zuvi-come-over .room-features {
-    background-image: linear-gradient(180deg, rgb(var(--room-light) / .16), transparent 5rem);
     box-shadow: none;
   }
   #zuvi-come-over .feature-tabs {
@@ -172,10 +164,7 @@
   #zuvi-come-over .comparison-card {
     padding: .8rem;
     border-radius: 1rem;
-    background:
-      linear-gradient(180deg, rgb(var(--room-light) / .085), transparent 5rem),
-      linear-gradient(0deg, var(--signoff-paper), transparent 5.5rem),
-      #fffcf8;
+    background: #fffcf8;
   }
   #zuvi-comparison .comparison-picker > div {
     --slot-gap: .14rem;

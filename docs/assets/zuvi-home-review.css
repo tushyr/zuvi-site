@@ -59,3 +59,22 @@
 }
 
 .comparison-mobile-copy { display: none; }
+
+#zuvi-come-over .room-film-info [data-room-status][data-playing]::before,
+#zuvi-come-over .room-voice::before {
+  background: currentColor;
+  border-radius: 0;
+  width: 1em;
+  height: 1em;
+  mask: var(--room-status-icon) center / contain no-repeat;
+}
+
+#zuvi-come-over .room-film-info [data-room-status][data-playing]::before {
+  --room-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='4' y='3' width='2.5' height='10' rx='1'/%3E%3Crect x='9.5' y='3' width='2.5' height='10' rx='1'/%3E%3C/svg%3E");
+  vertical-align: -.13em;
+}
+
+#zuvi-come-over .room-voice::before {
+  --room-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round'%3E%3Crect x='5.5' y='1.5' width='5' height='8' rx='2.5'/%3E%3Cpath d='M3.25 7v.5a4.75 4.75 0 0 0 9.5 0V7M8 12.25v2.25M5.8 14.5h4.4'/%3E%3C/svg%3E");
+  flex: none;
+}

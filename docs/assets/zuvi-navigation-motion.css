@@ -6,9 +6,23 @@
   view-transition-name: zuvi-navigation;
 }
 
+#zuvi-come-over :is(.home-header[data-navigation-dock], .zuvi-mobile-header) a {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
 ::view-transition-group(zuvi-navigation) {
-  animation-duration: 170ms;
-  animation-timing-function: ease-out;
+  animation: none;
+}
+
+::view-transition-old(zuvi-navigation) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(zuvi-navigation) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 ::view-transition-old(root) {

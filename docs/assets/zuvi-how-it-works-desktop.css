@@ -454,6 +454,14 @@
     border-top: 1px solid #dfc9c1;
   }
 
+  #zuvi-come-over .screening-questions summary {
+    display: block;
+    list-style: none;
+    pointer-events: none;
+  }
+
+  #zuvi-come-over .screening-questions summary::-webkit-details-marker { display: none; }
+
   #zuvi-come-over .screening-question-cutaway {
     display: block;
     width: 100%;
