@@ -1,31 +1,31 @@
 {
   "desktop": {
-    "tag": "v6.2.186-desktop",
+    "tag": "v6.2.188-desktop",
     "date": "2026-12-08",
     "notes": [
-      "Queue and prepare videos in the background. Reorder them during a screening, switch immediately when ready, or let the queue autoplay. Guests keep the same invite, chat, and voice call.",
-      "Guests can join while artwork loads and reconnect with their saved name and avatar. Voice preserves mute and offers a resume button if the browser needs a tap.",
-      "Tap a message to reply or react, customise quick reactions, and use /gif or /emoji. Mobile guests can swipe to open or close chat, double-tap to seek, and press and hold to lock with reduced-motion support.",
-      "Start watching sooner during preparation. Zuvi checks prepared copies before reuse, recovers stalled playback, and shows removal progress and freed storage. Original videos stay untouched.",
-      "Movie info, cast, and invite replacement open in compact panels that follow your selected theme.",
+      "Confirming a switch stops the old movie and shows the replacement title while it prepares. Guests keep the same invite, chat, voice call, and playback permissions. The queue shows when the switch is underway.",
+      "Open or close chat while the first scenes load or playback is waiting for a tap. Landscape swipes respect the microphone and Do Not Disturb controls. Mobile options sheets return smoothly when you reverse a drag.",
+      "Opening a fresh invite makes fewer room-status requests. Returning through browser history still refreshes the room.",
+      "Open Zuvi restores the current window even without an active screening. On Linux, activating the tray icon also restores the window.",
+      "Join voice requests system microphone access before recording. If macOS denies access, Zuvi shows where to enable it.",
       "Room chat includes GIPHY search. Both Mac builds require macOS 15 or later. Linux builds support x64."
     ],
     "assets": {
-      "Zuvi-6.2.186-mac-arm64.dmg": {
-        "bytes": 187598495,
-        "sha256": "c5ee8e4edb81fa8ddb2c0f7dc64ea18c22d1d0c2b48a27f5e1eef5b6cb3688cd"
+      "Zuvi-6.2.188-mac-arm64.dmg": {
+        "bytes": 188268870,
+        "sha256": "2f71c4e21b943d1d13ad73c747a792802957aa26e21340126e89d4a2c3630931"
       },
-      "Zuvi-6.2.186-mac-x64.dmg": {
-        "bytes": 199596350,
-        "sha256": "cae21bf5f9189284bd5dc5e2ebccd74dff0c70cfb9d5261d96be0150c0cd984a"
+      "Zuvi-6.2.188-mac-x64.dmg": {
+        "bytes": 200314342,
+        "sha256": "ab960c48fc3dd1e5ca29c4698f3572fc06d9c8a3027721466bd62fb0da0856df"
       },
-      "Zuvi-6.2.186-linux-x86_64.AppImage": {
-        "bytes": 277175825,
-        "sha256": "91017406e1bd668d329cbdb97ce618480b9b18185bd9fb715fbba86d0461f028"
+      "Zuvi-6.2.188-linux-x86_64.AppImage": {
+        "bytes": 277983567,
+        "sha256": "0e17e6955570a063f080314a7f6cf8dcd336e2ef6f12156d06d7e3044b2f8daa"
       },
-      "Zuvi-6.2.186-linux-amd64.deb": {
-        "bytes": 320402712,
-        "sha256": "cd8c6c2b324dd5f875acfff8df686f5acb1a12d5f1f01b07d6990adfd6767ee4"
+      "Zuvi-6.2.188-linux-amd64.deb": {
+        "bytes": 321437444,
+        "sha256": "af4e67f21c048436990f715ceda6632be4e04e7ec64f70ac4928def5ed6bf06c"
       }
     }
   },
@@ -47,35 +47,27 @@
     }
   ],
   "sharedEdition": {
-    "desktopTag": "v6.2.186-desktop",
-    "windowsVersion": "6.2.186",
+    "desktopTag": "v6.2.188-desktop",
+    "windowsVersion": "6.2.188",
     "notes": [
       {
-        "title": "Screening queue",
-        "body": "Queue and prepare videos in the background. Reorder them during a screening, switch immediately when ready, or let the queue autoplay. Guests keep the same invite, chat, and voice call."
+        "title": "Movie switches",
+        "body": "Confirming a switch stops the old movie and shows the replacement title while it prepares. Guests keep the same invite, chat, voice call, and playback permissions. The queue shows when the switch is underway."
       },
       {
-        "title": "Invites and voice",
-        "body": "Guests can join while artwork loads and reconnect with their saved name and avatar. Voice preserves mute and offers a resume button if the browser needs a tap."
+        "title": "Mobile chat and gestures",
+        "body": "Open or close chat while the first scenes load or playback is waiting for a tap. Landscape swipes respect the microphone and Do Not Disturb controls. Mobile options sheets return smoothly when you reverse a drag."
       },
       {
-        "title": "Chat and mobile controls",
-        "body": "Tap a message to reply or react, customise quick reactions, and use /gif or /emoji. Mobile guests can swipe to open or close chat, double-tap to seek, and press and hold to lock with reduced-motion support."
-      },
-      {
-        "title": "Playback and storage",
-        "body": "Start watching sooner during preparation. Zuvi checks prepared copies before reuse, recovers stalled playback, and shows removal progress and freed storage. Original videos stay untouched."
-      },
-      {
-        "title": "Room controls",
-        "body": "Movie info, cast, and invite replacement open in compact panels that follow your selected theme."
+        "title": "Fresh invites",
+        "body": "Opening a fresh invite makes fewer room-status requests. Returning through browser history still refreshes the room."
       }
     ]
   },
   "windowsInstaller": {
-    "tag": "v6.2.186",
-    "filename": "Zuvi-6.2.186-Setup.exe",
-    "bytes": 264944960,
-    "sha256": "0efbb07edf4e10c4d7ef870d36b2fc13ff7ffda436ff5a11356719fefb7efe1c"
+    "tag": "v6.2.188",
+    "filename": "Zuvi-6.2.188-Setup.exe",
+    "bytes": 260751928,
+    "sha256": "34daf50eb69696aaa170d400c4817bf929110093aab728c970f4022aa2d5e7ec"
   }
 }
