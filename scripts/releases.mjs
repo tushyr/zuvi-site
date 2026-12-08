@@ -5,10 +5,14 @@ const repo = 'https://github.com/tushyr/zuvi-desktop-releases';
 const api = 'https://api.github.com/repos/tushyr/zuvi-desktop-releases/releases';
 const manifest = new URL('./releases.json', import.meta.url);
 const root = new URL('../docs/', import.meta.url);
+const data = JSON.parse(await readFile(manifest, 'utf8'));
+const desktopVersion = data.desktop.tag.slice(1, -'-desktop'.length);
 const artifacts = [
-  'Zuvi-mac-arm64.dmg', 'Zuvi-mac-x64.dmg',
-  'Zuvi-linux-x64.AppImage', 'Zuvi-linux-x64.deb',
+  `Zuvi-${desktopVersion}-mac-arm64.dmg`, `Zuvi-${desktopVersion}-mac-x64.dmg`,
+  `Zuvi-${desktopVersion}-linux-x86_64.AppImage`, `Zuvi-${desktopVersion}-linux-amd64.deb`,
 ];
+const windowsRepo = 'https://github.com/tushyr/zuvi-downloads';
+const windowsApi = 'https://api.github.com/repos/tushyr/zuvi-downloads/releases';
 
 function validate({ desktop, windows }) {
   if (!/^v\d+\.\d+\.\d+-desktop$/.test(desktop.tag) ||
@@ -54,7 +58,6 @@ async function readPublishedRelease(tag) {
   return { tag: published.tag_name, date: published.published_at.slice(0, 10), assets };
 }
 
-const data = JSON.parse(await readFile(manifest, 'utf8'));
 validate(data);
 const downloads = await readFile(new URL('download/index.html', root), 'utf8');
 for (const file of artifacts) {
@@ -64,7 +67,26 @@ for (const file of artifacts) {
   }
 }
 
+const win = data.windowsInstaller;
+if (!/^v\d+\.\d+\.\d+$/.test(win.tag) ||
+    win.filename !== `Zuvi-${win.tag.slice(1)}-Setup.exe` ||
+    !Number.isSafeInteger(win.bytes) || win.bytes <= 0 ||
+    !/^[a-f0-9]{64}$/.test(win.sha256)) {
+  throw Error('Invalid Windows installer metadata');
+}
+const windowsLink = windowsRepo + '/releases/download/' + win.tag + '/' + win.filename;
+const windowsGuide = await readFile(new URL('download/windows/index.html', root), 'utf8');
+if (!downloads.includes(windowsLink) || !downloads.includes(win.sha256) || !windowsGuide.includes(windowsLink)) {
+  throw Error('Production Windows downloads differ from the release manifest');
+}
+
 if (process.argv.includes('--remote')) {
+  const windows = await fetchData(windowsApi + '/tags/' + win.tag);
+  const installer = windows.assets.find(asset => asset.name === win.filename);
+  if (windows.draft || windows.prerelease || installer?.size !== win.bytes ||
+      installer?.digest !== 'sha256:' + win.sha256) {
+    throw Error('Production Windows metadata differs from the tagged GitHub release');
+  }
   const published = await readPublishedRelease(data.desktop.tag);
   if (published.tag !== data.desktop.tag || published.date !== data.desktop.date ||
       artifacts.some(file => published.assets[file].bytes !== data.desktop.assets[file].bytes ||

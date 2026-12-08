@@ -1,29 +1,31 @@
 {
   "desktop": {
-    "tag": "v6.2.134-desktop",
-    "date": "2026-11-30",
+    "tag": "v6.2.186-desktop",
+    "date": "2026-12-08",
     "notes": [
-      "Voice refreshes relay settings on reconnect. Private Tailscale invites use HTTPS so guests can grant microphone access.",
-      "Zuvi converts HDR10 and HLG sources to SDR during preparation for compatible playback.",
-      "Removing a guest blocks that browser from rejoining. Mentions work after opening punctuation, and subtitle imports preserve dialogue and offer a text encoding choice.",
-      "The desktop opening reveal runs on Mac and Linux. Automatic paused Movie Info stays off phones and portrait tablets. It remains available from the Room menu."
+      "Queue and prepare videos in the background. Reorder them during a screening, switch immediately when ready, or let the queue autoplay. Guests keep the same invite, chat, and voice call.",
+      "Guests can join while artwork loads and reconnect with their saved name and avatar. Voice preserves mute and offers a resume button if the browser needs a tap.",
+      "Tap a message to reply or react, customise quick reactions, and use /gif or /emoji. Mobile guests can swipe to open or close chat, double-tap to seek, and press and hold to lock with reduced-motion support.",
+      "Start watching sooner during preparation. Zuvi checks prepared copies before reuse, recovers stalled playback, and shows removal progress and freed storage. Original videos stay untouched.",
+      "Movie info, cast, and invite replacement open in compact panels that follow your selected theme.",
+      "Room chat includes GIPHY search. Both Mac builds require macOS 15 or later. Linux builds support x64."
     ],
     "assets": {
-      "Zuvi-mac-arm64.dmg": {
-        "bytes": 187653176,
-        "sha256": "2ce788a135e5a4a396606ef0500d6323cd118e33679bf755b75ede5dd4f26269"
+      "Zuvi-6.2.186-mac-arm64.dmg": {
+        "bytes": 187598495,
+        "sha256": "c5ee8e4edb81fa8ddb2c0f7dc64ea18c22d1d0c2b48a27f5e1eef5b6cb3688cd"
       },
-      "Zuvi-mac-x64.dmg": {
-        "bytes": 199654874,
-        "sha256": "c2899920147dad4155b2a9acf3ff6472a7842cfb292d10242151f1b8f58d733a"
+      "Zuvi-6.2.186-mac-x64.dmg": {
+        "bytes": 199596350,
+        "sha256": "cae21bf5f9189284bd5dc5e2ebccd74dff0c70cfb9d5261d96be0150c0cd984a"
       },
-      "Zuvi-linux-x64.AppImage": {
-        "bytes": 276990086,
-        "sha256": "5031402edc1a28f113e08413d5b5b93ac3670681f2a30cc01c1032e53084a707"
+      "Zuvi-6.2.186-linux-x86_64.AppImage": {
+        "bytes": 277175825,
+        "sha256": "91017406e1bd668d329cbdb97ce618480b9b18185bd9fb715fbba86d0461f028"
       },
-      "Zuvi-linux-x64.deb": {
-        "bytes": 320243700,
-        "sha256": "bf8979877d106a14c07de84d678b4e0bbbfb21b751c3240b552695395a459628"
+      "Zuvi-6.2.186-linux-amd64.deb": {
+        "bytes": 320402712,
+        "sha256": "cd8c6c2b324dd5f875acfff8df686f5acb1a12d5f1f01b07d6990adfd6767ee4"
       }
     }
   },
@@ -45,25 +47,35 @@
     }
   ],
   "sharedEdition": {
-    "desktopTag": "v6.2.134-desktop",
-    "windowsVersion": "6.2.134.0",
+    "desktopTag": "v6.2.186-desktop",
+    "windowsVersion": "6.2.186",
     "notes": [
       {
-        "title": "Video preparation",
-        "body": "HDR10 and HLG movies are converted to SDR during preparation for compatible playback."
+        "title": "Screening queue",
+        "body": "Queue and prepare videos in the background. Reorder them during a screening, switch immediately when ready, or let the queue autoplay. Guests keep the same invite, chat, and voice call."
       },
       {
-        "title": "Voice and invites",
-        "body": "Voice refreshes its relay settings after a reconnect. Private Tailscale invites use HTTPS for microphone access."
+        "title": "Invites and voice",
+        "body": "Guests can join while artwork loads and reconnect with their saved name and avatar. Voice preserves mute and offers a resume button if the browser needs a tap."
       },
       {
-        "title": "Subtitles and room chat",
-        "body": "Subtitle imports preserve dialogue. Chat recognizes mentions after opening punctuation. Removing a guest blocks that browser from rejoining."
+        "title": "Chat and mobile controls",
+        "body": "Tap a message to reply or react, customise quick reactions, and use /gif or /emoji. Mobile guests can swipe to open or close chat, double-tap to seek, and press and hold to lock with reduced-motion support."
       },
       {
-        "title": "Desktop and mobile",
-        "body": "The opening animation runs across all three desktop editions. Phones and portrait tablets can open Movie Info from the Room menu without an automatic interruption."
+        "title": "Playback and storage",
+        "body": "Start watching sooner during preparation. Zuvi checks prepared copies before reuse, recovers stalled playback, and shows removal progress and freed storage. Original videos stay untouched."
+      },
+      {
+        "title": "Room controls",
+        "body": "Movie info, cast, and invite replacement open in compact panels that follow your selected theme."
       }
     ]
+  },
+  "windowsInstaller": {
+    "tag": "v6.2.186",
+    "filename": "Zuvi-6.2.186-Setup.exe",
+    "bytes": 264944960,
+    "sha256": "0efbb07edf4e10c4d7ef870d36b2fc13ff7ffda436ff5a11356719fefb7efe1c"
   }
 }
