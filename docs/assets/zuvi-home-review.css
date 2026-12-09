@@ -78,3 +78,12 @@
   --room-status-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.35' stroke-linecap='round'%3E%3Crect x='5.5' y='1.5' width='5' height='8' rx='2.5'/%3E%3Cpath d='M3.25 7v.5a4.75 4.75 0 0 0 9.5 0V7M8 12.25v2.25M5.8 14.5h4.4'/%3E%3C/svg%3E");
   flex: none;
 }
+
+#zuvi-come-over .hero-platforms {
+  display: block;
+  margin-top: .85rem;
+  max-width: 35ch;
+  color: var(--quiet);
+  font-size: .85rem;
+  line-height: 1.45;
+}
