@@ -1,0 +1,22 @@
+# Zuvi
+
+> Zuvi is a watch party app for watching a video file from your computer together online.
+
+The host installs Zuvi, opens a video file, and shares the room link. Friends open that link in a browser and choose Join screening. Guests need no Zuvi account or browser extension.
+
+The host computer stays awake and online while serving the screening. Zuvi supports synchronized playback and built-in voice and text chat. Each viewer can choose their own audio and subtitles when those options are available.
+
+## Official downloads and requirements
+
+- [Download Zuvi](https://getzuvi.in/download/): Current installers and checksums.
+- [Windows](https://getzuvi.in/download/windows/): 64-bit Windows (x64). Microsoft Store and standalone EXE options.
+- [macOS](https://getzuvi.in/download/mac/): macOS 15 or later. Separate installers for Apple Silicon and Intel Macs.
+- [Linux](https://getzuvi.in/download/linux/): 64-bit Linux (x64). AppImage and Debian package options.
+
+## Product documentation
+
+- [Zuvi homepage](https://getzuvi.in/): Product overview.
+- [How it works](https://getzuvi.in/how-it-works/): Hosting, invites, and shared playback.
+- [Help](https://getzuvi.in/help/): Answers about joining, video preparation, playback, subtitles, and voice.
+- [Release notes](https://getzuvi.in/releases/): Changes in the latest public releases.
+- [Privacy policy](https://getzuvi.in/privacy.html): How Zuvi handles data during screenings and site visits.
