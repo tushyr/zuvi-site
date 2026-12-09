@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://getzuvi.in/download/</loc></url>
-  <url><loc>https://getzuvi.in/download/linux/</loc></url>
-  <url><loc>https://getzuvi.in/download/mac/</loc></url>
-  <url><loc>https://getzuvi.in/download/windows/</loc></url>
-  <url><loc>https://getzuvi.in/help/</loc></url>
-  <url><loc>https://getzuvi.in/how-it-works/</loc></url>
-  <url><loc>https://getzuvi.in/</loc></url>
-  <url><loc>https://getzuvi.in/releases/</loc></url>
+  <url><loc>https://getzuvi.in/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/how-it-works/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/download/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/download/windows/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/download/mac/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/download/linux/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/help/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/releases/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://getzuvi.in/privacy.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>
