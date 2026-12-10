@@ -62,7 +62,7 @@ async function releases(repo, platform, section, html) {
   return items.filter(item => !item.draft && item.published_at && item.tag_name !== latestTag)
     .map(item => {
       const date = new Date(item.published_at);
-      return { date, day: isoDate.format(date), platform, repo, item };
+      return { date, day: isoDate.format(date), platform, item };
     });
 }
 
@@ -76,13 +76,12 @@ for (const item of items) {
 }
 const archive = Array.from(days, ([day, entries]) => {
   const count = entries.length + (entries.length === 1 ? ' release' : ' releases');
-  const notes = entries.map(({ item, repo, platform }) => {
+  const notes = entries.map(({ item, platform }) => {
     const version = escape(item.tag_name.replace(/^v/, '').replace(/-desktop$/, ''));
-    const url = 'https://github.com/tushyr/' + repo + '/releases/tag/' + encodeURIComponent(item.tag_name);
     return '<article class="release-archive-entry">\n' +
       '<h3>Version ' + version + ' <span>· ' + platform + '</span></h3>\n' +
       renderNotes(item.body || '') + '\n' +
-      '<a class="release-archive-source" href="' + url + '">View ' + platform + ' release on GitHub</a>\n</article>';
+      '</article>';
   }).join('\n');
   return '<details id="release-' + day + '" class="release-day">\n' +
     '<summary><time datetime="' + day + '">' + displayDate.format(entries[0].date) + '</time><span>' + count + '</span></summary>\n' +

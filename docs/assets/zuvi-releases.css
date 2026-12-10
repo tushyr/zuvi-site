@@ -205,7 +205,6 @@
 #zuvi-come-over .release-archive-entry :is(p, ul) { margin: .55rem 0; color: var(--quiet); }
 #zuvi-come-over .release-archive-entry ul { padding-inline-start: 1.25rem; }
 #zuvi-come-over .release-archive-entry li + li { margin-top: .25rem; }
-#zuvi-come-over .release-archive-source { color: var(--download-accent); font-size: .87rem; }
 @media (prefers-reduced-motion: no-preference) {
   #zuvi-come-over .release-day > summary::after { transition: transform 180ms ease; }
   #zuvi-come-over .release-day[open] .release-day-notes { animation: release-notes-in 200ms ease-out; }
