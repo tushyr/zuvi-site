@@ -1,28 +1,26 @@
 {
   "desktop": {
-    "tag": "v6.2.202-desktop",
-    "date": "2026-12-09",
+    "tag": "v6.2.204-desktop",
+    "date": "2026-12-10",
     "notes": [
-      "Zuvi checks for updates when it opens on macOS and Linux. Choose when to download and install an update.",
-      "On macOS and Debian or Ubuntu, Zuvi opens the verified installer. On AppImage, it applies the update when you choose Restart to update.",
-      "The panel has a new download icon, steadier progress feedback, and smoother transitions."
+      "Minor UI fixes."
     ],
     "assets": {
-      "Zuvi-6.2.202-mac-arm64.dmg": {
-        "bytes": 188270600,
-        "sha256": "0a2014f2cf4825bbb091d0c8f7d8c5f064a1169aa27dab209711851ed66708f2"
+      "Zuvi-6.2.204-mac-arm64.dmg": {
+        "bytes": 188275727,
+        "sha256": "cc0168719554281a513b5ed3b7f37700320230109ae4347d803fa7f9072e06ca"
       },
-      "Zuvi-6.2.202-mac-x64.dmg": {
-        "bytes": 200326145,
-        "sha256": "caf974078a8d933578b20c45d8cef19cd64400ffb36f5d828dfe56490a990443"
+      "Zuvi-6.2.204-mac-x64.dmg": {
+        "bytes": 200323202,
+        "sha256": "3d0c3fb721f46f16c0753821597e933fbe8f92b565abe6ad52504463c4a2cdb3"
       },
-      "Zuvi-6.2.202-linux-x86_64.AppImage": {
-        "bytes": 277988219,
-        "sha256": "16037b5ccbdabd64931d1c1a3b1ba8dd425e898e11b876c800fa7fc3a8597606"
+      "Zuvi-6.2.204-linux-x86_64.AppImage": {
+        "bytes": 277996284,
+        "sha256": "a68ba15970a9239260689f324b4c1045c7f267639fd956e71407a207f8c21fda"
       },
-      "Zuvi-6.2.202-linux-amd64.deb": {
-        "bytes": 321439198,
-        "sha256": "c10696b8932481cb0c3b20a57fe4ec9877f5e2d80c9f8ebc7da026bab3e98c92"
+      "Zuvi-6.2.204-linux-amd64.deb": {
+        "bytes": 321452682,
+        "sha256": "323a2a2726706cb23fe5ca0fc6a994ed2415c748d87ef627aafb016aaa85fae4"
       }
     }
   },
@@ -44,27 +42,19 @@
     }
   ],
   "sharedEdition": {
-    "desktopTag": "v6.2.202-desktop",
-    "windowsVersion": "6.2.202",
+    "desktopTag": "v6.2.204-desktop",
+    "windowsVersion": "6.2.204",
     "notes": [
       {
-        "title": "In-app updates",
-        "body": "Zuvi checks for updates when it opens on macOS and Linux. Choose when to download and install an update."
-      },
-      {
-        "title": "Installing an update",
-        "body": "On macOS and Debian or Ubuntu, Zuvi opens the verified installer. On AppImage, it applies the update when you choose Restart to update."
-      },
-      {
-        "title": "A refreshed Updates panel",
-        "body": "The panel has a new download icon, steadier progress feedback, and smoother transitions."
+        "title": "Minor UI fixes",
+        "body": "Minor UI fixes."
       }
     ]
   },
   "windowsInstaller": {
-    "tag": "v6.2.202",
-    "filename": "Zuvi-6.2.202-Setup.exe",
-    "bytes": 260754568,
-    "sha256": "0d83d50da40227e4d910b06d94af1a7ed7a9b2d2b2982e31b2c202cfcee735c7"
+    "tag": "v6.2.204",
+    "filename": "Zuvi-6.2.204-Setup.exe",
+    "bytes": 260762816,
+    "sha256": "43d2ee92380a9d4be057d6c222dcc320cbd698634e66611147a7f1aed9c03a34"
   }
 }
