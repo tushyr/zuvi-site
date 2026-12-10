@@ -1,26 +1,30 @@
 {
   "desktop": {
-    "tag": "v6.2.204-desktop",
+    "tag": "v6.2.212-desktop",
     "date": "2026-12-10",
     "notes": [
-      "Minor UI fixes."
+      "Prepare compatible videos in HDR10 or choose SDR in Review. Check the source’s HDR format, Dolby audio, and available tracks before starting.",
+      "Playback stays in sync more reliably after seeks, reconnects, and when the host player is in the background.",
+      "Review, the preparation queue, and the Cast panel have clearer controls and respect reduced-motion preferences.",
+      "Chat photos are easier to open, even when the original image is tiny.",
+      "macOS 15 or later on Apple silicon and Intel. Zuvi uses VideoToolbox when available. The DMGs are not notarized. Linux x64 is available as a Debian / Ubuntu package or an AppImage."
     ],
     "assets": {
-      "Zuvi-6.2.204-mac-arm64.dmg": {
-        "bytes": 188275727,
-        "sha256": "cc0168719554281a513b5ed3b7f37700320230109ae4347d803fa7f9072e06ca"
+      "Zuvi-6.2.212-linux-amd64.deb": {
+        "sha256": "5c68c2d7ea7fb963055207cae98296a02cd2ebba546b4904c8810daf18038503",
+        "bytes": 314058060
       },
-      "Zuvi-6.2.204-mac-x64.dmg": {
-        "bytes": 200323202,
-        "sha256": "3d0c3fb721f46f16c0753821597e933fbe8f92b565abe6ad52504463c4a2cdb3"
+      "Zuvi-6.2.212-linux-x86_64.AppImage": {
+        "sha256": "34fbeb22da6950ddece8178914d6f7de9da8d50de82f505ec6aa9735cbbe05e5",
+        "bytes": 272411998
       },
-      "Zuvi-6.2.204-linux-x86_64.AppImage": {
-        "bytes": 277996284,
-        "sha256": "a68ba15970a9239260689f324b4c1045c7f267639fd956e71407a207f8c21fda"
+      "Zuvi-6.2.212-mac-arm64.dmg": {
+        "sha256": "f6b4bd0045d58c68a7904895fd39080716a35c036b5a9f841b1d4bb089533a27",
+        "bytes": 222566703
       },
-      "Zuvi-6.2.204-linux-amd64.deb": {
-        "bytes": 321452682,
-        "sha256": "323a2a2726706cb23fe5ca0fc6a994ed2415c748d87ef627aafb016aaa85fae4"
+      "Zuvi-6.2.212-mac-x64.dmg": {
+        "sha256": "9e9c1e321d493390f3c9ac4ced0ce6deee3c666fab4fecc1daff07468f58c829",
+        "bytes": 243401843
       }
     }
   },
@@ -42,19 +46,31 @@
     }
   ],
   "sharedEdition": {
-    "desktopTag": "v6.2.204-desktop",
-    "windowsVersion": "6.2.204",
+    "desktopTag": "v6.2.212-desktop",
+    "windowsVersion": "6.2.212",
     "notes": [
       {
-        "title": "Minor UI fixes",
-        "body": "Minor UI fixes."
+        "title": "HDR and audio",
+        "body": "Prepare compatible videos in HDR10 or choose SDR in Review. Check the source’s HDR format, Dolby audio, and available tracks before starting."
+      },
+      {
+        "title": "Playback sync",
+        "body": "Playback stays in sync more reliably after seeks, reconnects, and when the host player is in the background."
+      },
+      {
+        "title": "Screening controls",
+        "body": "Review, the preparation queue, and the Cast panel have clearer controls and respect reduced-motion preferences."
+      },
+      {
+        "title": "Chat photos",
+        "body": "Chat photos are easier to open, even when the original image is tiny."
       }
     ]
   },
   "windowsInstaller": {
-    "tag": "v6.2.204",
-    "filename": "Zuvi-6.2.204-Setup.exe",
-    "bytes": 260762816,
-    "sha256": "43d2ee92380a9d4be057d6c222dcc320cbd698634e66611147a7f1aed9c03a34"
+    "tag": "v6.2.212",
+    "filename": "Zuvi-6.2.212-Setup.exe",
+    "sha256": "94f18952ce7885d0ccf0f2b7b95955c45ccda749ba7c85c1d4c9e27042291498",
+    "bytes": 260763768
   }
 }
