@@ -16,6 +16,7 @@ The host computer stays awake and online while serving the screening. Zuvi suppo
 ## Product documentation
 
 - [Zuvi homepage](https://getzuvi.in/): Product overview.
+- [About Zuvi](https://getzuvi.in/about/): Product, hosting, privacy, and support.
 - [How it works](https://getzuvi.in/how-it-works/): Step-by-step local video hosting, browser joins, and buffering help.
 - [Help](https://getzuvi.in/help/): Answers about joining, video preparation, playback, subtitles, and voice.
 - [Release notes](https://getzuvi.in/releases/): Changes in the latest public releases.

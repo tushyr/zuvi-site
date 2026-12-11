@@ -75,21 +75,4 @@
       }
     });
   }
-
-  const report = document.querySelector('.report-tools');
-  if (report && navigator.clipboard?.writeText) {
-    for (const button of report.querySelectorAll('button')) {
-      button.hidden = false;
-      button.addEventListener('click', async () => {
-        const value = button.dataset.copyReport === 'address' ? 'tushyplee@gmail.com' :
-          'Zuvi version:\nDevice and browser:\nWho was affected:\nSteps to reproduce:\nExpected:\nWhat happened:';
-        try {
-          await navigator.clipboard.writeText(value);
-          report.querySelector('[role=status]').textContent = 'Copied.';
-        } catch {
-          report.querySelector('[role=status]').textContent = value;
-        }
-      });
-    }
-  }
 })();
