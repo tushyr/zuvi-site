@@ -1,381 +1,359 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html[data-zuvi-reload] body { opacity: 0; }</style>
-<script>
-  if (matchMedia('(max-width: 600px)').matches && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    try {
-      const offset = sessionStorage.getItem('zuvi-comparison-offset');
-      if (offset !== null && Number.isFinite(Number(offset))) {
-        history.scrollRestoration = 'manual';
-        document.documentElement.dataset.zuviReload = offset;
-      }
-    } catch {}
-  }
-</script><title>Zuvi | Watch Local Video Files Together Online</title><meta name="description" content="Zuvi is a watch party app for local video files. One person hosts the file, and friends join by link to watch in sync without an account or install."><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10"><meta name="theme-color" content="#fbf5ed"><link rel="canonical" href="https://getzuvi.in/">
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Zuvi | Watch Local Video Files Together Online</title><meta name="description" content="Host a movie night from your computer. Friends join in a supported browser and watch in sync, with their own subtitle and audio choices where available.">
 
 
+<link href="/logo.png" rel="icon"/><style>*{box-sizing:border-box}
+:root{--ink:#111113;--paper:#f8f7f2;--purple:#5d38ab;--lilac:#baa3ff;--line:#cdcbc6}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif;letter-spacing:-.012em}
+a,button,select{color:inherit;text-decoration:none;font:500 16px/1.4 "Segoe UI",Arial,sans-serif;cursor:pointer}
+button,select{background:transparent;border:0;padding:0;min-height:46px}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
+img{width:100%;display:block}
+.wide{width:min(90%,1556px);margin:auto}
+.inside{width:min(88%,1124px);margin:auto;padding:86px 0}
+header,nav,.brand,.actions,.split,.meta,.controls,.foot,.chooser,#tabs,#sources{display:flex;align-items:center;justify-content:space-between}
+header{height:84px;position:relative}
+nav{gap:55px}
+.brand{font:bold 26px Arial;letter-spacing:-1.5px;gap:7px;width:max-content}
+.brand img{width:28px}
+.small,#menu,.guest,.chooser{display:none}
+h1,h2,p,figure,ol{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.058em;line-height:1}
+h1{font-size:clamp(72px,8.05vw,140px)}
+em{font-family:Georgia,serif;font-size:1.075em;letter-spacing:-.056em}
+h2{font-size:clamp(48px,4.85vw,82px)}
+p{font-size:clamp(18px,1.55vw,24px);line-height:1.38;margin:22px 0}
+.intro{display:grid;grid-template-columns:1fr min(34%,488px);align-items:center;padding:31px 0 49px}
+.intro p{max-width:36ch;margin:0 0 26px}
+.actions{justify-content:flex-start;gap:24px}
+.btn,.try{white-space:nowrap}
+.btn{background:var(--ink);color:var(--paper);border-radius:8px;padding:14px 20px;display:inline-block}
+.scene{height:clamp(320px,29vw,560px);overflow:hidden}
+.scene img{height:100%;object-fit:cover;object-position:50% 23%}
+.track{height:2px;margin:16px 0;background:var(--line);position:relative}
+.track:before,.track:after{content:"";display:block;width:50%;height:100%;background:var(--purple)}
+.track:after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:100%}
+.meta{font-size:15px}
+code{font:14px Consolas,monospace;color:var(--purple)}
+.hero{padding-bottom:80px}
+.dark{color:var(--paper);background:var(--ink);color-scheme:dark}
+.dark :focus-visible{outline-color:var(--lilac)}
+.dark code,#status{color:var(--lilac)}
+#experience{padding:74px 0}
+#experience .meta{margin:46px 0 20px}
+#players,.guide{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.still{position:relative}
+.still img{aspect-ratio:1.86;object-fit:cover}
+.caption{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111113ee;padding:3px 10px;border-radius:3px}
+.options{display:flex;gap:22px;align-items:center;margin:10px 0}
+.options strong{margin-right:auto}
+.controls{gap:24px;margin:24px 0}
+.controls button{width:46px;font-size:20px}
+input{min-width:0;flex:1;accent-color:var(--lilac);cursor:pointer;height:44px}
+.note{font-size:15px;color:#58585e}
+.dark .note{color:#bfbdc4}
+.guide{margin-top:48px;grid-template-columns:1.4fr 1fr;gap:7%}
+figcaption{font-size:14px;margin-top:14px}
+ol{list-style:none;padding:0;counter-reset:step}
+li{border-top:1px solid var(--line);padding:18px 0 26px 45px;position:relative;font-size:18px}
+li:before{counter-increment:step;content:"0" counter(step);position:absolute;left:0;top:25px;color:var(--purple);font:15px Consolas,monospace}
+strong{font:600 1.25em "Segoe UI",sans-serif;display:block;margin-bottom:8px}
+.park{height:clamp(310px,31vw,570px);object-fit:cover;object-position:50% 23%}
+.split{padding:66px 0;gap:25px}
+.reaction p{max-width:430px}
+#tabs,#sources{justify-content:flex-start;gap:8px 36px;flex-wrap:wrap;margin:47px 0 14px}
+#tabs button{border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]{border-color:var(--purple)}
+table{border-collapse:collapse;width:100%;text-align:left}
+tr{border-block:1px solid var(--line)}
+th,td{padding:15px 10px;vertical-align:top}
+th{font:600 17px "Segoe UI",sans-serif;width:22%}
+th:first-child{padding-left:0}
+th button{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+th button:after{content:"+"}
+th button[aria-expanded=true]:after{content:"−"}
+thead th:nth-child(2){color:var(--purple)}
+td small{display:block;font-size:14px;color:#58585e;margin-top:4px}
+.highlight{background:#ede8f9}
+#sources{margin-top:20px}
+footer{padding:72px 0 35px}
+footer .btn{background:var(--paper);color:var(--ink)}
+footer h2{font-size:min(8vw,110px)}
+.foot{border-top:1px solid #39393c;padding:30px 0;gap:32px;flex-wrap:wrap}
+.foot span:first-child{margin-right:auto}
+@media(max-width:1150px){
+.intro{grid-template-columns:1fr 40%}
+.actions{gap:15px}
+.options{gap:8px}
+.options select{font-size:14px}
+}
+@media(max-width:940px){
+.intro{display:block}
+.intro p{margin:26px 0;max-width:50ch}
+nav{gap:24px}
+.guide{display:block}
+ol{margin-top:36px}
+.split{align-items:flex-start;flex-direction:column}
+#players{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:700px){
+body{padding-top:env(safe-area-inset-top)}
+.wide,.inside{width:calc(100% - 40px)}
+header{height:72px}
+#menu,.small,.guest{display:block}
+nav,.desk,.setup,#tabs,#compare>p:first-of-type{display:none}
+nav.open{display:flex;position:absolute;inset:100% -20px auto;background:var(--paper);padding:25px 20px 60px;z-index:5;flex-direction:column;align-items:stretch}
+nav a{border-top:1px solid var(--line);font-size:28px;padding-top:15px}
+h1{font-size:min(14.9vw,72px)}
+h2,footer h2{font-size:clamp(36px,11vw,48px)}
+.intro{padding:30px 0}
+p{font-size:17px;line-height:1.48}
+.actions{justify-content:space-between}
+.try{background:var(--ink);color:var(--paper);border-radius:8px;padding:14px 16px}
+.scene{height:74vw;max-height:380px}
+.scene img{object-position:51% 45%}
+.meta,code{font-size:clamp(11px,3.25vw,14px)}
+.hero{padding-bottom:54px}
+.inside,#experience,.split{padding:48px 0}
+#experience .meta{margin:33px 0 15px}
+.options strong{font-size:16px;margin-bottom:0}
+.controls{gap:10px;margin:10px 0}
+.controls button{width:35px}
+.guest div{display:flex;gap:22px;align-items:center;margin-top:33px}
+.guest img{width:43%}
+.guest div p{font-size:15px}
+.park{height:66vw}
+.split{gap:8px}
+.chooser{display:flex;margin:26px 0 6px;font-weight:600;color:var(--purple)}
+.chooser label{color:var(--ink)}
+thead{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:0;padding:4px 0 14px}
+tbody th,.detail td{grid-column:1/-1;width:auto;padding:0}
+td{padding:4px 4px 3px 0}
+.highlight{background:none;color:var(--purple)}
+#sources,.foot{gap:2px 18px}
+.foot span:first-child{width:100%}
+footer{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){td{font-size:14px}td small,.options select{font-size:13px}.options{gap:3px}.options strong{font-size:14px}}
 
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/zuvi.png"><link rel="preload" as="image" imagesrcset="/assets/away-from-home-desktop-640.webp 640w, /assets/away-from-home-desktop-960.webp 960w, /assets/away-from-home-desktop-1200.webp 1200w, /assets/away-from-home-desktop.webp 1920w" imagesizes="(max-width: 900px) 56vw, 500px" fetchpriority="high">
-<link rel="preload" href="/assets/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><noscript><style>
-    #zuvi-come-over .hero-visual .studio-preview + .hero-screens { display: grid; }
-  </style></noscript><script type="module" src="/_astro/index.astro_astro_type_script_index_0_lang.CrhvVxLN.js?v=responsive-studio"></script><link rel="stylesheet" href="/_astro/index.DvakdWmJ.css"><style>@font-face{font-family:Newsreader;src:url(/assets/newsreader-latin.woff2)format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:Zuvi Sans;src:url(/assets/instrument-sans.woff2)format("woff2");font-display:swap}body{margin:0}#zuvi-come-over{--ink:#231a37;--quiet:#544866;--paper:#f9f6ff;--rule:#56467235;--button:#2e2350;--wash:#e7dcff;isolation:isolate;background:var(--paper);color:var(--ink);font:1rem/1.55 Zuvi Sans,system-ui,sans-serif;overflow:clip}#zuvi-come-over *,#zuvi-come-over :before,#zuvi-come-over :after{box-sizing:border-box}#zuvi-come-over [hidden]{display:none!important}#zuvi-come-over :is(h1,h2,h3,p,figure){margin:0}#zuvi-come-over :is(h1,h2){letter-spacing:-.025em;font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.13}#zuvi-come-over :is(h2,.page-heading){font-size:clamp(1.75rem,3vw,2.375rem)}#zuvi-come-over a{color:inherit;text-underline-offset:4px}#zuvi-come-over .skip-nav{z-index:30;background:var(--paper);color:var(--ink);padding:9px 12px;position:fixed;top:8px;left:8px;transform:translateY(calc(-100% - 10px))}#zuvi-come-over .skip-nav:focus{transform:none}#zuvi-come-over .site-width{width:min(100% - 76px,1120px);margin-inline:auto}#zuvi-come-over .site-nav{border-bottom:1px solid var(--rule);justify-content:space-between;align-items:center;gap:12px;min-height:70px;display:flex}#zuvi-come-over .site-nav a{text-decoration:none}#zuvi-come-over .brand{letter-spacing:-.04em;align-items:center;gap:8px;font-size:23px;font-weight:750;display:inline-flex}#zuvi-come-over .brand img{object-fit:contain;width:32px;height:32px}#zuvi-come-over .site-nav nav{align-items:center;gap:clamp(8px,3vw,30px);font-size:14px;display:flex}#zuvi-come-over .package-actions{flex-wrap:wrap;align-items:center;gap:10px 17px;display:flex}#zuvi-come-over .pill{background:var(--button);color:#fff;border-radius:999px;align-items:center;min-height:44px;padding:10px 17px;font-weight:650;text-decoration:none;display:inline-flex}#zuvi-come-over .soft-link{padding:9px 0;font-size:14px}#zuvi-come-over .download{padding:clamp(43px,7vw,92px) 0}#zuvi-come-over .help{background:#efe9f9;padding:clamp(38px,7vw,82px) 0}#zuvi-come-over .help-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:start;gap:26px 40px;display:grid}#zuvi-come-over .help-grid>div>p,#zuvi-come-over .questions p{color:var(--quiet);margin-top:9px}#zuvi-come-over .questions details{border-bottom:1px solid var(--rule);padding:12px 0}#zuvi-come-over .questions details:first-child{border-top:1px solid var(--rule)}#zuvi-come-over .questions summary{cursor:pointer;min-height:32px;padding-top:3px;font-weight:650}#zuvi-come-over .questions p{max-width:56ch;margin-bottom:6px}#zuvi-come-over .site-foot{color:var(--quiet);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:22px 0 25px;font-size:14px;display:flex}#zuvi-come-over :is(a,button,summary):focus-visible{outline-offset:3px;outline:2px solid #9074d8}@media (width<=710px){#zuvi-come-over .site-width{width:calc(100% - 34px)}#zuvi-come-over .site-nav{min-height:58px}#zuvi-come-over .help-grid{grid-template-columns:1fr}}#zuvi-come-over.homepage,#zuvi-come-over.install-page{--paper:#fbf5ed;--ink:#2a1a27;--quiet:#5f4d56;--rule:#502d4538;--button:#382039;--night:#241321;--light:#fff4e7;--peach:#ffc698}
-</style><link rel="stylesheet" href="/_astro/screening.DfZbwkav.css"><style>
-#zuvi-come-over .after-hero {
-  --intro-copy-size: clamp(1rem, 1.35vw, 1.1875rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 370px);
-  align-items: start;
-  gap: clamp(14px, 1.8vw, 24px);
-  border-top: 1px solid var(--rule);
-  padding-block: clamp(28px, 4.2vw, 62px) clamp(16px, 2.1vw, 28px);
+[hidden]{display:none!important}
+ .scene img{object-position:50% 10%} .hero .meta span:last-child{text-align:right}
+
+/* Reflow and keyboard access */
+body{overflow-wrap:anywhere}
+img{height:auto}
+header{height:auto;min-height:84px}
+html{scrollbar-gutter:stable}
+header .brand img,footer .brand img{height:28px}
+header,nav,.actions,.controls,.meta,.options,.chooser,.split{flex-wrap:wrap}
+nav{gap:clamp(16px,3vw,46px)}
+a:not(.brand):not(.btn):not(figure a),summary{min-width:46px;min-height:48px;align-content:center}
+a:not(.brand):not(.btn):not(figure a):not(.small):not(.desk),.guest a{display:inline-block}
+.brand,button,select,input{min-width:48px;min-height:48px}
+select{max-width:100%}
+.skip{position:absolute;left:1rem;top:-100%;background:var(--paper);padding:1em;z-index:9}
+.skip:focus{top:0}
+.btn,.try,.caption{white-space:normal}
+.caption{width:max-content;max-width:96%;text-align:center}
+.controls button{width:48px}
+.controls input{flex-basis:90px}
+.options strong{margin-block:0}
+#status{max-width:100%}
+#reset,#copy{color:var(--lilac);text-decoration:underline;margin-right:14px}
+summary{cursor:pointer}
+#downloads{border-top:1px solid #39393c;padding:12px 0}
+.platforms,.copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+#address{user-select:all}
+#downloads a{text-decoration:underline;text-underline-offset:4px}
+.chooser label{max-width:100%}
+@media(max-width:1199px){
+#tabs{display:none}
+.chooser{display:flex;margin-top:32px;color:var(--purple);font-weight:600}
+.chooser label{color:var(--ink)}
 }
-#zuvi-come-over .after-hero h2 {
-  margin: 0;
-  font-size: clamp(2rem, 3.5vw, 2.95rem);
-  line-height: 1.02;
-  letter-spacing: -.045em;
+@media(max-width:940px){.split{align-items:stretch}}
+@media(max-width:700px){
+header{min-height:72px}
+.actions .small,nav.open a{display:flex!important;align-items:center}
+body.menuOpen{overflow:hidden}
+.menuOpen header{position:fixed;inset:0;z-index:10;background:var(--paper);width:100%;padding:max(10px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));align-content:flex-start;overflow:auto}
+nav.open{position:static;width:100%;gap:0;padding:16px 0}
+nav.open a{padding:16px 0}
+nav:not(.open),.desk,.platforms,.btn.desk{display:none!important}
+.guest div{flex-wrap:wrap}
+.guest div p{flex:1 1 120px}
+#players>*{min-width:0}
+#experience h2 span{display:block}
+.still img{aspect-ratio:2.04}
+.options{margin:4px 0}
+#experience .note{margin:12px 0}
+#compare h2{text-wrap:balance}
+#compare td{padding-right:8px}
+footer{padding-top:44px}
+.chooser select{max-width:100%}
+header .brand{max-width:55%}
 }
-#zuvi-come-over .after-hero h2 span { display: block; }
-#zuvi-come-over .after-hero h2 em { color: var(--intro-accent, #854958); }
-#zuvi-come-over .after-hero p {
-  max-width: 38ch;
-  margin: 0;
-  color: var(--quiet);
-  font-size: var(--intro-copy-size);
-  line-height: 1.55;
-  text-wrap: pretty;
+@media(max-width:360px){.options strong{width:100%}.options{justify-content:space-between}}
+@media(max-height:450px) and (min-width:701px){#players{grid-template-columns:1fr 1fr}.platforms{display:none}.setup{display:none}.guest{display:block}.guest img{max-width:170px}.guest div{display:flex;gap:26px}}
+
+
+@media(min-width:701px){
+tbody th{padding-block:4px}
+th button{line-height:1.45;padding-block:11px;align-items:baseline}
+tbody td{padding-block:15px}
 }
-#zuvi-come-over .after-hero p strong {
-  color: var(--ink, #2c1d2b);
-  font-weight: 650;
+@media(max-width:700px){
+header:has(noscript .nojs) nav{display:flex;flex-direction:column;align-items:start;gap:0;width:100%}
+header:has(noscript .nojs) nav a{font-size:17px;width:100%}
 }
-#zuvi-come-over .rewind-reaction {
-  position: relative;
-  display: inline-grid;
-  grid-template-areas: "quote";
-  padding-inline: .14em;
-  border-radius: .15em;
-  background: linear-gradient(transparent 44%, #eed6e1 44%, #eed6e1 92%, transparent 92%);
-  white-space: nowrap;
-  color: #854958;
-  font-family: Newsreader, Georgia, serif;
-  font-size: var(--intro-copy-size);
-  font-weight: 400;
-  line-height: 1.2;
-}
-#zuvi-come-over .rewind-reaction q,
-#zuvi-come-over .rewind-reaction::before {
-  grid-area: quote;
-}
-#zuvi-come-over .rewind-reaction::before {
-  content: '“run that back”';
-  visibility: hidden;
-}
-#zuvi-come-over .rewind-reaction button {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: .2rem;
-  background: transparent;
-  cursor: pointer;
-}
-#zuvi-come-over .rewind-reaction button:focus-visible {
-  outline: 2px solid #854958;
-  outline-offset: 2px;
-}
-@media (min-width: 601px) and (max-width: 850px) {
-  #zuvi-come-over .after-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(230px, 36%);
-  }
-}
-@media (max-width: 600px) {
-  #zuvi-come-over .after-hero {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 14px;
-  }
-  #zuvi-come-over .after-hero h2 {
-    font-size: clamp(1.9rem, 7vw, 2.65rem);
-  }
-}
-</style>
+#players:has(p) a{text-decoration:underline}
+#players:has(p){display:block}
+h2{text-wrap:balance;line-height:1.06}
+#experience details p{max-width:65ch}
+.detail td{padding:16px 0}
+section:focus,main:focus{outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){button,a{transition:color 140ms}}
+</style><link href="/pages.css" rel="stylesheet"/><link href="/design.css" rel="stylesheet"/><script defer="" src="/design.js"></script><script defer="" src="/motion/home-guest.js"></script><link href="https://getzuvi.in/" rel="canonical"/><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://getzuvi.in/#webpage","url":"https://getzuvi.in/","name":"Zuvi | Watch Local Video Files Together Online","description":"Host a movie night from your computer. Friends join in a supported browser and watch in sync, with their own subtitle and audio choices where available.","inLanguage":"en","isPartOf":{"@id":"https://getzuvi.in/#website"},"mainEntity":{"@id":"https://getzuvi.in/#software"}},{"@type":"WebSite","@id":"https://getzuvi.in/#website","url":"https://getzuvi.in/","name":"Zuvi","inLanguage":"en"},{"@type":"SoftwareApplication","@id":"https://getzuvi.in/#software","url":"https://getzuvi.in/","name":"Zuvi","applicationCategory":"MultimediaApplication"}]}</script><link href="/finish.css" rel="stylesheet"/><link href="/opening.css" rel="stylesheet"/><link href="/motion/sequence.css" rel="stylesheet"/><link href="/motion/home-guest.css" rel="stylesheet"/><noscript><style>#players .deck{display:none}#players .seat:first-child{width:100%}</style></noscript><link rel="stylesheet" href="/final/header.css">
+<script defer src="/final/header.js"></script>
 <style>
-  #zuvi-come-over .home-header[data-home-hero] .brand {
-    position: relative;
-    inset: auto;
-  }
-  #zuvi-come-over .home-header[data-home-hero]:not(.is-merged) .brand {
-    visibility: visible;
-  }
+@media (prefers-color-scheme: dark){
+:root{color-scheme:dark;--ink:#f4f0e8;--paper:#0c0c0f;--purple:#c6b3ec;--line:#39363d;--rule6:#39363d;--hover6:#e2d3ff}
+body{color:var(--ink);background:var(--paper)}
+.skip:focus{background:#211e27;color:#f4f0e8}
 
-  #zuvi-come-over .cinema-copy {
-    width: 100%;
-    container-type: inline-size;
-  }
-  #zuvi-come-over .hero-invite { position: relative; }
-  #zuvi-come-over .hero-invite h1 {
-    font-size: min(clamp(2rem, 4.2vw, 3.5rem), 13.6cqi);
-  }
-  #zuvi-come-over .hero-invite h1 br { display: revert; }
-  #zuvi-come-over .hero-invite [data-hero-message] {
-    display: inline-block;
-    white-space: nowrap;
-  }
-  #zuvi-come-over .hero-invite-pause {
-    position: absolute;
-    inset: 50% 0 0;
-    padding: 0;
-    border: 0;
-    border-radius: .35rem;
-    background: transparent;
-    cursor: pointer;
-  }
-  #zuvi-come-over .hero-invite-pause:focus-visible {
-    outline: 2px solid #854958;
-    outline-offset: 2px;
-  }
-  @media (max-width: 900px) {
-    #zuvi-come-over .hero-invite {
-      width: min(100%, 31rem);
-      margin-inline: auto;
-    }
-  }
-</style><link rel="stylesheet" href="assets/zuvi-comparison.css?v=comparison-corrections"><link rel="stylesheet" href="/assets/zuvi-home-review.css?v=hero-platforms"><script src="/assets/zuvi-hero-invite.js" defer></script><link rel="stylesheet" href="/assets/zuvi-wordmark.css?v=editorial-polish"><link rel="stylesheet" href="/assets/zuvi-navigation-motion.css?v=clean-slide" media="(prefers-reduced-motion: no-preference)"><link rel="stylesheet" href="/assets/zuvi-scroll-motion.css?v=longer-cinema-strip" media="(prefers-reduced-motion: no-preference)"><script type="module" src="/assets/zuvi-scroll-motion.js"></script><script type="module" src="/assets/zuvi-navigation-motion.js?v=plain-slide"></script><link rel="stylesheet" href="/assets/zuvi-mobile.css?v=solid-room-cards"><script type="module" src="/assets/zuvi-home-review.js?v=touch"></script><link rel="stylesheet" href="/assets/zuvi-dark.css?v=editorial-polish" media="(prefers-color-scheme: dark)"><link rel="stylesheet" href="/assets/zuvi-home-night.css" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
+#zuvi-header{--ink:#f4f0e8!important;--paper:#0c0c0f!important;--accent:#c6b3ec!important}
+#zuvi-header details[open] nav{background:#121116;color:#f4f0e8}
+
+.hero-copy small,#experience .under,#experience #players.editorial .seat .stamp{color:#b8b3be}
+.hero .btn{background:#f4f0e8;color:#17121c}
+.hero .btn:is(:focus-visible,:hover){background:#dccafa;color:#17121c}
+#experience #players.editorial.settled .readout code{color:#d4cfd8}
+#experience #players.editorial.settled #seek{background:linear-gradient(to right,#cab3ee var(--at,0%),#827a8c var(--at,0%)) center/100% 3px no-repeat}
+#experience #players.editorial.settled #seek::-webkit-slider-thumb{background:#e5d5ff}
+#players :focus-visible{outline-color:#e2cfff}
+}
+</style><meta property="og:type" content="website">
 <meta property="og:site_name" content="Zuvi">
-<meta property="og:title" content="Zuvi — Come over. From your couch.">
-<meta property="og:description" content="Zuvi is a watch party app for local video files. One person hosts the file, and friends join by link to watch in sync without an account or install.">
 <meta property="og:url" content="https://getzuvi.in/">
-<meta property="og:image" content="https://getzuvi.in/assets/zuvi-apartment-movie-night-share.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:title" content="Zuvi | Watch Local Video Files Together Online">
+<meta property="og:description" content="Host a movie night from your computer. Friends join in a supported browser and watch in sync, with their own subtitle and audio choices where available.">
+<meta property="og:image" content="https://getzuvi.in/assets/zuvi-same-moment.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zuvi logo above two people in separate apartments watching the same movie.">
+<meta property="og:image:alt" content="Zuvi. Two viewers in different rooms face one sunset over water and a city.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zuvi — Come over. From your couch.">
-<meta name="twitter:description" content="Zuvi is a watch party app for local video files. One person hosts the file, and friends join by link to watch in sync without an account or install.">
-<meta name="twitter:image" content="https://getzuvi.in/assets/zuvi-apartment-movie-night-share.jpg">
-<meta name="twitter:image:alt" content="Zuvi logo above two people in separate apartments watching the same movie.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://getzuvi.in/#page",
-      "url": "https://getzuvi.in/",
-      "name": "Zuvi | Watch Local Video Files Together Online",
-      "description": "Host a watch party from a video file on your computer. Send a link so friends can watch in sync in their browsers, with no guest account or extension.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://getzuvi.in/#website"
-      },
-      "about": {
-        "@id": "https://getzuvi.in/#app"
-      },
-      "mainEntity": {
-        "@id": "https://getzuvi.in/#app"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://getzuvi.in/#website",
-      "url": "https://getzuvi.in/",
-      "name": "Zuvi",
-      "inLanguage": "en"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://getzuvi.in/#app",
-      "name": "Zuvi",
-      "url": "https://getzuvi.in/",
-      "description": "Zuvi is a watch party app for video files on your computer.",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": [
-        "Windows",
-        "macOS",
-        "Linux"
-      ],
-      "downloadUrl": "https://getzuvi.in/download/",
-      "image": "https://getzuvi.in/assets/zuvi-apartment-movie-night-share.jpg",
-      "featureList": [
-        "Synchronized playback",
-        "Browser invite links for guests",
-        "Room text and voice chat",
-        "Per-viewer audio and subtitle selection when available"
-      ],
-      "sameAs": "https://apps.microsoft.com/detail/9NR2LKPSXPN9"
-    }
-  ]
-}
-</script>
-</head><body><div id="zuvi-come-over" class="homepage"><a class="skip-nav" href="#main-content">Skip to content</a><header class="zuvi-mobile-header"><a class="zuvi-mobile-home" href="/" aria-label="Zuvi home" aria-current="page"><img src="/assets/zuvi.png" width="23" height="23" alt=""><span>Zuvi</span></a><nav aria-label="Main navigation"><a href="/how-it-works/">How it works</a><a href="/download/">Downloads</a><a href="/help/">Help</a></nav></header><header class="home-header" data-navigation-dock data-home-hero="true"><a class="brand" href="/" aria-label="Zuvi home" aria-current="page"><span class="dock-selection" aria-hidden="true"></span><span class="dock-wordmark"><img src="/assets/zuvi.png" width="24" height="24" alt=""><span class="dock-label">Zuvi</span></span></a><button class="dock-toggle" type="button" aria-label="Open Zuvi navigation" aria-controls="dock-links" aria-expanded="false" hidden></button><nav id="dock-links" aria-label="Main navigation"><a href="/how-it-works/">How it works</a><a href="/download/">Downloads</a><a href="/help/">Help</a></nav></header><main id="main-content" tabindex="-1"><section class="cinema-hero" aria-labelledby="zuvi-come-over-title"><div class="site-width cinema-layout"><div class="cinema-copy"><div class="hero-invite">
-  <h1 id="zuvi-come-over-title" aria-label="Come over. From your couch.">Come over.<br><span data-hero-message>From your couch.</span></h1>
-  <button type="button" class="hero-invite-pause" aria-label="Pause rotating message" aria-pressed="false" data-hero-pause hidden></button>
-</div><p>movie at mine. i’ve got the file, you just need the link.</p><a class="pill" href="/download/">Get Zuvi</a><small class="hero-platforms">Host on Windows, macOS (Apple Silicon or Intel), or Linux. Friends watch in their browser with just the link.</small></div><figure class="hero-screening"><div class="hero-visual"><div class="studio-preview" data-studio-preview><button type="button" class="studio-screen studio-screen-laptop" data-hero-photo aria-label="Enlarge the laptop screenshot" aria-haspopup="dialog"><img src="/assets/away-from-home-desktop.webp" srcset="/assets/away-from-home-desktop-640.webp 640w, /assets/away-from-home-desktop-960.webp 960w, /assets/away-from-home-desktop-1200.webp 1200w, /assets/away-from-home-desktop.webp 1920w" sizes="(max-width: 900px) 56vw, 500px" width="1920" height="1080" alt="The host’s Zuvi app shows two people watching Away from Home at 0:01." fetchpriority="high"></button><button type="button" class="studio-screen studio-screen-phone" data-hero-photo aria-label="Enlarge the iPhone screenshot" aria-haspopup="dialog"><img src="/assets/away-from-home-iphone.webp" srcset="/assets/away-from-home-iphone-240.webp 240w, /assets/away-from-home-iphone-360.webp 360w, /assets/away-from-home-iphone.webp 588w" sizes="(max-width: 900px) 16vw, 145px" width="588" height="1280" alt="The guest’s iPhone shows Away from Home at the same playback time."></button><canvas class="studio-glass" width="1536" height="1024" aria-hidden="true"></canvas></div><div class="hero-screens"><div class="device device-laptop"><img src="/assets/away-from-home-desktop.webp" srcset="/assets/away-from-home-desktop-640.webp 640w, /assets/away-from-home-desktop-960.webp 960w, /assets/away-from-home-desktop-1200.webp 1200w, /assets/away-from-home-desktop.webp 1920w" sizes="(max-width: 900px) 56vw, 500px" width="1920" height="1080" alt="The host’s Zuvi app shows two people watching Away from Home at 0:01." fetchpriority="high"></div><div class="device device-phone"><img src="/assets/away-from-home-iphone.webp" srcset="/assets/away-from-home-iphone-240.webp 240w, /assets/away-from-home-iphone-360.webp 360w, /assets/away-from-home-iphone.webp 588w" sizes="(max-width: 900px) 16vw, 145px" width="588" height="1280" alt="The guest’s iPhone shows Away from Home at the same playback time."></div></div></div></figure></div></section>
-<section class="site-width after-hero" aria-labelledby="after-hero-title">
-  <h2 id="after-hero-title">The group chat <span>has <em>a couch now.</em></span></h2>
-  <div class="after-hero-copy">
-    <p><strong>One friend&rsquo;s got the movie file,</strong> everyone else taps the Zuvi link in the chat, and a quick <span class="rewind-reaction"><q data-rewind-message>wait, go back</q><button type="button" aria-label="Pause rotating rewind quote" aria-pressed="false" data-rewind-pause hidden></button></span> rewinds it for the whole room.</p>
-  </div>
-</section>
-<section class="site-width room-showcase" aria-labelledby="room-showcase-title" data-astro-cid-qr2xw47u><div class="room-scene" data-astro-cid-qr2xw47u><div class="room-stage" data-astro-cid-qr2xw47u><div class="room-film" data-astro-cid-qr2xw47u><div class="room-film-art" data-astro-cid-qr2xw47u><img data-room-frame="ramen" src="/assets/past-midnight-still.webp" alt="Film frame from Past Midnight" width="1440" height="810" loading="lazy" hidden data-astro-cid-qr2xw47u><img data-room-frame="cat" src="/assets/room-preview/films/the-house-at-blackwater.webp" alt="Film frame from The House at Blackwater" width="1440" height="810" loading="lazy" hidden data-astro-cid-qr2xw47u><img data-room-frame="cookies" src="/assets/room-preview/films/milk-and-serial.webp" alt="Film frame from Milk &amp; Serial" width="1440" height="810" loading="lazy" hidden data-astro-cid-qr2xw47u><img data-room-frame="coffee" src="/assets/room-preview/films/low-water.webp" alt="Film frame from Low Water" width="1440" height="810" loading="lazy" hidden data-astro-cid-qr2xw47u><img data-room-frame="sunset" src="/assets/room-preview/films/upstairs-at-nine.webp" srcset="/assets/room-preview/films/upstairs-at-nine-640.webp 640w, /assets/room-preview/films/upstairs-at-nine.webp 1440w" sizes="(max-width: 600px) 94vw, 900px" alt="Film frame from Upstairs at Nine" width="1440" height="810" loading="lazy" data-astro-cid-qr2xw47u></div><div class="room-film-info" data-astro-cid-qr2xw47u><div aria-live="polite" aria-atomic="true" data-astro-cid-qr2xw47u><strong data-room-title data-astro-cid-qr2xw47u>Upstairs at Nine</strong><span data-room-status data-playing data-astro-cid-qr2xw47u>Resumed at 09:18</span></div><a class="room-film-detail" href="/assets/past-midnight-chat-desktop.webp" data-showcase-photo data-mobile-src="/assets/past-midnight-chat-iphone.webp" aria-label="View the full Past Midnight room screenshot" hidden data-astro-cid-qr2xw47u>Full screenshot</a></div></div></div><div class="room-thread" data-astro-cid-qr2xw47u><header class="room-thread-heading" data-astro-cid-qr2xw47u><h2 id="room-showcase-title" data-astro-cid-qr2xw47u>Room chat</h2><span class="room-voice" data-astro-cid-qr2xw47u>7 in voice</span></header><div class="room-transcripts" data-astro-cid-qr2xw47u><ol class="room-messages" data-room-thread="ramen" aria-label="Past Midnight conversation" aria-hidden="true" inert data-astro-cid-qr2xw47u><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/past-midnight-tanmay.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>tanmay</strong><time datetime="PT1648S" data-astro-cid-qr2xw47u>27:28</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>wait same guy from the intro?</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/past-midnight-abzel.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>abzel</strong><time datetime="PT1651S" data-astro-cid-qr2xw47u>27:31</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>different guy. same jacket i think</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/past-midnight-mitchell.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>mitchell</strong><time datetime="PT1655S" data-astro-cid-qr2xw47u>27:35</time></div><div class="room-attachment" data-astro-cid-qr2xw47u><img src="/assets/room-preview/ramen.webp" srcset="/assets/room-preview/ramen-384.webp 384w, /assets/room-preview/ramen.webp 1200w" sizes="(max-width: 600px) 180px, 280px" alt="Instant noodles with an egg" width="1200" height="900" loading="lazy" data-astro-cid-qr2xw47u><span class="room-reaction" aria-label="One heart reaction" data-astro-cid-qr2xw47u>❤️ 1</span></div></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/guessmyname.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>niko</strong><time datetime="PT1658S" data-astro-cid-qr2xw47u>27:38</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>is that shin</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/past-midnight-mitchell.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>mitchell</strong><time datetime="PT1661S" data-astro-cid-qr2xw47u>27:41</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>yeah the red one</p></div></li><li data-room-activity="0" aria-hidden="true" data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/past-midnight-abzel.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>abzel</strong><time datetime="PT1664S" data-astro-cid-qr2xw47u>27:44</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>i usually get the black one</p></div></li></ol><ol class="room-messages" data-room-thread="cat" aria-label="The House at Blackwater conversation" aria-hidden="true" inert data-astro-cid-qr2xw47u><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/sasha.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>sasha</strong><time datetime="PT1872S" data-astro-cid-qr2xw47u>31:12</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>did the door move or was that the camera</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/dev.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>dev</strong><time datetime="PT1875S" data-astro-cid-qr2xw47u>31:15</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>hang on i got up</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/dev.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>dev</strong><time datetime="PT1879S" data-astro-cid-qr2xw47u>31:19</time></div><div class="room-attachment" data-astro-cid-qr2xw47u><img src="/assets/room-preview/cat.webp" srcset="/assets/room-preview/cat-384.webp 251w, /assets/room-preview/cat.webp 720w" sizes="(max-width: 600px) 180px, 280px" alt="Cat asleep on the couch" width="720" height="1101" loading="lazy" data-astro-cid-qr2xw47u></div></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/mika.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>mika</strong><time datetime="PT1882S" data-astro-cid-qr2xw47u>31:22</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>she’s on the remote again</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/mika.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>mika</strong><time datetime="PT1885S" data-astro-cid-qr2xw47u>31:25</time></div><button type="button" class="room-chat-gif" aria-label="Play side-eye cat GIF" data-astro-cid-qr2xw47u><video muted loop playsinline preload="none" poster="/assets/room-preview/0-0.gif" data-src="/assets/room-preview/0-0.mp4" aria-hidden="true" data-astro-cid-qr2xw47u></video></button></div></li><li data-room-activity="3" aria-hidden="true" data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/dev.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>dev</strong><time datetime="PT1885S" data-astro-cid-qr2xw47u>31:25</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>got the remote. she didn’t even wake up</p></div></li></ol><ol class="room-messages" data-room-thread="cookies" aria-label="Milk &amp; Serial conversation" aria-hidden="true" inert data-astro-cid-qr2xw47u><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/bea.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>bea</strong><time datetime="PT1088S" data-astro-cid-qr2xw47u>18:08</time></div><div class="room-attachment" data-astro-cid-qr2xw47u><img src="/assets/room-preview/cookies.webp" srcset="/assets/room-preview/cookies-384.webp 384w, /assets/room-preview/cookies.webp 1200w" sizes="(max-width: 600px) 180px, 280px" alt="Chocolate chip cookies on a cutting board" width="1200" height="900" loading="lazy" data-astro-cid-qr2xw47u></div></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/sol.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>sol</strong><time datetime="PT1091S" data-astro-cid-qr2xw47u>18:11</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>oh those came out good</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/bea.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>bea</strong><time datetime="PT1094S" data-astro-cid-qr2xw47u>18:14</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>bottoms are a little burnt</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/reece.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>reece</strong><time datetime="PT1097S" data-astro-cid-qr2xw47u>18:17</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>save me two if you’re coming tomorrow</p></div></li><li data-room-activity="1" aria-hidden="true" data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/bea.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>bea</strong><time datetime="PT1097S" data-astro-cid-qr2xw47u>18:17</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>yeah i’ll bring them</p></div></li></ol><ol class="room-messages" data-room-thread="coffee" aria-label="Low Water conversation" aria-hidden="true" inert data-astro-cid-qr2xw47u><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/luz.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>luz</strong><time datetime="PT1323S" data-astro-cid-qr2xw47u>22:03</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>turn it up a little i missed what he said</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/nia.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>nia</strong><time datetime="PT1329S" data-astro-cid-qr2xw47u>22:09</time></div><div class="room-attachment" data-astro-cid-qr2xw47u><img src="/assets/room-preview/coffee.webp" srcset="/assets/room-preview/coffee-384.webp 384w, /assets/room-preview/coffee.webp 960w" sizes="(max-width: 600px) 180px, 280px" alt="A steaming mug of coffee" width="960" height="654" loading="lazy" data-astro-cid-qr2xw47u></div></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/sam.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>sam</strong><time datetime="PT1332S" data-astro-cid-qr2xw47u>22:12</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>oh you got the mug back</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/nia.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>nia</strong><time datetime="PT1336S" data-astro-cid-qr2xw47u>22:16</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>yeah it was in your car lol</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/luz.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>luz</strong><time datetime="PT1340S" data-astro-cid-qr2xw47u>22:20</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>wait he’s saying it again</p></div></li><li data-room-activity="0" aria-hidden="true" data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/sam.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>sam</strong><time datetime="PT1340S" data-astro-cid-qr2xw47u>22:20</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>oh i heard it this time</p></div></li><li data-room-activity="1" aria-hidden="true" data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/luz.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>luz</strong><time datetime="PT1340S" data-astro-cid-qr2xw47u>22:20</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>same. leave it there</p></div></li></ol><ol class="room-messages" data-room-thread="sunset" aria-label="Upstairs at Nine conversation" data-astro-cid-qr2xw47u><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/jun.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>jun</strong><time datetime="PT543S" data-astro-cid-qr2xw47u>09:03</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>still raining here</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/imani.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>imani</strong><time datetime="PT546S" data-astro-cid-qr2xw47u>09:06</time></div><div class="room-attachment" data-astro-cid-qr2xw47u><img src="/assets/room-preview/sunset.webp" srcset="/assets/room-preview/sunset-384.webp 288w, /assets/room-preview/sunset.webp 900w" sizes="(max-width: 600px) 180px, 280px" alt="Sunset clouds" width="900" height="1200" loading="lazy" data-astro-cid-qr2xw47u></div></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/olive.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>olive</strong><time datetime="PT551S" data-astro-cid-qr2xw47u>09:11</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>is that from your balcony</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/imani.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>imani</strong><time datetime="PT554S" data-astro-cid-qr2xw47u>09:14</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>nah the car park at work</p></div></li><li data-astro-cid-qr2xw47u><img class="room-avatar" src="/assets/room-preview/avatars/jun.webp" alt="" width="28" height="28" loading="lazy" data-astro-cid-qr2xw47u><div class="room-message-content" data-astro-cid-qr2xw47u><div class="room-message-meta" data-astro-cid-qr2xw47u><strong data-astro-cid-qr2xw47u>jun</strong><time datetime="PT558S" data-astro-cid-qr2xw47u>09:18</time></div><p class="room-message-text" data-astro-cid-qr2xw47u>oh you’re still there?</p></div></li></ol></div><p class="room-typing" role="status" aria-atomic="true" data-astro-cid-qr2xw47u></p></div><section class="room-features" aria-label="Preview Zuvi room features" data-astro-cid-fpb5cfmg><div class="feature-tabs" role="tablist" aria-label="Room features" data-astro-cid-fpb5cfmg><button type="button" role="tab" id="room-feature-tab-0" aria-controls="room-feature-panel-0" aria-selected="true" tabindex="0" data-astro-cid-fpb5cfmg>Photos</button><button type="button" role="tab" id="room-feature-tab-1" aria-controls="room-feature-panel-1" aria-selected="false" tabindex="-1" data-astro-cid-fpb5cfmg>Voice</button><button type="button" role="tab" id="room-feature-tab-2" aria-controls="room-feature-panel-2" aria-selected="false" tabindex="-1" data-astro-cid-fpb5cfmg>GIF</button></div><div class="feature-panels" data-astro-cid-fpb5cfmg><div class="feature-panel photo-grid" id="room-feature-panel-0" role="tabpanel" aria-labelledby="room-feature-tab-0" data-astro-cid-fpb5cfmg><button type="button" class="photo-tile ramen" data-room-option="ramen" aria-pressed="false" aria-label="Switch to Past Midnight room: Instant noodles with an egg" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/ramen.webp" srcset="/assets/room-preview/ramen-384.webp 384w, /assets/room-preview/ramen.webp 1200w" sizes="80px" alt="" width="160" height="160" loading="lazy" data-astro-cid-fpb5cfmg></button><button type="button" class="photo-tile cat" data-room-option="cat" aria-pressed="false" aria-label="Switch to The House at Blackwater room: Cat asleep on the couch" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/cat.webp" srcset="/assets/room-preview/cat-384.webp 251w, /assets/room-preview/cat.webp 720w" sizes="80px" alt="" width="160" height="160" loading="lazy" data-astro-cid-fpb5cfmg></button><button type="button" class="photo-tile cookies" data-room-option="cookies" aria-pressed="false" aria-label="Switch to Milk &amp; Serial room: Chocolate chip cookies on a cutting board" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/cookies.webp" srcset="/assets/room-preview/cookies-384.webp 384w, /assets/room-preview/cookies.webp 1200w" sizes="80px" alt="" width="160" height="160" loading="lazy" data-astro-cid-fpb5cfmg></button><button type="button" class="photo-tile coffee" data-room-option="coffee" aria-pressed="false" aria-label="Switch to Low Water room: A steaming mug of coffee" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/coffee.webp" srcset="/assets/room-preview/coffee-384.webp 384w, /assets/room-preview/coffee.webp 960w" sizes="80px" alt="" width="160" height="160" loading="lazy" data-astro-cid-fpb5cfmg></button><button type="button" class="photo-tile sunset" data-room-option="sunset" aria-pressed="true" aria-label="Switch to Upstairs at Nine room: Sunset clouds" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/sunset.webp" srcset="/assets/room-preview/sunset-384.webp 288w, /assets/room-preview/sunset.webp 900w" sizes="80px" alt="" width="160" height="160" loading="lazy" data-astro-cid-fpb5cfmg></button></div><div class="feature-panel voice-panel" id="room-feature-panel-1" role="tabpanel" aria-labelledby="room-feature-tab-1" tabindex="0" hidden data-astro-cid-fpb5cfmg><ul class="voice-members" data-voice-room="ramen" aria-label="4 people in voice" style="--voice-count:4" hidden data-astro-cid-fpb5cfmg><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/past-midnight-tanmay.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>tanmay</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li class="speaking" data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/past-midnight-mitchell.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>mitchell</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="false" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/past-midnight-abzel.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>abzel</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/guessmyname.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>niko</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li></ul><ul class="voice-members" data-voice-room="cat" aria-label="5 people in voice" style="--voice-count:5" hidden data-astro-cid-fpb5cfmg><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/sasha.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>sasha</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li class="speaking" data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/dev.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>dev</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="false" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/mika.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>mika</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/eli.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>eli</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/guessmyname.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>june</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li></ul><ul class="voice-members" data-voice-room="cookies" aria-label="3 people in voice" style="--voice-count:3" hidden data-astro-cid-fpb5cfmg><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/bea.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>bea</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li class="speaking" data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/reece.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>reece</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="false" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/sol.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>sol</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li></ul><ul class="voice-members" data-voice-room="coffee" aria-label="6 people in voice" style="--voice-count:6" hidden data-astro-cid-fpb5cfmg><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/nia.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>nia</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li class="speaking" data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/alex.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>alex</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="false" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/luz.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>luz</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/sam.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>sam</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/noor.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>noor</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/rowan.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>rowan</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li></ul><ul class="voice-members" data-voice-room="sunset" aria-label="7 people in voice" style="--voice-count:7" data-astro-cid-fpb5cfmg><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/imani.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>imani</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li class="speaking" data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/jun.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>jun</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="false" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/olive.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>olive</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/ash.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>ash</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/teo.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>teo</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/leena.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>leena</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li><li data-astro-cid-fpb5cfmg><span class="voice-avatar" data-astro-cid-fpb5cfmg><img src="/assets/room-preview/avatars/kit.webp" alt="" width="56" height="56" loading="lazy" data-astro-cid-fpb5cfmg></span><strong data-astro-cid-fpb5cfmg>kit</strong><span class="voice-speaking" role="img" aria-label="Speaking" aria-hidden="true" data-astro-cid-fpb5cfmg><i style="--bar-height:20%;--bar-delay:0ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:43%;--bar-delay:-79ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:36%;--bar-delay:-158ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:83%;--bar-delay:-237ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:100%;--bar-delay:-316ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:38%;--bar-delay:-395ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-474ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:91%;--bar-delay:-553ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:42%;--bar-delay:-632ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:47%;--bar-delay:-711ms" data-astro-cid-fpb5cfmg></i><i style="--bar-height:65%;--bar-delay:-790ms" data-astro-cid-fpb5cfmg></i></span></li></ul></div><div class="feature-panel gif-searches" id="room-feature-panel-2" role="tabpanel" aria-labelledby="room-feature-tab-2" hidden data-astro-cid-fpb5cfmg><div class="gif-search" role="group" aria-label="Results for side eye cat" data-astro-cid-fpb5cfmg><p class="gif-query" data-astro-cid-fpb5cfmg>side eye cat</p><div class="gif-results" data-astro-cid-fpb5cfmg><button type="button" data-room-gif aria-label="Play side eye cat GIF 1 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/0-0.webp" data-src="/assets/room-preview/0-0.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button><button type="button" data-room-gif aria-label="Play side eye cat GIF 2 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/0-1.webp" data-src="/assets/room-preview/0-1.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button><button type="button" data-room-gif aria-label="Play side eye cat GIF 3 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/0-2.webp" data-src="/assets/room-preview/0-2.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button></div></div><div class="gif-search" role="group" aria-label="Results for slow clap" data-astro-cid-fpb5cfmg><p class="gif-query" data-astro-cid-fpb5cfmg>slow clap</p><div class="gif-results" data-astro-cid-fpb5cfmg><button type="button" data-room-gif aria-label="Play slow clap GIF 1 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/1-0.webp" data-src="/assets/room-preview/1-0.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button><button type="button" data-room-gif aria-label="Play slow clap GIF 2 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/1-1.webp" data-src="/assets/room-preview/1-1.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button><button type="button" data-room-gif aria-label="Play slow clap GIF 3 in place" aria-pressed="false" data-astro-cid-fpb5cfmg><video muted loop playsinline preload="none" poster="/assets/room-preview/1-2.webp" data-src="/assets/room-preview/1-2.mp4" width="96" height="68" aria-hidden="true" data-astro-cid-fpb5cfmg></video></button></div></div></div></div></section><script type="module">var e=document.querySelector(`.room-features`),t=matchMedia(`(prefers-reduced-motion: reduce)`),n=Array.from(e?.querySelectorAll(`[role="tab"]`)??[]),r=e?.querySelector(`#room-feature-panel-1`),i=Array.from(r?.querySelectorAll(`[data-voice-room]`)??[]),a=Array.from(i.find(e=>!e.hidden)?.querySelectorAll(`li`)??[]),o=a.findIndex(e=>e.classList.contains(`speaking`)),s,c,l=new Map,u;function d(e,t){let n=a[e];n.classList.toggle(`speaking`,t),n.querySelector(`.voice-speaking`)?.setAttribute(`aria-hidden`,String(!t))}function f(...e){let t=a.map((e,t)=>t).filter(t=>!e.includes(t));return t[Math.floor(Math.random()*t.length)]}function p(){for(let[e,t]of l)window.clearTimeout(t),e!==o&&d(e,!1);l.clear()}function m(e,t){d(e,!0),l.set(e,window.setTimeout(()=>{l.delete(e),e!==o&&d(e,!1)},t))}function h(){if(window.clearTimeout(s),window.clearTimeout(c),!r||r.hidden||r.inert||document.hidden||t.matches||o<0||a.length<2)return;let e=(1+Math.floor(Math.random()*7))*1e3;e>=3e3&&Math.random()<.45&&(c=window.setTimeout(()=>{m(f(o),280+Math.random()*340)},e*(.34+Math.random()*.28))),s=window.setTimeout(()=>{p();let e=o;o=f(e),d(o,!0);let t=Math.random();t<.36?(m(e,300+Math.random()*370),t<.09&&a.length>2&&m(f(e,o),210+Math.random()*210)):d(e,!1),h()},e)}function g(){p(),h()}document.addEventListener(`visibilitychange`,g),t.addEventListener(`change`,g),e?.closest(`.room-showcase`)?.addEventListener(`zuvi:room-select`,e=>{let t=e.detail;p();for(let e of i)e.hidden=e.dataset.voiceRoom!==t;a=Array.from(i.find(e=>!e.hidden)?.querySelectorAll(`li`)??[]),o=a.findIndex(e=>e.classList.contains(`speaking`)),a.forEach((e,t)=>d(t,t===o)),h()});var _=e?.querySelector(`.feature-tabs`),v=n.map(e=>document.getElementById(e.getAttribute(`aria-controls`)??``)),y=0,b;function x(){let e=n[y];_&&e&&(_.style.setProperty(`--highlight-offset`,e.offsetLeft+`px`),_.style.setProperty(`--highlight-width`,e.getBoundingClientRect().width+`px`))}x(),_?.classList.add(`has-highlight`);var S=new ResizeObserver(x);n.forEach(e=>S.observe(e));function C(e){let r=n.indexOf(e);if(r===y)return;let i=v[y],a=v[r];if(!i||!a)return;let o=getComputedStyle(i),s={opacity:o.opacity,transform:o.transform};b?.();let c=r>y?1:-1;y=r,x(),e.id!==`room-feature-tab-2`&&u?.();for(let t of n){let n=t===e;t.setAttribute(`aria-selected`,String(n)),t.tabIndex=n?0:-1}if(a.hidden=!1,t.matches)i.hidden=!0;else{i.inert=!0,i.setAttribute(`aria-hidden`,`true`);let e={duration:360,easing:`cubic-bezier(.25,.7,.25,1)`,fill:`both`},t=i.animate([s,{opacity:0,transform:`translateX(`+-c*26+`px)`,offset:.85},{opacity:0,transform:`translateX(`+-c*30+`px)`}],e),n=a.animate([{opacity:.1,transform:`translateX(`+c*34+`px)`},{opacity:1,transform:`translateX(0)`}],e);b=()=>{n.onfinish=null,i.hidden=!0,i.inert=!1,i.removeAttribute(`aria-hidden`),t.cancel(),n.cancel(),b=void 0},n.onfinish=b}g()}t.addEventListener(`change`,()=>{t.matches&&b?.()});for(let[e,t]of n.entries())t.addEventListener(`click`,()=>C(t)),t.addEventListener(`keydown`,t=>{let r={ArrowLeft:(e+n.length-1)%n.length,ArrowRight:(e+1)%n.length,Home:0,End:n.length-1};if(!Object.hasOwn(r,t.key))return;t.preventDefault();let i=n[r[t.key]];C(i),i.focus()});for(let n of e?.querySelectorAll(`[data-room-gif]`)??[]){let e=n.querySelector(`video`),r=e?.dataset.src;if(!e||!r)continue;let i=()=>{e.hasAttribute(`src`)||(e.src=r),e.play().catch(()=>void 0)},a=()=>{e.hasAttribute(`src`)&&(e.pause(),e.removeAttribute(`src`),e.load())},o=()=>{!u&&!t.matches&&i()},s=()=>{n.getAttribute(`aria-pressed`)===`false`&&a()};n.addEventListener(`pointerenter`,e=>{e.pointerType===`mouse`&&o()}),n.addEventListener(`pointerleave`,()=>{n.matches(`:focus-visible`)||s()}),n.addEventListener(`focus`,()=>{n.matches(`:focus-visible`)&&o()}),n.addEventListener(`blur`,s),n.addEventListener(`click`,()=>{let e=n.getAttribute(`aria-pressed`)===`true`;u?.(),e||(n.setAttribute(`aria-pressed`,`true`),u=()=>{n.setAttribute(`aria-pressed`,`false`),a(),u=void 0},i())})}</script></div></section><script type="module" src="/_astro/RoomChatShowcase.astro_astro_type_script_index_0_lang.ZuviRoomSelection.js"></script>
-  <section id="zuvi-comparison" class="comparison" data-opponent="discord" aria-labelledby="zuvi-app-intro-title">
-    <div class="zuvi-app-intro">
-      <h2 id="zuvi-app-intro-title">But why <em>Zuvi?</em></h2>
-      <div class="zuvi-app-intro-copy">
-        <p class="comparison-desktop-copy">Everyone gets their own player. Watch the dub while a friend keeps the original audio, or turn subtitles on just for you.</p>
-        <p class="comparison-mobile-copy">Pick your own audio track and subtitles while the movie stays in sync.</p>
-      </div>
+<meta name="twitter:title" content="Zuvi | Watch Local Video Files Together Online">
+<meta name="twitter:description" content="Host a movie night from your computer. Friends join in a supported browser and watch in sync, with their own subtitle and audio choices where available.">
+<meta name="twitter:image" content="https://getzuvi.in/assets/zuvi-same-moment.png">
+<meta name="twitter:image:alt" content="Zuvi. Two viewers in different rooms face one sunset over water and a city.">
+</head>
+<body class="page-home"><a class="skip" href="#main">Skip to content</a>
+<header class="wide" data-page="home">
+<div id="zuvi-header">
+<a class="brand" href="/" aria-current="page"><img src="/logo.png" alt="" width="28" height="28">Zuvi</a>
+<details><summary>Menu</summary>
+<nav id="dest" aria-label="Main">
+<a href="/how-it-works/" style="--n:0"><span>How it works</span></a>
+<a href="/features/" style="--n:1"><span>Features</span></a>
+<a href="/compare/" style="--n:2"><span>Compare</span></a>
+<a href="/help/" style="--n:3"><span>Help</span></a>
+<a href="/download/" style="--n:4"><span>Download</span></a>
+</nav>
+</details>
+</div>
+</header>
+<main id="main" tabindex="-1"><section class="hero wide">
+<div class="intro">
+<h1><span>Different places.</span> <em>Same moment.</em></h1>
+<div class="hero-copy">
+<p>Turn a movie on your computer into a shared screening. Watch together, talk together, and experience it your own way.</p>
+<a class="btn" href="/download/">Download Zuvi <span aria-hidden="true">↗</span></a>
+<small>Free to use. Friends join from their browser.</small>
+</div>
+</div>
+<div id="experience"><p id="demoNote">Scroll to see two screens share a timeline. Use the captions button to change each viewer’s language.</p><div class="reel" data-concept="B"><div aria-describedby="demoNote" aria-label="Tears of Steel · Zuvi player demo" id="players" class="rest" role="group">
+<button class="jump-pair" type="button">Skip to shared playback</button><div class="arrival" role="status"></div><div class="views">
+<div class="seat"><div class="screen"><img alt="Thom and Celia stand at a canal railing. Celia turns to Thom and raises her hand. He turns to face her." fetchpriority="high" height="1033" sizes="(max-width:700px) max(90vw, 560px), 90vw" src="/film/bridge.webp" srcset="/film/bridge-704.webp 704w, /film/bridge-small.webp 960w, /film/bridge.webp 1920w" width="1917"/><video aria-label="Celia turns to Thom on a bridge in Amsterdam" hidden="" muted="" playsinline="" preload="none"></video><span class="subtitle6"></span></div><div class="place"><span class="city">London</span><span class="role">Host</span></div><span class="stamp" aria-hidden="true"></span></div>
+<div class="seat"><div class="screen"><img alt="" fetchpriority="high" height="1033" sizes="(max-width:700px) max(90vw, 560px), 90vw" src="/film/bridge.webp" srcset="/film/bridge-704.webp 704w, /film/bridge-small.webp 960w, /film/bridge.webp 1920w" width="1917"/><canvas aria-hidden="true" hidden=""></canvas><span class="subtitle6"></span></div><div class="place"><span class="city">Paris</span><span class="role">Guest</span></div><span class="stamp" aria-hidden="true"></span></div>
+</div>
+<button aria-label="Play" hidden="" id="play"><svg viewbox="0 0 24 24"><path d="M6 3L21 12 6 21Z"></path><path d="M6 4H10V20H6ZM14 4H18V20H14Z"></path></svg></button>
+<div class="deck" inert>
+<div class="readout"><b>Tears of Steel</b><small role="status"></small><code id="time">0:00</code><code id="duration">0:05</code></div>
+<input aria-label="Shared playback position" disabled="" id="seek" min="0" step="0.1" type="range" value="0"/>
+<div class="keys">
+<button aria-label="Back five seconds" disabled="" id="rewind" title="Back five seconds"><svg viewbox="0 0 24 24"><path d="M4 8A9 9 0 1 1 3 14M4 2V8H10"></path><text fill="white" font-size="12" stroke="none" x="9" y="17">5</text></svg></button>
+<button aria-label="Forward two seconds" disabled="" id="forward" title="Forward two seconds"><svg viewbox="0 0 24 24"><path d="M20 8A9 9 0 1 0 21 14M20 2V8H14"></path><text fill="white" font-size="12" stroke="none" x="9" y="17">2</text></svg></button>
+<button aria-label="Show both screens" aria-pressed="false" id="pair" title="Show both screens"><svg viewbox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="5"></rect><path d="M12 5V19"></path></svg></button>
+<button aria-controls="options" aria-expanded="false" aria-label="Caption settings" id="cc" title="Caption settings"><svg viewbox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><path d="M5 13H10M12 13H19M5 16H13M15 16H19"></path></svg></button><button aria-label="Fullscreen" id="expand" title="Fullscreen"><svg viewbox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"></path></svg></button></div></div><div aria-label="Caption settings" hidden="" id="options" role="group"><b>Captions</b><button aria-label="Close settings" id="dismiss">×</button><div class="prefs">London <select aria-label="London captions"><option value="en">English</option><option value="fr">Français</option><option value="">Off</option></select><button aria-label="Large London captions" aria-pressed="false" title="Large London captions">A+</button></div><div class="prefs">Paris <select aria-label="Paris captions"><option value="fr">Français</option><option value="en">English</option><option value="">Off</option></select><button aria-label="Large Paris captions" aria-pressed="false" title="Large Paris captions">A+</button></div></div></div></div><div class="under"><span>Tears of Steel (2012) · Silent player demo</span><details id="script"><summary>Transcript</summary><p>Thom and Celia stand at a canal railing. Celia turns to Thom and raises her hand. He turns to face her.</p><p>Silent scene · descriptive captions</p><p>On the bridge, Celia turns. She raises her hand. Thom turns to her.</p><p lang="fr">Sur le pont, Celia se tourne. Elle lève la main. Thom se tourne vers elle.</p></details></div></div></section><section id="showcase" aria-label="Interactive cinema">
+<template shadowrootmode="open">
+<link rel="stylesheet" href="/cinema/show.css">
+<div class="immersive">
+  <header>
+    <h2 class="headline">The cinema is shared.<br><em>The experience is yours.</em></h2>
+    <div><p>Watch the same film without having to watch it the same way. Choose your subtitles and make the player your own.</p>
+      <button class="try-language" aria-controls="room">Try French subtitles</button><button class="try-looks" aria-controls="room">Explore themes</button>
     </div>
-    <div class="comparison-card">
-      <fieldset class="comparison-picker">
-        <legend>Compare with Zuvi</legend>
-        <div>
-          <label><input type="radio" name="zuvi-mobile-opponent" value="discord" checked><span>Discord</span></label>
-          <label><input type="radio" name="zuvi-mobile-opponent" value="plex"><span>Plex</span></label>
-          <label><input type="radio" name="zuvi-mobile-opponent" value="teleparty"><span>Teleparty</span></label>
-        </div>
-      </fieldset>
-      <div class="comparison-grid">
-        <table aria-describedby="zuvi-comparison-scope">
-          <caption class="sr-only">Watch-party feature comparison</caption>
-          <colgroup><col class="feature-col"><col data-app="zuvi"><col data-app="discord"><col data-app="plex"><col data-app="teleparty"></colgroup>
-          <thead>
-            <tr>
-              <th scope="col" id="zuvi-comparison-scope"><span class="grid-label">Watching local files</span></th>
-              <th scope="col" data-app="zuvi"><span class="comparison-app"><img src="assets/zuvi.png" alt="" width="19" height="19">Zuvi</span></th>
-              <th scope="col" data-app="discord" aria-label="Discord Go Live"><span class="comparison-app"><img src="assets/compare-discord.svg" width="22" height="22" alt="">Discord</span></th>
-              <th scope="col" data-app="plex" aria-label="Plex Watch Together"><span class="comparison-app"><img src="assets/compare-plex.png" width="22" height="22" alt="">Plex</span></th>
-              <th scope="col" data-app="teleparty"><span class="comparison-app"><img src="assets/compare-teleparty.png" width="22" height="22" alt="">Teleparty</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Open a file directly</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="comparison-plan" title="Requires a shared Plex Media Server library">Setup required</span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Join without an account or add-on</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Guest rewind</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported when the host allows playback controls</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Your audio &amp; subtitles</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Source-file quality</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">5.1 Audio</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported on compatible setups</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable as a selectable movie track in Go Live</span></span></td>
-              <td data-app="plex"><span class="mark yes"><span class="sr-only">Supported on compatible setups</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable for local files</span></span></td>
-            </tr>
-            <tr>
-              <th scope="row">Built-in voice chat</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="plex"><span class="mark no"><span class="sr-only">Unavailable in Watch Together</span></span></td>
-              <td data-app="teleparty"><span class="comparison-plan">Premium</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Custom player themes</th>
-              <td data-app="zuvi"><span class="mark yes"><span class="sr-only">Supported</span></span></td>
-              <td data-app="discord"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="plex"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-              <td data-app="teleparty"><span class="mark no"><span class="sr-only">Unavailable</span></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <dl class="comparison-notes">
-        <div>
-          <dt>Source-file quality</dt>
-          <dd>Zuvi targets the file’s detected video bitrate up to 1080p.</dd>
-        </div>
-        <div>
-          <dt>5.1 audio</dt>
-          <dd>Surround sound with a compatible source and playback setup.</dd>
-        </div>
-      </dl>
+  </header>
+  <section class="show" aria-label="Interactive Zuvi preview">
+    <div class="demo-frame"><iframe id="room" title="Interactive Zuvi player · Silent excerpt from Tears of Steel" allow="fullscreen; picture-in-picture 'none'; microphone 'none'; camera 'none'; display-capture 'none'" allowfullscreen></iframe></div>
+    <div class="explanation"><h3>Shared playback up to 1080p.</h3><p>Choose your own quality without changing anyone else’s. This demo offers 534p and 360p.</p></div>
+    <div class="note">
+      <span><cite>Tears of Steel</cite> · Silent excerpt</span>
+      <details><summary>Audio &amp; voice</summary><p>Prefer the original dialogue? Choose from your film’s audio tracks without changing what your friends hear. Talk together on Zuvi’s built-in voice call.</p></details>
+
+      <details><summary>Film credits &amp; transcript</summary>
+        <p><cite>Tears of Steel</cite> (2012) · (CC) Blender Foundation | <a href="https://mango.blender.org/">mango.blender.org</a>. <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Edited, muted, cropped for display and re-encoded. English and French captions adapted and retimed. <a href="https://mango.blender.org/sharing/">Sharing terms</a>.</p>
+        <p>Thom and Celia face one another on a bridge. Thom says, “Look, Celia. We have to follow our passions. You have your robotics… and I just want to be awesome in space.”</p>
+      </details>
     </div>
   </section>
-</main>
-<footer class="zuvi-signoff">
-  <div class="zuvi-signoff-message">
-    <a class="zuvi-signoff-mark" href="/" aria-label="Zuvi home">
-      <img src="/assets/zuvi.png" width="24" height="24" alt="">
-    </a>
-    <h2>See you <em>in the room.</em></h2>
-    <a class="pill" href="/download/">Get Zuvi</a>
+</div>
+</template>
+<noscript><h2>The cinema is shared. <em>The experience is yours.</em></h2><p>Choose your own audio and subtitle tracks when available. Enable JavaScript to try the player.</p></noscript>
+</section>
+<script defer src="/cinema/show.js"></script>
+<section id="cinema-motion" aria-label="Cinema in Motion"><template shadowrootmode="open"><link rel="stylesheet" href="/world/sequence.css"><div class="world">
+ <div class="screen">
+  <div class="origin"><picture><source media="(max-width: 700px)" srcset="/world/night-s.webp"><img src="/world/night.webp" alt="A small figure faces a vast creature in blue mist." decoding="async" draggable="false"></picture><h2><span>Whatever you’re watching.</span> <em>Whoever you’re watching with.</em></h2></div>
+  <div class="pair">
+   <figure class="one"><picture><img src="/world/smile.webp" alt="Thom looks at Celia beside the canal." decoding="async" draggable="false"></picture></figure>
+   <figure class="two"><picture><img src="/world/glance.webp" alt="Celia looks back at Thom in close-up." decoding="async" draggable="false"></picture></figure>
+   <div class="union"><div><picture><source media="(max-width: 700px)" srcset="/world/ember-s.webp"><img src="/world/ember.webp" alt="A girl looks up, her face warmed by firelight." decoding="async" draggable="false"></picture></div></div>
   </div>
-  <div class="zuvi-signoff-utility">
-    <nav aria-label="Footer navigation">
-      <a href="/how-it-works/">How it works</a>
-      <a href="/download/">Downloads</a>
-      <a href="/help/">Help</a>
-      <a href="/privacy.html">Privacy</a>
-    </nav>
-    <small>© 2026 Zuvi</small>
-  </div>
-</footer></div><dialog class="hero-photo-dialog" aria-label="Zuvi screenshot"><div class="hero-photo-shade"></div><div class="hero-photo-print"><img alt=""></div><button class="hero-photo-close" type="button" aria-label="Close screenshot" autofocus><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"></path></svg></button></dialog><script>
-  (() => {
-    const section = document.getElementById('zuvi-comparison');
-    const root = document.documentElement;
-    const key = 'zuvi-comparison-offset';
+  <p class="story"><span>A film you’ve seen a hundred times.</span> <span>An episode you’ve been saving.</span> <span>Something neither of you has watched before.</span></p>
+  <div class="horizon"><picture><source media="(max-width: 700px)" srcset="/world/sky-s.webp"><img src="/world/sky.webp" alt="A figure on a rooftop watches a dragon fly into the setting sun." decoding="sync" draggable="false"></picture></div>
+  <p class="last">Bring your own movie. <em>Bring someone along.</em></p>
+ </div>
+</div><footer><details><summary>Cinema in Motion · Film credits</summary>
+ <div><p>Zuvi plays files you bring. The films shown here are illustrations and aren’t included with Zuvi.</p>
+ <p><cite>Tears of Steel</cite> (CC) Blender Foundation | <a href="https://mango.blender.org/sharing/">mango.blender.org</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><br>
+ <cite>Spring</cite> © Blender Foundation | <a href="https://cloud.blender.org/spring">cloud.blender.org/spring</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+ <cite>Sintel</cite> © copyright Blender Foundation | <a href="https://durian.blender.org/">durian.blender.org</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+ <p>The two monochrome portraits are from Tears of Steel. The blue landscape uses Spring frame 4336 from Francesco Siddi’s Frames Selection.</p>
+ <p>Images cropped, resized, masked and re-encoded for Zuvi.</p></div></details></footer><style>footer{display:none}</style></template></section>
+<script defer src="/world/sequence.js"></script>
+<section id="compare" aria-label="The Final Act"><template shadowrootmode="open"><link rel="stylesheet" href="/final/act.css"><div class="final A"><div class="track"><div class="stage"><div class="sky left" role="img" aria-label="A dragon above the rooftops at sunset."></div><div class="sky right" role="img" aria-label="A woman looks out over the city."></div>
+<p class="last">Bring your own movie. <em>Bring someone along.</em></p>
+<div class="between"><h1><span>Your movie.</span> <span>Your people.</span> <em>Your way of watching.</em></h1></div>
+<div class="reveal"><p>All of this.</p><h1>Free.</h1><p>You already have the movie.<br>Watching it together shouldn’t require another subscription.</p></div>
+<section class="end"><h2>So, what are<br>we watching <em>tonight?</em></h2><div class="action"><p>Free for hosts and guests.<br>Host on desktop. Friends join in their browser.</p><button id="download" aria-haspopup="dialog"><span>Download Zuvi</span><b aria-hidden="true">↗</b></button><small>Windows · macOS · Linux</small></div><nav class="utility" aria-label="More about Zuvi"><button id="credits">Film credits</button><a href="/help/">Help</a><a href="/releases/">Releases</a><a href="/privacy.html">Privacy</a></nav></section>
+</div></div><dialog aria-labelledby="label"><form method="dialog"><button aria-label="Close">×</button></form><div id="options"><h2 id="label">Download <i>Zuvi</i></h2><p class="computer">Choose your desktop to host a screening.</p><div class="mobile"><p>Hosting? Open this link on your computer.<br>Joining? Open your friend’s invite.</p><button id="copy">Copy desktop link <span aria-hidden="true">⧉</span></button><output aria-live="polite">getzuvi.in/download/</output></div>
+<a href="/download/#windows"><span>Windows <small>x64 · Store or installer</small></span></a>
+<a href="/download/#mac"><span>macOS 15+ <small>Apple silicon or Intel · Unnotarized</small></span></a>
+<a href="/download/#linux"><span>Linux x64 <small>DEB or AppImage</small></span></a>
+</div><div id="attribution" hidden><details open><summary>Cinema in Motion · Film credits</summary>
+ <div><p>Zuvi plays files you bring. The films shown here are illustrations and aren’t included with Zuvi.</p>
+ <p><cite>Tears of Steel</cite> (CC) Blender Foundation | <a href="https://mango.blender.org/sharing/">mango.blender.org</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><br>
+ <cite>Spring</cite> © Blender Foundation | <a href="https://cloud.blender.org/spring">cloud.blender.org/spring</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+ <cite>Sintel</cite> © copyright Blender Foundation | <a href="https://durian.blender.org/">durian.blender.org</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+ <p>The two monochrome portraits are from Tears of Steel. The blue landscape uses Spring frame 4336 from Francesco Siddi’s Frames Selection.</p>
+ <p>Images cropped, resized, masked and re-encoded for Zuvi.</p></div><p><a href="/credits/">All film credits</a></p></details></div></dialog>
 
-    addEventListener('pagehide', () => {
-      try {
-        const {top, bottom} = section.getBoundingClientRect();
-        if (matchMedia('(max-width: 600px)').matches && top < innerHeight / 2 && bottom > -innerHeight) {
-          sessionStorage.setItem(key, String(top));
-        } else {
-          sessionStorage.removeItem(key);
-        }
-      } catch {}
-    });
-
-    if (!root.hasAttribute('data-zuvi-reload')) return;
-    const offset = Number(root.dataset.zuviReload);
-
-    // These sections were already revealed before the refresh.
-    document.querySelectorAll('.after-hero, .room-film, .room-thread, .room-features, .comparison')
-      .forEach(element => element.setAttribute('data-scroll-arrived', ''));
-
-    function restoreComparison() {
-      if (!root.hasAttribute('data-zuvi-reload')) return;
-      const top = scrollY + section.getBoundingClientRect().top - offset;
-      scrollTo({top, behavior: 'instant'});
-      root.removeAttribute('data-zuvi-reload');
-    }
-
-    const timeout = setTimeout(restoreComparison, 180);
-    document.fonts.ready.then(() => {
-      clearTimeout(timeout);
-      restoreComparison();
-    });
-    addEventListener('pageshow', () => {
-      requestAnimationFrame(() => { history.scrollRestoration = 'auto'; });
-    }, {once: true});
-  })();
-</script></body></html>
+</div></template></section>
+<script defer src="/final/act.js"></script><noscript><p id="zuvi-comparison-scope"><a href="/compare/#compare">Compare how Zuvi and other services handle local video</a></p></noscript></main></body></html>

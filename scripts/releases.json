@@ -1,34 +1,43 @@
 {
   "desktop": {
-    "tag": "v6.2.212-desktop",
-    "date": "2026-12-10",
+    "tag": "v6.2.245-desktop",
+    "date": "2026-12-16",
     "notes": [
-      "Prepare compatible videos in HDR10 or choose SDR in Review. Check the source’s HDR format, Dolby audio, and available tracks before starting.",
-      "Playback stays in sync more reliably after seeks, reconnects, and when the host player is in the background.",
-      "Review, the preparation queue, and the Cast panel have clearer controls and respect reduced-motion preferences.",
-      "Chat photos are easier to open, even when the original image is tiny.",
-      "macOS 15 or later on Apple silicon and Intel. Zuvi uses VideoToolbox when available. The DMGs are not notarized. Linux x64 is available as a Debian / Ubuntu package or an AppImage."
+      "Shared playback accounts for late clock updates. Slow downloads have more time to catch up when you jump to a scene.",
+      "The conversation now shows playback pauses and reconnects.",
+      "Refined microphone controls and active speaker indicators.",
+      "macOS 15 or later. Choose arm64 for Apple silicon or x64 for Intel. Both images are ad hoc signed without Apple notarization. Gatekeeper may block the app.",
+      "Linux packages require x86-64. The DEB is intended for Debian or Ubuntu. AppImage may require FUSE."
     ],
     "assets": {
-      "Zuvi-6.2.212-linux-amd64.deb": {
-        "sha256": "5c68c2d7ea7fb963055207cae98296a02cd2ebba546b4904c8810daf18038503",
-        "bytes": 314058060
+      "Zuvi-6.2.245-linux-amd64.deb": {
+        "sha256": "1891c8cf101bd385582f6abec0190446a130aa281ef4582e1ab12116e8f29641",
+        "bytes": 314086482
       },
-      "Zuvi-6.2.212-linux-x86_64.AppImage": {
-        "sha256": "34fbeb22da6950ddece8178914d6f7de9da8d50de82f505ec6aa9735cbbe05e5",
-        "bytes": 272411998
+      "Zuvi-6.2.245-linux-x86_64.AppImage": {
+        "sha256": "104c08e8c87a182ae813726dac81b42fb0cea604a49b6a2e853cdefaddb32542",
+        "bytes": 272428322
       },
-      "Zuvi-6.2.212-mac-arm64.dmg": {
-        "sha256": "f6b4bd0045d58c68a7904895fd39080716a35c036b5a9f841b1d4bb089533a27",
-        "bytes": 222566703
+      "Zuvi-6.2.245-mac-arm64.dmg": {
+        "sha256": "64295327cce01296a27e3f226cc84776d4afc4837588f9820d0541c45a373a72",
+        "bytes": 222603691
       },
-      "Zuvi-6.2.212-mac-x64.dmg": {
-        "sha256": "9e9c1e321d493390f3c9ac4ced0ce6deee3c666fab4fecc1daff07468f58c829",
-        "bytes": 243401843
+      "Zuvi-6.2.245-mac-x64.dmg": {
+        "sha256": "2b42fcb110f0efd8decb85e6707745f31edbc30b15e1b891ddd602decb8651e4",
+        "bytes": 243408870
       }
     }
   },
   "windows": [
+    {
+      "version": "6.2.245.0",
+      "notes": [
+        "Shared playback accounts for late clock updates. Slow downloads have more time to catch up when you jump to a scene.",
+        "The conversation now shows playback pauses and reconnects.",
+        "Refined microphone controls and active speaker indicators.",
+        "The Windows x64 installer uses a local signing certificate. Windows may warn that the publisher is untrusted."
+      ]
+    },
     {
       "version": "6.2.134.0",
       "notes": [
@@ -68,9 +77,9 @@
     ]
   },
   "windowsInstaller": {
-    "tag": "v6.2.212",
-    "filename": "Zuvi-6.2.212-Setup.exe",
-    "sha256": "94f18952ce7885d0ccf0f2b7b95955c45ccda749ba7c85c1d4c9e27042291498",
-    "bytes": 260763768
+    "tag": "v6.2.245",
+    "filename": "Zuvi-6.2.245-Setup.exe",
+    "sha256": "1d58c9e2aba1fc7bdf0a0f8037764f500c57007cd2e7af8ce90508c1bc9c0de1",
+    "bytes": 260779392
   }
 }

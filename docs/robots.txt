@@ -1,4 +1,9 @@
-# Public pages are available to web and AI search crawlers.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: MistralAI-Training
+Disallow: /
+
 User-agent: *
 Allow: /
 

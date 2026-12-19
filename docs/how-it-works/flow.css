@@ -1,0 +1,118 @@
+.skipDownload{position:fixed;top:-120px;left:16px;padding:12px 20px;background:#fff;color:#17131b;border-radius:26px;z-index:20}
+.skipDownload:focus{top:12px}
+@media(min-height:510px) and (prefers-reduced-motion:no-preference){
+main{height:var(--opening)}.route-a .bring{height:var(--journey)}
+}
+section .words,section.active .words,.cue,.outro,.ink,.stub .paper,.stub .digital{transition:none}
+section .beam{background:radial-gradient(ellipse at 70% 37%,#f7c89931,transparent 32%),linear-gradient(122deg,transparent 46%,#abcdec15,transparent 72%)}
+section:before{content:'';position:absolute;inset:0;opacity:var(--dusk,0);background:linear-gradient(138deg,#2b2140,#234b60)}
+.words h1{letter-spacing:-.075em;font-weight:400}
+.words p{line-height:1.39;letter-spacing:-.024em}
+.outro h2{font:400 min(7.7vw,11svh)/1.12 House,Georgia;letter-spacing:-.045em}
+.cue h2{font-weight:400;line-height:1.08}
+.cue{bottom:12%}
+.stepLabel{display:none}
+.bring.a .back{background:#0d0c0f;box-shadow:0 0 0 1px #1512213d,0 2px 4px #24163424,0 25px 50px -23px #170d2a63}
+.bring .phrases{width:43%}
+.bring .phrases p,.send .script{font:450 clamp(17px,min(1.58vw,2.68svh),27px)/1.36 Instrument,Arial;letter-spacing:-.025em}
+.bring .phrases p.current{animation:none}
+.bring .capture img{image-rendering:auto}
+.bring .narrative h2{font-weight:400}
+.send .ink34{background:linear-gradient(120deg,#fff0d7,#e6c5d6 46%,#c2b7e2);padding:8% 7%}
+.send .ink34 div:not(.lineart){font:italic 25cqw/1 Georgia;letter-spacing:-.076em}
+.send .ink34 small:last-child{font-size:5.7cqw}
+.send .script b,.phrases strong{font-weight:650}
+.send .reverse{box-shadow:0 16px 35px -25px #24123265}
+.send .benefits{bottom:6%;font-size:clamp(15px,min(1.42vw,2.42svh),24px)}
+.ev .evWords h2{font-size:min(7.96vw,13svh);letter-spacing:-.078em;line-height:.98}
+.ev .evWords h2 em{font-size:1.13em;letter-spacing:-.077em;color:#382e44}
+.ev .evWords p{max-width:19em}
+.ev .evActions{top:62%}
+.evDownload:focus-visible{outline:3px solid #6035ab}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+.words p{max-width:32ch;margin-top:1.2svh}
+.outro h2{font-size:min(10.3vw,7.5svh)}
+.cue{bottom:auto}.cue h2{font-size:min(8.8vw,6svh)}
+.bring .narrative,.send .telling{top:3.6%;height:auto}
+.bring .phrases,.send .script{width:100%;height:auto;margin-top:1.2svh}
+.bring .phrases p,.send .script{font-size:clamp(15px,min(4.48vw,2.44svh),23px);line-height:1.29}
+.bring .phrases p{inset:0 0 auto}
+.stepLabel{display:block;position:absolute;left:6%;bottom:1.45svh;font:540 14px/46px Instrument}
+.legend span{display:none}.legend{justify-content:end;bottom:1.45svh}
+.stepLabel:before{content:'Desktop preview  /  ';color:#51495c}
+.send .ink34{padding:5% 8%}
+.send .ink34 small{font-size:min(4.86cqw,2.34svh)}
+.send .ink34 div:not(.lineart){font-size:min(23cqw,9.3svh)}
+.send .ink34 small:last-child{font-size:min(6cqw,2.76svh)}
+.send .benefits{font-size:min(4.3vw,2.35svh);margin-top:1svh}
+.send .guard{bottom:1.45svh}
+.ev .evWords{top:5%}
+.ev .evWords h2{font-size:min(11vw,7.3svh);margin-bottom:1.3svh;line-height:1.12}
+.ev .evWords p{max-width:21em}
+[data-end=a1] .evActions{top:auto;bottom:6%}
+}
+@media(max-width:700px) and (max-height:680px){
+.bring .narrative,.send .telling,.ev .evWords{top:2.2%}
+.bring .phrases p,.send .script{font-size:15px;line-height:1.22}
+.send .benefits{margin-top:.6svh}
+.bring .legend,.stepLabel,.send .guard{bottom:.2svh}
+.ev .evWords h2{margin-bottom:.7svh}
+[data-end=a1] .evActions{bottom:1.6%}
+}
+@media(prefers-reduced-motion:reduce),(max-height:509px){.evWords h2{white-space:normal}.ev .evActions{top:64%}}
+@media(max-width:700px) and (prefers-reduced-motion:reduce),(max-width:700px) and (max-height:509px){[data-end=a1] .evActions{top:auto}}
+
+.digital .dhead{gap:8px;white-space:nowrap}
+.ev .evWords{width:38%}
+.ev .evWords h2{letter-spacing:-.076em}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+.digital .dhead b{font-size:1.23em}.digital .dhead{font-size:clamp(11px,2.94vw,14px)}
+.ev .evWords{top:6.5%;width:92%}
+.ev .evWords p{font-size:clamp(16px,min(4.5vw,2.5svh),22px);max-width:20em}
+[data-end=a1] .evActions{bottom:7.6%}
+.send .script,.bring .phrases{margin-top:1.55svh}
+}
+@media(max-width:700px) and (max-height:690px){
+.ev .evWords{top:3.1%}[data-end=a1] .evActions{bottom:1.4%}
+.ev .evWords p{font-size:15px}.send .script,.bring .phrases{margin-top:.8svh}
+}
+@media(max-width:350px){.digital .dhead{font-size:10.5px;padding:6% 5% 1%}}
+
+@media(min-width:701px) and (max-aspect-ratio:4/5){
+.ev .evWords{top:4%}.ev .evWords h2{font-size:6.25svh}.ev .evWords p{max-width:24em}
+.bring .narrative h2,.send .telling h2{font-size:6.8svh}
+}
+@media(max-height:509px){.ev .evWords h2{font-size:min(7.6vw,67px)}}
+
+.ev .evActions[hidden]{display:none}
+.ev .evDownload:is(:hover,:focus-visible){background:#6136af;color:#fff}
+.ev .evDownload:active{background:#412274}
+.evJoin:active,.safety:active,.legend a:active{color:#573198}
+section :focus-visible{outline-color:#fff}
+.bring :focus-visible{outline-color:#583196}
+.words h1{letter-spacing:-.072em}
+.words p{text-wrap:balance}
+.illustration,.credit{color:#f7f6ff;font-weight:500}
+@media(min-width:1041px) and (min-aspect-ratio:4/5) and (min-height:651px){
+ .words p{font:450 clamp(18px,min(1.56vw,2.55svh),26px)/1.36 Instrument,Arial;max-width:30ch}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+ .illustration,.credit,.evCredit{font-size:clamp(12px,3.38vw,14px)}
+ .stepLabel,.guard,.legend{font-size:clamp(13px,3.8vw,16px)}
+ [data-end=a1] .evActions{gap:5px;bottom:9%}
+ .evJoin{font-size:16px}
+}
+@media(max-height:690px) and (max-width:700px){
+ [data-end=a1] .evActions{gap:1px;bottom:2%}
+ .evJoin{font-size:14px}
+}
+
+.send .script p{font:inherit;letter-spacing:inherit}
+
+@media(prefers-reduced-motion:no-preference) and (min-height:510px){
+ section .words,section.active .words,.cue,.outro,.evWords,.evWords p,.send .telling,.send .benefits{transition:opacity .12s ease-out}
+}
+@media(max-height:635px) and (max-width:700px){
+ .send .script p{line-height:1.2}
+ .send .benefits{font-size:14px}
+}

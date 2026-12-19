@@ -30,17 +30,17 @@ try {
     const browser = await engine.launch(engine === chromium ? { channel: 'chromium' } : {});
     try {
       const page = await browser.newPage({ ...options, colorScheme: 'dark', reducedMotion: 'reduce' });
-      const errors = [];
+      page.setDefaultTimeout(10000); const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       for (const [path, selector] of [
-        ['/', '.studio-preview[data-studio-theme="dark"].is-loaded'],
-        ['/how-it-works/', '#screening-questions'],
-        ['/download/', '.download-platforms'],
-        ['/download/windows/', '.install-guide'],
-        ['/download/mac/', '.install-guide'],
-        ['/download/linux/', '.install-guide'],
+        ['/', '#players .seat img'],
+        ['/how-it-works/', 'button.guest:visible'],
+        ['/download/', '#platforms'],
+        ['/download/windows/', '#installer-title'],
+        ['/download/mac/', '#installer-title'],
+        ['/download/linux/', '#installer-title'],
         ['/releases/', '#release-title'],
-        ['/help/', '.help-search'],
+        ['/help/', '#find'],
       ]) {
         const response = await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, path);
@@ -48,9 +48,10 @@ try {
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://getzuvi.in' + path);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow on ' + path);
         if (path === '/how-it-works/' && mobile) {
-          const question = page.locator('#screening-questions details').first();
-          await question.locator('summary').tap();
-          await question.locator('p').waitFor();
+          const question = page.locator('button.guest:visible').first();
+          await question.tap();
+          await page.locator('dialog[open] #heading').waitFor();
+          await page.locator('dialog[open] button.exit').tap();
         }
       }
       for (const [legacy, destination] of [
@@ -70,3 +71,4 @@ try {
 } finally {
   server.close();
 }
+

@@ -1,0 +1,162 @@
+#experience .reel { position: relative }
+.reel::after { content: ""; display: block; height: 64svh }
+#experience .reel #players {
+  position: sticky;
+  top: 17svh;
+  background: var(--paper);
+}
+#experience .reel #players .views { height: 100% }
+#experience #players .seat {
+  visibility: visible;
+  transition: none;
+  overflow: visible;
+  background: none;
+  inset: auto;
+}
+#players .seat .screen { overflow: hidden; background: #151517 }
+#experience #players .screen :is(img,video,canvas) {
+  inset: auto;
+  object-position: 50% 10%;
+}
+#players .seat .place, #players .seat .stamp {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  top: 14px;
+  left: 14px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: #121216ae;
+  backdrop-filter: blur(14px);
+  font: 14px/1.3 Arial;
+  white-space: nowrap;
+}
+#players .seat .stamp {
+  left: auto;
+  right: 14px;
+  font: 13px/1.4 Consolas, monospace;
+}
+#players .city { font-weight: 600 }
+#players .role { opacity: .83; font-size: 12px }
+#players .seat .stamp::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--lilac);
+  border-radius: 50%;
+}
+#players .meter {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #ffffff47;
+}
+#players .meter::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--lilac);
+  transform-origin: left;
+  transform: scaleX(var(--elapsed,0));
+}
+#players .seat :is(.place,.stamp,.meter,.subtitle6) {
+  opacity: var(--labels,0);
+  transform: translateY(var(--lift,0px));
+}
+#experience #players .seat .screen .subtitle6:not(:empty) {
+  bottom: clamp(72px,6vw,108px);
+  transform: translate(-50%,var(--lift,0px));
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+#experience #players .seat .screen .subtitle6:empty { display: none }
+#experience #players .deck { z-index: 2 }
+#experience .reel #players:is(:fullscreen,.theater) { background: #101012 }
+#experience #players:is(:fullscreen,.theater) .seat .screen :is(img,video,canvas) {
+  object-fit: contain;
+  object-position: center;
+}
+@media (min-width: 701px) {
+  #experience .editorial .seat .place,
+  #experience .editorial .seat .stamp {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    right: auto;
+    color: var(--ink);
+    background: none;
+    backdrop-filter: none;
+    padding: 0 0 12px;
+    align-items: baseline;
+    gap: 14px;
+  }
+  #experience .editorial .seat .stamp { left: auto; right: 0; padding-bottom: 16px; align-items: center }
+  .editorial .seat .place .city { font: italic clamp(30px,3.5vw,66px)/1 Georgia; letter-spacing: -.055em }
+  .editorial .seat .place .role { font-size: 14px }
+}
+@media (max-width: 700px) {
+  #players .seat .place, #players .seat .stamp {
+    top: 7px;
+    left: 7px;
+    font-size: 12px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+  #players .seat .stamp { left: auto; right: 7px }
+  #players .role { font-size: 11px }
+  #experience #players .seat .screen .subtitle6:not(:empty) {
+    bottom: 12px;
+    font-size: 15px;
+  }
+  #experience #players .big .screen .subtitle6:not(:empty) { font-size: 18px }
+  #experience #players .seat:last-child .screen .subtitle6:not(:empty) { bottom: 64px }
+  #experience #players:not(.rest) .seat:last-child .screen .subtitle6:not(:empty) { bottom: 108px }
+  #experience .reel #players { top: 16svh }
+}
+@media (max-height: 510px) {
+  #experience .reel #players { top: 3svh }
+  .reel::after { height: 40svh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel::after { height: 0 }
+  #experience .reel #players { position: relative; top: auto }
+}
+@media (max-width:700px) and (orientation:portrait) {
+  #experience #players .seat .screen :is(img,video,canvas) { object-position: 51% 50% }
+  #experience .editorial .seat .place, #experience .editorial .seat .stamp {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    padding: 0 0 5px;
+    background: none;
+    color: var(--ink);
+    backdrop-filter: none;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #experience .editorial .seat .stamp { right: 0; left: auto; align-items: center; padding-bottom: 7px }
+  .editorial .seat .place .city { font: italic clamp(22px,6vw,30px)/1 Georgia; letter-spacing: -.04em }
+  #experience #players.editorial .seat:last-child .screen .subtitle6:not(:empty) { bottom: 16px }
+  #experience #players.editorial:not(.rest) .seat:last-child .screen .subtitle6:not(:empty) { bottom: 104px }
+  #experience #players.editorial.settled.rest #play { left: 7%; bottom: 10px }
+  #experience #players.editorial.settled.rest .seat:last-child .screen .subtitle6:not(:empty) { max-width: 70%; left: 57% }
+}
+@media (min-width: 1000px) {
+  #experience #players.editorial.settled .deck { max-width: calc(56% - 52px - 2 * var(--edge)) }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  #experience .reel #players { height: 90svh }
+}
+
+#experience #players:not(.dual) .seat:first-child .subtitle6:not(:empty) {
+  opacity: 1;
+  bottom: 84px;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #experience #players:not(.dual) .seat:first-child .subtitle6:not(:empty) { bottom: 114px }
+}
+@media (max-height:510px) and (orientation:landscape) {
+  #experience .editorial .seat .place .city { font-size: 24px }
+}

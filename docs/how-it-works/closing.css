@@ -1,0 +1,54 @@
+@font-face{font-family:House;src:url(/cinema/InstrumentSerif.ttf)}
+.ev{position:relative;height:100svh;overflow:hidden;isolation:isolate;background:#f8f3eb;color:#1d1921;font:450 18px/1.35 Instrument,Arial,sans-serif;letter-spacing:-.028em}
+.ev canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.evWords,.evActions,.evCredit{position:absolute;left:6%;width:36%;z-index:1}
+.evWords{bottom:42%}
+.ev .evWords h2{font:400 min(8.4vw,13.2svh)/.94 Arial;letter-spacing:-.089em;margin:0 0 3svh -.05em;white-space:normal}
+.ev .evWords em{display:block;font:italic 1.01em/.99 Georgia;letter-spacing:-.082em}
+.evWords p{font:450 clamp(16px,min(1.55vw,2.6svh),27px)/1.36 Instrument;max-width:19em;text-wrap:pretty}
+.evActions{display:flex;top:63%;align-items:center;gap:min(1.75vw,31px);width:auto}
+.evDownload{display:flex;align-items:center;justify-content:space-between;gap:1.5em;border-radius:50px;padding:.8em 1.28em;font:550 clamp(16px,1.35vw,23px) Instrument;letter-spacing:-.03em;background:#17131e;color:white;transition:background .25s,color .25s}
+.evDownload span{font-size:1.14em;transition:transform .32s}
+.evDownload:hover span{transform:translate(2px,-2px)}
+.evDownload:hover,.ev .evDownload:focus-visible{background:#693ac0;color:white;text-decoration:none}
+.evJoin,.evCredit{font-size:clamp(14px,1.13vw,19px);letter-spacing:-.02em;text-decoration:underline;text-underline-offset:.26em}
+.evCredit{width:auto;bottom:2%;font-size:14px;text-decoration:none}
+.ev button:focus-visible{outline:3px solid #bc91ff;outline-offset:4px}
+.route-a .quiet{color:#17141b}
+.evWords{width:40%}
+.ev .evWords h2{font-size:min(7.42vw,12.8svh);letter-spacing:-.076em;word-spacing:.04em;padding-bottom:.07em}
+.ev .evWords em{letter-spacing:-.078em;font-size:1.02em}
+.evWords p{max-width:20em;text-wrap:pretty}
+.ev .evDownload:hover{background:#5a3e76;color:white;text-decoration:none}
+.evJoin{white-space:nowrap}
+[data-end=a2] .ev{background:#241529;color:#fff2db}
+[data-end=a2] .evWords{top:4.3%;bottom:auto;width:100%;left:0;text-align:center}
+[data-end=a2] .evWords h2{font:400 min(10.8vw,14.6svh)/1.02 House,Georgia;letter-spacing:-.045em;word-spacing:.075em;margin:0;padding-bottom:.09em}
+[data-end=a2] .evWords em{display:inline;color:#ffbe97;font-size:1.04em;letter-spacing:-.09em}
+[data-end=a2] .evWords p{margin:.5svh auto auto;max-width:none;font-size:clamp(16px,min(1.48vw,2.32svh),25px)}
+[data-end=a2] .evActions{top:85%;left:50%;translate:-50% 0;white-space:nowrap}
+[data-end=a2] .evDownload{background:#fff2db;color:#241529}
+[data-end=a2] .evDownload:hover{background:#ffc5a1}
+@media(max-width:1030px) and (min-width:701px){
+[data-end=a1] .evActions{flex-direction:column;align-items:start;gap:0}
+.ev .evWords h2{font-size:min(7.6vw,11svh)}
+}
+@media(max-width:700px),(max-aspect-ratio:4/5){
+.ev .evWords,[data-end=a2] .evWords{top:5%;bottom:auto;width:92%;left:4%;text-align:center}
+.ev .evWords h2{font-size:min(9.05vw,6.5svh);line-height:1.15;white-space:nowrap;margin:0 0 1.6svh}
+.ev .evWords em{display:inline}
+[data-end=a2] .evWords h2{font-size:min(13vw,8.7svh);margin-bottom:.9svh}
+.ev .evWords p,[data-end=a2] .evWords p{max-width:20em;line-height:1.29;margin:auto;font-size:clamp(15px,min(4.16vw,2.4svh),21px)}
+[data-end=a1] .evActions,[data-end=a2] .evActions{top:auto;bottom:4.3%;width:86%;left:7%;translate:none;align-items:center;flex-direction:column;gap:2px}
+.evDownload{width:min(100%,405px);font-size:18px;padding:13px 22px}
+.evJoin{font-size:15px}
+.evCredit{left:auto;right:4%;bottom:0;font-size:12px}
+}
+@media(max-height:670px) and (max-width:700px){
+[data-end] .evActions{bottom:1.2%}.evJoin{align-self:flex-start}
+.ev .evWords,[data-end=a2] .evWords{top:2.2%}.evDownload{padding:9px 20px}
+}
+@media(min-width:701px) and (max-height:650px){.evWords p{font-size:15px}.ev .evWords h2{margin-bottom:11px}}
+@media(prefers-reduced-motion:reduce),(max-height:509px){.ev{min-height:560px}.ev *{transition:none!important}}
+@media(min-height:510px) and (prefers-reduced-motion:no-preference){.route-a .bring{height:506svh}.pin .ev{position:absolute;inset:0}}
+

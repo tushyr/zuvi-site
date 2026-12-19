@@ -1,0 +1,68 @@
+#stage:focus{outline:none}
+#toolbar:not(.expanded)+#catalog+#stage tbody tr>*{padding-block:14px 15px}
+#toolbar:not(.expanded)+#catalog+#stage .focus>*{padding-block:16px 17px}
+#endcap{flex-direction:column;align-items:center;margin:clamp(21px,2.2vw,34px) auto 0;gap:14px}
+#endcap .turn{display:flex;width:100%;justify-content:space-between;gap:10px}
+#endcap button:is([data-full],[data-collapse]){display:flex;align-items:center;justify-content:space-between;border-radius:80px;padding:8px 10px 8px 24px;gap:26px;border:1px solid #bdb2cb;color:#47297d;font:520 17px/1.2 Instrument,Arial;letter-spacing:-.024em;min-height:55px;transition:color .24s,background .24s,box-shadow .24s;text-decoration:none}
+#endcap button[data-full]{background:#ede7f8;border-color:#dfd5f0}
+#endcap button:is([data-full],[data-collapse]) span{border-radius:50%;display:grid;place-items:center;background:#fcfafed9;color:#573494;font:400 21px Arial;width:36px;height:36px;transition:transform .28s var(--ease)}
+#endcap button:is([data-full],[data-collapse]):is(:hover,:focus-visible){background:#532f89;color:white;box-shadow:0 5px 15px #31144714}
+#endcap button[data-full]:hover span{transform:rotate(90deg)}
+#compare{padding-bottom:clamp(34px,3.5vw,60px)}
+#toolbar.expanded .switcher button:first-child{color:#573494}
+#toolbar.expanded .switcher i{width:7em;left:calc(100% - 7em)}
+#toolbar button,#endcap button,#stage .learn{touch-action:manipulation}
+#opening .pairing .plate{background:color-mix(in srgb,var(--surface) 95%,transparent);backdrop-filter:blur(21px) saturate(125%);transition:background-color .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease)}
+#opening .theatre{box-shadow:0 18px 32px -20px #2c152f61,0 2px 4px #2714241f}
+#opening .front{animation-duration:.75s}
+#opening .front img{animation:shared-lens .84s var(--ease) backwards}
+@keyframes shared-lens{from{transform:scale(1.045)}to{transform:scale(1)}}
+#opening .front .words{animation-duration:.31s}
+#opening .pitch h1 em{animation-delay:.065s}
+#opening .timebar i:before{animation-delay:.13s;animation-duration:.53s}
+#opening .rear .plate{transition:background .2s}
+#opening .rear .words{background:#12101ad9}
+#under.moving .film-words p{font-size:clamp(17px,min(1.53vw,2.49svh),27px);line-height:1.4;color:#fbf8f5;max-width:51ch;text-wrap:pretty}
+#under.moving .film-words span{font-weight:540}
+#decision #get-zuvi{font-size:clamp(20px,1.55vw,24px);min-height:70px;gap:36px;padding-left:32px;background:#301e45;box-shadow:0 7px 18px -10px #47296f8a}
+#decision #get-zuvi b{background:#e0cdfd;color:#392151;width:47px;height:47px}
+#decision #get-zuvi:is(:hover,:focus-visible){background:#603799;box-shadow:0 9px 26px -9px #44266c6b}
+#decision #get-zuvi:focus-visible{outline-color:#5c3799}
+#decision .invitation p{font-weight:470}
+#decision.ending-a h2{font-size:min(7.45vw,11.6svh)}
+#decision .invitation{gap:20px}
+@media(max-width:760px){
+ #toolbar:not(.expanded)+#catalog+#stage tbody tr>*{padding-block:12px 13px}
+ #toolbar:not(.expanded)+#catalog+#stage .focus>*{padding-block:13px 14px}
+ #endcap{margin-top:17px}
+ #endcap button:is([data-full],[data-collapse]){font-size:16px;gap:12px;min-height:52px;padding:7px 8px 7px 19px}
+ #compare{padding-bottom:30px}
+ #toolbar.expanded .switcher i{width:6.3em;left:calc(100% - 6.3em)}
+ #opening .personal{margin-top:7px}
+ #opening .personal button{min-height:46px}
+ #opening .note{margin-top:3px}
+ #opening+.wide#compare{padding-top:22px}
+ #opening .pairing{aspect-ratio:1.072}
+ #opening .pitch p{margin:13px 0 18px;line-height:1.35}
+ #opening .front{animation-duration:.66s}
+ #opening .front .plate{padding:1.85% 2.5%}
+ #decision.ending-a h2{font-size:min(11.85vw,6.35svh)}
+ #decision #get-zuvi{min-height:63px;padding-left:26px;font-size:19px;gap:34px}
+ #decision #get-zuvi b{width:43px;height:43px}
+ #decision .invitation{gap:16px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #under.moving{height:316svh}
+ #under.moving .film-words p{font-size:clamp(16px,min(4.3vw,2.3svh),23px);line-height:1.36}
+ #under .film-words span{margin-bottom:7px}
+}
+@media(max-width:365px){
+ #stage .picker span{font-size:13px;letter-spacing:-.05em}
+ #endcap button[data-full]{font-size:15px}
+}
+@media(max-height:540px){
+ #toolbar .switcher button,#toolbar #topics{min-height:44px}
+ #stage thead th{padding-block:6px}
+ #catalog{overscroll-behavior:contain}
+}
+@media(prefers-reduced-motion:reduce){#opening .front img{animation:none}}

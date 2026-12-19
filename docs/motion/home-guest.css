@@ -1,0 +1,320 @@
+/* Keep the first paint readable while the original masks open. */
+@media (prefers-reduced-motion: no-preference) {
+  #main .intro h1 > * { animation-duration: 510ms }
+  #main .intro h1 em { animation-delay: 90ms }
+  #main .intro .hero-copy { animation-duration: 440ms; animation-delay: 165ms }
+  /* The poster occupies its final box even on the first paint. */
+  #experience .reel #players { animation:none }
+}
+.reel {
+  --dock: 126px;
+  --space: 14px;
+  margin-bottom: calc(var(--dock) + var(--space));
+}
+.reel::after { height: 35svh }
+#experience .reel #players {
+  top: clamp(12px, 11svh, 120px);
+  overflow: visible;
+}
+#players .arrival {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 18px;
+  border: 1px solid #ffffff38;
+  border-radius: 28px;
+  background: #121117ce;
+  backdrop-filter: blur(18px);
+  color: white;
+  font: 500 15px/1.3 'Segoe UI',Arial,sans-serif;
+  opacity: 0;
+  pointer-events: none;
+}
+.arrival::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: 0 0 0 4px #baa3ff2e;
+}
+#experience #players.editorial .seat .screen .subtitle6:not(:empty) {
+  bottom: 7%;
+  left: 50%;
+  max-width: 94%;
+}
+#experience #players.editorial .seat .stamp {
+  color: #545058;
+  font: 14px/1.3 Arial;
+}
+#experience #players .seat .stamp::before {
+  content: "CC";
+  background: none;
+  color: inherit;
+  width: auto;
+  height: auto;
+  padding: 1px 3px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: bold 10px/1.1 Arial;
+}
+#experience #players.joining:not(:focus-within) .deck {
+  opacity: 0;
+  pointer-events: none;
+}
+#experience #players #play { z-index: 3 }
+#experience #players.rest:not(:focus-within,.settled) .deck { backdrop-filter: none }
+#experience .reel #players.settled .deck {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  grid-template-rows: 22px 38px 44px;
+  align-items: center;
+  box-sizing: border-box;
+  top: calc(100% + var(--space));
+  bottom: auto;
+  left: 0;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  height: var(--dock);
+  padding: 10px 16px;
+  gap: 0 18px;
+  border-radius: 17px;
+  border: 1px solid #ffffff25;
+  background: rgba(15,14,18,.96);
+  backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px 0 #ffffff14,0 4px 12px #16151b14;
+  pointer-events: auto;
+  opacity: 1;
+  animation: shared-bar .38s cubic-bezier(.22,.75,.25,1);
+}
+#experience #players.settled #play {
+  top: calc(100% + var(--space) + 71px);
+  left: 14px;
+  bottom: auto;
+  background: #e4ccef;
+  color: #1b171e;
+  border: 0;
+  animation: shared-bar .38s cubic-bezier(.22,.75,.25,1);
+}
+#experience #players.settled #play:hover { background: #f3e6fc }
+@keyframes shared-bar {
+  from { opacity: 0; transform: translateY(-9px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+#players:not(.settled) #duration { display: none }
+#players.settled .deck .readout { display: contents }
+#experience #players.settled .readout b {
+  display: block;
+  grid-area: 1/1/2/4;
+  font: 600 16px/1.2 "Segoe UI", Arial, sans-serif;
+}
+#players.settled .readout small { grid-area: 1/2/2/4; justify-self: end }
+#players.settled #time { grid-area: 2/1 }
+#players.settled #duration { grid-area: 2/3 }
+#experience #players.settled .readout code {
+  color: white;
+  font: 13px Arial;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+#experience #players.settled #seek {
+  grid-area: 2/2;
+  height: 38px;
+  background: linear-gradient(to right,#e4ccef var(--at,0%),#ffffff47 var(--at,0%)) center/100% 4px no-repeat;
+}
+#players.settled #seek::-webkit-slider-thumb {
+  background: #e4ccef;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px #0005;
+}
+#players.settled #seek::-moz-range-thumb { background: #e4ccef; border: 2px solid white }
+#players.settled .deck .keys {
+  display: flex;
+  gap: clamp(0px,1vw,16px);
+  grid-area: 3/1/4/4;
+  padding: 0 0 0 52px;
+}
+#experience #players.settled #forward { display: grid }
+#players.settled .keys button { flex-shrink: 0 }
+#players.settled #pair[aria-pressed=true] { color: #e4ccef; background: #e4ccef15 }
+#experience #players.settled #options {
+  bottom: 8px;
+  left: auto;
+  right: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #0b0a0df5;
+  border: 1px solid #ffffff30;
+}
+#players.settled #options b { font-size: 18px }
+#players.settled #options .prefs {
+  background: #232226;
+  border-radius: 9px;
+  padding-left: 10px;
+}
+#players.settled #options select { background: #353439; border: 0 }
+@media (max-width: 700px) and (orientation: portrait) {
+  .reel { --dock: 114px; --space: 8px }
+  .reel::after { height: 24svh }
+  #experience .reel #players { top: 9svh }
+  #players .arrival {
+    top: auto;
+    bottom: 82px;
+    right: 12px;
+    font-size: 14px;
+    padding: 12px 15px;
+  }
+  #experience #players.joining #play { bottom: calc(16px + var(--rise,0px)) }
+  #experience #players.editorial .seat .stamp { font-size: 12px; gap: 5px }
+  #experience .reel #players.settled .deck {
+    grid-template-rows: 18px 36px 44px;
+    gap: 0 10px;
+    padding: 7px 8px;
+  }
+  #experience #players.settled .readout b { font-size: 14px }
+  #experience .reel #players.editorial.settled #play { top: calc(100% + var(--space) + 62px); left: 9px; bottom: auto }
+  #players.settled .deck .keys { gap: 0; padding-left: 44px; justify-content: space-between }
+  #players.settled #pair { margin-left: 0 }
+}
+@media (max-width: 360px) {
+  #players .role { display: none }
+}
+@media (max-height:510px) and (orientation:landscape) {
+  #experience .reel #players { height: 69svh; top: 2svh }
+  .reel { --dock: 58px; --space: 6px }
+  #experience .reel #players.settled .deck {
+    display: flex;
+    padding: 0 6px 0 55px;
+    gap: 6px;
+  }
+  #experience #players.settled #play { top: calc(100% + var(--space) + 7px); left: 7px }
+  #experience #players.settled .readout b { display: none }
+  #players.settled .deck .keys { order: 4; padding: 0; gap: 0 }
+  #players.settled #duration { order: 3 }
+  #players.settled #seek { order: 2 }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reel::after { height:0 }
+  #experience .reel #players { top: auto }
+  #experience #players.settled :is(.deck,#play) { animation: none }
+}
+
+/* The opening keeps the whole film in view, including the first painted frame. */
+@keyframes zuvi-line{from{transform:translateY(.13em);opacity:.74}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #main .intro h1>*{animation-name:zuvi-line;animation-fill-mode:backwards}
+ #main .intro .hero-copy{animation-name:zuvi-line;animation-delay:95ms}
+}
+#experience .reel{--dock:58px;--space:14px;--bar:min(100%,700px)}
+#experience #players.editorial:not(.settled) .deck{display:none}
+#experience #players #play{height:44px;width:44px;min-width:44px;min-height:44px;transition:background .18s,scale .18s}
+#experience #players.editorial:not(.settled) #play{color:white;background:#13131866;border:1px solid #ffffff42;backdrop-filter:blur(9px);box-shadow:none;left:14px;bottom:14px}
+#experience #players.editorial:not(.settled) #play:hover{background:#131318c9}
+#experience #players.editorial:not(.settled) #play svg{width:16px;height:16px}
+#experience #players.editorial .seat .subtitle6{pointer-events:none}
+#experience .reel #players.settled .deck{
+ display:grid;grid-template-columns:32px minmax(50px,1fr) 32px auto;grid-template-rows:44px;
+ width:var(--bar);max-width:none;left:calc((100% - var(--bar))/2);transform:none;
+ top:calc(100% + var(--space));bottom:auto;height:var(--dock);gap:10px;
+ padding:6px 10px 6px 64px;border-radius:30px;border:1px solid #ffffff2b;
+ background:rgba(24,22,31,.93);backdrop-filter:blur(16px);
+ box-shadow:0 3px 10px #19151c11,inset 0 1px #ffffff09;
+ opacity:var(--rail);translate:0 var(--rail-offset);animation:none;transition:none
+}
+#experience #players.settled .readout b{display:none}
+#experience #players.settled .readout small{position:absolute;bottom:calc(100% + 5px);right:12px;background:var(--ink);padding:4px 8px;border-radius:7px;white-space:nowrap}
+#experience #players.settled #time{grid-area:1/1}
+#experience #players.settled #duration{grid-area:1/3}
+#experience #players.settled #seek{grid-area:1/2;width:100%;height:44px;margin:0;background-size:100% 3px;touch-action:pan-y}
+#experience #players.settled .deck .keys{grid-area:1/4;gap:0;display:flex;align-items:center;padding:0;opacity:var(--tools);translate:0 var(--key-offset)}
+#experience .reel #players.editorial.settled #play{
+ top:calc(100% + var(--space) + 7px);left:calc((100% - var(--bar))/2 + 7px);
+ bottom:auto;animation:none;opacity:var(--tools);translate:0 var(--key-offset);border:0;background:#e4cef5;color:#151219
+}
+#experience .reel #players .keys button{width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:50%;padding:0;transition:background .15s,scale .16s}
+#experience #players .keys svg{width:20px;height:20px}
+#experience #players .keys button:hover{background:#ffffff24}
+#experience #players #pair[aria-pressed=true]{background:#ebd8ff20;color:#ead5ff}
+#experience #players button:active{scale:.94}
+#experience #players :focus-visible{outline:2px solid #c4acff;outline-offset:1px;box-shadow:0 0 0 3px #261842}
+#experience #players.settled #options{right:calc((100% - var(--bar))/2);max-width:100%;bottom:2px}
+#experience #players.settled #options :is(button,select){min-height:44px}
+#experience #players.settled #options .prefs button{min-width:44px}
+#experience #players.editorial.settled .seat .screen .subtitle6:not(:empty){bottom:8%;max-width:94%;left:50%}
+@media(max-width:700px){
+ #experience .reel{--dock:94px;--bar:min(100%,410px);--space:11px}
+ #experience .reel #players.editorial.settled .deck{
+  grid-template-columns:34px 1fr 34px;grid-template-rows:40px 44px;gap:0 7px;
+  padding:1px 12px 7px;border-radius:20px
+ }
+ #experience .reel #players.editorial.settled .deck .keys{grid-area:2/1/3/4;justify-content:space-between;padding-left:44px}
+ #experience .reel #players.editorial.settled #play{top:calc(100% + var(--space) + 42px);left:calc((100% - var(--bar))/2 + 10px)}
+ #experience #players.editorial .seat:last-child .screen .subtitle6:not(:empty){bottom:10px;max-width:94%;left:50%}
+ #experience #players.editorial.settled #options{padding:10px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #experience #players.editorial.joining:not(.settled) #play{bottom:calc(var(--rise,0px) + 10px);left:10px}
+}
+@media(prefers-reduced-motion:reduce){#experience #players *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .page-home :is(.btn,header a,summary){transition:color .18s,background-color .18s,translate .18s}
+ .page-home .btn:hover{translate:0 -2px}
+ .page-home .btn:active{translate:0 1px}
+ .page-home header a:hover{text-decoration:underline;text-underline-offset:5px}
+}
+.page-home :is(header a,.btn,summary):focus-visible{outline:2px solid #5d38ab;outline-offset:4px}
+
+/* Preserve the single pause button until the shared controls take its place. */
+#experience .reel #players.editorial.timeline-only #play{
+ top:auto;bottom:12px;left:12px;opacity:1;translate:none;background:#1313188a;color:white
+}
+#experience .reel #players.editorial.settled:not(.timeline-only) #play{opacity:1;translate:none}
+@media(max-width:700px) and (orientation:portrait){
+ #experience .reel #players.editorial.timeline-only #play{bottom:calc(var(--rise) + 10px)}
+ #experience .reel #players.editorial.settled .deck{
+  background:none;
+  border:0;border-radius:0;box-shadow:none;backdrop-filter:none
+ }
+ #experience .reel #players.editorial.settled .deck:before{
+  content:'';position:absolute;inset:37px 0 3px;background:#292630;border-radius:28px;
+  clip-path:inset(0 var(--pull) round 28px);z-index:-1
+ }
+ #experience #players.editorial.settled .readout code{color:#38343f}
+ #experience #players.editorial.settled #seek{background:linear-gradient(to right,#7355a6 var(--at,0%),#c9c6cf var(--at,0%)) center/100% 3px no-repeat}
+ #experience #players.editorial.settled #seek::-webkit-slider-thumb{background:#69499d;border:2px solid var(--paper)}
+ #experience .reel #players.editorial.settled .deck .keys{padding-left:46px}
+ #experience #players.editorial.settled #options{bottom:0}
+}
+
+/* Interaction must not move subtitles up across faces when the controls are docked. */
+@media(max-width:700px) and (orientation:portrait){
+ #experience #players.editorial:is(.rest,:not(.rest)) .seat:last-child .screen .subtitle6:not(:empty){
+  bottom:10px;left:50%;max-width:94%
+ }
+ #experience #players.editorial.joining:not(.settled) .seat:first-child .subtitle6:not(:empty){left:56%;max-width:74%}
+}
+#experience .reel #players.settled .deck .keys button:hover{background:#ffffff23}
+#experience .reel #players.settled .deck .keys #pair[aria-pressed=true]{background:#e5caff26}
+#experience .reel #players.editorial.settled #play:hover{background:#f5e5ff}
+#experience #players.editorial.settled .deck #seek:focus-visible{outline-offset:0;border-radius:9px}
+@media(orientation:landscape) and (max-height:510px){
+ #experience #players.editorial .seat .place,#experience #players.editorial .seat .stamp{padding-bottom:4px}
+ #experience #players.editorial .seat .place .city{font-size:21px}
+}
+
+/* Keep both absolute perspectives inside the changing reel between resize events. */
+#experience #players.editorial .views{overflow-x:clip;overflow-y:visible}
+#experience #players.editorial .seat{max-width:100%}
+
+#players .jump-pair{position:absolute;z-index:8;top:10px;left:10px;background:var(--paper);color:var(--ink);width:auto;padding:10px 16px;border-radius:30px}
+#players .jump-pair:not(:focus){clip-path:inset(50%);width:1px;height:1px;min-height:0;padding:0;overflow:hidden;pointer-events:none}
+#experience #players.editorial:not(.settled) .seat .subtitle6{opacity:var(--labels)}
+#experience #players.editorial .seat .place,#experience #players.editorial .seat .stamp{white-space:nowrap}
+#experience #players.editorial.settled .deck[inert]{pointer-events:none}
+#experience #players.editorial.settled #play:focus-visible{opacity:1}
+#experience #players.editorial .screen .subtitle6:not(:empty){max-width:94%}

@@ -1,0 +1,68 @@
+@font-face{font-family:Poster;src:url(/cinema/InstrumentSerif.ttf)}
+/* Preserve the original header slots. Features used the taller of the wordmark and link row. */
+header[data-page="compare"]{position:relative;min-height:82px}
+@media(max-width:700px){header[data-page="compare"]{min-height:62px}}
+header[data-page="features"]::before{
+ content:"";min-height:44px;font:550 clamp(14px,1.12vw,20px) Sans,Arial,sans-serif;height:calc(1lh + 1.2em + 2px)
+}
+header[data-page="features"]::after{content:"";font:700 clamp(26px,2.25vw,45px) Sans,Arial,sans-serif;height:1lh}
+@media(max-width:740px),(max-aspect-ratio:9/10){header[data-page="features"]::before{height:44px}}
+header[data-page="compare"]:has(details[open]){z-index:35}
+/* Static fallback, replaced in place when enhanced. */
+#zuvi-header:has(>details){position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;z-index:8}
+header[data-page="features"] #zuvi-header:has(>details){padding-inline:6vw}
+#zuvi-header>.brand{display:flex;align-items:center;gap:7px;font:bold 26px Arial;letter-spacing:-1.5px}
+#zuvi-header>.brand img{width:28px;height:28px}
+#zuvi-header summary{cursor:pointer;min-height:44px;line-height:44px}
+#zuvi-header details[open] nav{
+ display:flex!important;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;gap:0;
+ height:auto;max-height:65dvh;overflow:auto;padding:12px 20px;color:#211c25;background:#faf8f2;transform:none;opacity:1;visibility:visible
+}
+#zuvi-header details nav a{display:flex;align-items:center;min-height:44px;color:inherit;font:500 16px "Segoe UI",Arial}
+/* Isolated from page-specific nav, button and dialog styles. */
+:host {
+ display:block;position:absolute;z-index:8;top:0;pointer-events:none;color:var(--ink);--ease:cubic-bezier(.18,.8,.24,1);
+ *{box-sizing:border-box}
+ .frame{display:flex;align-items:center;justify-content:space-between;font:500 16px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:0;text-align:left;text-shadow:none;color:var(--ink);height:var(--height)}
+ a,button{pointer-events:auto;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
+ a{display:inline-flex;align-items:center;min-height:44px}
+ .brand{font:bold 26px/1 Arial;letter-spacing:-1.5px;gap:7px}
+ .brand img{width:28px;height:28px}
+ nav{display:flex;align-items:center;gap:clamp(16px,2.65vw,40px)}
+ nav a{white-space:nowrap;justify-content:center;min-width:44px}
+ nav a:last-child{font-weight:650}
+ span{position:relative}
+ span:after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .17s;transform-origin:left}
+ [aria-current] span:after{height:2px;transform:none}
+ @media(hover:hover){a:hover span:after{transform:none}}
+ :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+ button{display:none;position:relative;margin-right:-10px;width:48px;height:48px;border:0;background:transparent}
+ button:before,button:after{content:'';position:absolute;left:11px;top:23px;width:26px;height:2px;background:currentColor;transform:translateY(-4px);transition:transform .23s var(--ease)}
+ button:after{transform:translateY(4px);width:19px;left:auto;right:11px;transition:transform .23s var(--ease),width .18s}
+ .phone button{display:block}
+ .phone nav{display:none}
+ dialog{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border:0;background:none;pointer-events:auto;overscroll-behavior:contain;overflow:hidden;color:var(--ink)}
+ dialog::backdrop{background:none}
+ dialog .frame{padding-inline:var(--edge);position:relative;isolation:isolate;pointer-events:none}
+ dialog .frame:before,dialog .frame:after{content:'';position:absolute;z-index:-1;top:0;right:0;pointer-events:none}
+ dialog .frame:before{width:100%;height:100dvh;background:#120e1e70;opacity:0;transition:opacity .23s}
+ dialog .frame:after{width:100%;height:var(--drop);background:var(--paper);transform:translateX(101%);transition:transform .29s cubic-bezier(.52,0,.6,1)}
+ dialog .phone nav{display:flex;position:absolute;inset:var(--height) 0 auto;height:calc(var(--drop) - var(--height));padding:clamp(10px,6dvh,68px) var(--edge) clamp(28px,13dvh,145px);gap:0;flex-direction:column;align-items:stretch;overflow:auto;pointer-events:auto;overscroll-behavior:contain}
+ dialog nav a{min-height:48px;flex:1 0 auto;opacity:0;transform:translateX(24px);transition:transform .16s,opacity .13s;white-space:normal;overflow-wrap:anywhere;outline-offset:-2px}
+ dialog [aria-current] span{color:var(--accent)}
+ dialog .phone span:after{height:1px;bottom:0}
+ dialog.on .frame:before{opacity:1}
+ dialog.on nav a{opacity:1;transform:none;transition:opacity .18s,transform .23s var(--ease);transition-delay:calc(50ms + var(--n)*27ms)}
+ .on button:before{transform:rotate(45deg)}
+ .on button:after{transform:rotate(-45deg);width:26px}
+ dialog{--drop:100dvh}
+ dialog.on .frame:after{transform:none;transition:transform .425s var(--ease)}
+ dialog .phone nav a{font:400 min(17vw,10.8dvh,112px)/1.05 Poster,Georgia,serif;letter-spacing:-.05em;border:none;justify-content:center;text-align:center}
+ dialog [aria-current] span{font-style:italic}
+ @media(max-height:480px) and (min-width:520px){
+  dialog .phone nav{display:grid;grid-template-columns:1fr 1fr;column-gap:5vw;padding-block:6px 18px}
+  dialog .phone nav a{font-size:min(7vw,13vh)}
+  dialog nav a:last-child{grid-column:1/-1}
+ }
+ @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+}

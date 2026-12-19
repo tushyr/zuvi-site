@@ -1,0 +1,115 @@
+[id]{scroll-margin-top:24px}
+nav [aria-current],.more,.back,.perma,.prose a,.archive time{color:var(--purple)}
+nav [aria-current],.more,.perma,.prose a{text-decoration:underline;text-underline-offset:5px}
+.book{width:min(88%,1160px);margin:auto;padding:56px 0 110px}
+.book h1{font-size:clamp(58px,7.2vw,114px);text-wrap:balance}
+.book h2{font-size:clamp(36px,4vw,66px)}
+.book h3,.entry b{font:400 clamp(23px,2vw,32px)/1.16 Arial;letter-spacing:-.04em;margin:0}.lead,.entry,.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:7%;align-items:start}
+.lead{grid-template-columns:1.55fr 1fr;align-items:end;padding-bottom:66px}
+.lead p,.entry p{margin:12px 0 0}
+.lead p{max-width:38ch}
+.jump{display:flex;flex-wrap:wrap;gap:4px 30px;align-items:center;padding:14px 0}.book>.jump,.entry,.spread,.comparison section{border-top:1px solid var(--line)}
+footer .jump{border-top:1px solid #39393c}.entry,.spread,.comparison section{padding:58px 0}
+.chapter:nth-child(odd){grid-template-columns:1.4fr 1fr}
+.chapter:nth-child(odd) figure{order:-1}
+#queue figure{padding:0}
+.spread{grid-template-columns:minmax(230px,30%) minmax(0,1fr)}
+aside{position:sticky;top:20px;max-height:92vh;overflow:auto}
+aside .jump,.prose .jump{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0}
+aside .jump a{border-bottom:1px solid var(--line)}
+.prose h2,.archive h2,.entry h2{font-size:clamp(30px,3.1vw,48px);margin:44px 0 18px}
+.prose section h2,.prose h2:first-child,.entry h2,.archive h2{margin-top:0}.prose p,.archive p,.entry p{font-size:clamp(17px,1.45vw,21px);line-height:1.56;max-width:65ch}
+.prose section+section{margin-top:58px}
+.prose p a:not(.brand):not(.btn):not(figure a):not(.small):not(.desk){display:inline;font:inherit}pre{white-space:pre-wrap;word-break:break-word;background:#edeae3;padding:18px;display:block;font:15px/1.55 Consolas,monospace}
+.book a.file:not(.brand):not(.btn):not(figure a):not(.small):not(.desk){display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);font-size:20px;padding:18px 0}
+.file span,time{font:15px Consolas,monospace;color:var(--purple)}
+.file:first-child{background:var(--ink);color:var(--paper);padding-inline:18px!important;border-radius:8px}
+.file:first-child span{color:var(--lilac)}
+.search{padding-bottom:38px}
+.search label{display:block;margin:40px 0 8px}
+.search input{width:100%;height:auto;background:transparent;padding:14px 0;border:0;border-bottom:2px solid var(--ink);font:clamp(20px,2.3vw,36px) Arial;letter-spacing:-.035em}
+#count{font-size:16px;margin:12px 0 0}.topic details{border-bottom:1px solid var(--line)}
+.book summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;font-size:clamp(18px,1.5vw,22px);list-style:none}
+.book summary::-webkit-details-marker{display:none}
+.book summary:after{content:'+';font:24px Arial;color:var(--purple)}
+.book details[open]>summary:after{content:'−'}
+.book details[open]>summary,.book summary:hover{color:var(--purple)}
+.topic details p{margin:0 0 12px}
+.archive ul{list-style:none;padding:0;margin:0}
+.archive li{padding:16px 0}
+.archive li:before{display:none}
+.missing img{margin-top:48px;max-height:420px;object-fit:cover}
+.missing h1{margin:20px 0}
+@media(max-width:960px){
+header .desk{display:none}
+.lead,.spread,.chapter,.chapter:nth-child(odd),.release-entry{grid-template-columns:100%;gap:24px}
+.chapter:nth-child(odd) figure{order:0}
+aside{position:static;max-height:none}
+aside .jump{flex-direction:row;gap:0 18px;flex-wrap:wrap}
+.lead p{max-width:52ch}
+}
+@media(max-width:700px){
+.book{width:calc(100% - 40px);padding:36px 0 64px}
+.book h1{font-size:clamp(42px,12.4vw,72px)}
+.book h2{font-size:34px}
+.lead{gap:10px;padding-bottom:36px}.entry,.spread,.comparison section{padding:32px 0}
+.entry{grid-template-columns:100%;gap:20px}
+.jump{gap:0 20px}
+.book summary{padding:14px 0}
+.book pre{font-size:14px}
+.prose section+section{margin-top:40px}
+#downloads .platforms{display:flex!important}
+header:has(.nojs) nav:not(.open){display:flex!important}
+}
+@media(min-width:701px) and (max-width:830px){nav{gap:16px}}
+.sequence{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sequence img{height:100%;object-fit:cover}
+.sequence+.track{margin-bottom:58px}
+.book .note{font-size:16px;line-height:1.5}
+.book .file:first-child span{color:#dfd3ff}
+.book .file span{letter-spacing:-.03em}
+#topic-index summary{padding-top:0;font-weight:600}
+#topic-index .jump{display:flex;flex-direction:column;gap:0}
+.book .lead h1{line-height:1.03}
+#help .topic:has(details:target) h2,.prose section:target h2{color:var(--purple)}
+.book .entry .more{margin-top:12px}
+.book .entry .jump{padding:0 0 12px}
+.comparison #matrix{border-top:2px solid var(--ink)}
+@media(max-width:700px){
+.sequence{grid-template-columns:1.4fr 1fr}
+.sequence img:last-child{display:none}
+.sequence+.track{margin-bottom:36px}
+#help .spread{gap:12px}
+#topic-index{border-bottom:1px solid var(--line)}
+.book .file span{font-size:14px}
+.book .lead h1{font-size:min(12vw,68px)}
+.book .lead h1:has(em){font-size:min(13vw,70px)}
+}
+
+/* Keep the article index readable on intermediate screens. */
+@media(min-width:961px){
+  .comparison .lead{grid-template-columns:1.65fr 1fr}
+  .comparison .lead h1{font-size:clamp(62px,6.2vw,96px)}
+}
+
+@media(max-width:700px){.book .entry h2{font-size:clamp(31px,9.4vw,43px)}
+  .book .lead h1{line-height:1.06}
+  .book .prose .jump a{padding:10px 0}
+  .book .jump{column-gap:22px}
+  .book .file{line-height:1.35}
+  .book aside .jump{column-gap:18px}
+  .book .search input{font-size:20px}
+}
+@media(max-width:365px){
+  .book .lead h1{font-size:11.4vw}
+  .book .file span{width:100%}
+}
+.book .topic summary{line-height:1.38}
+.book .topic details[open]{border-color:var(--purple)}
+.book .topic details[open] p{max-width:60ch}
+.book .jump a:hover{color:var(--purple)}
+@supports(padding:max(0px)){
+  @media(orientation:landscape){
+    .book{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+  }
+}

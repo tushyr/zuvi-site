@@ -59,7 +59,9 @@ async function readPublishedRelease(tag) {
 }
 
 validate(data);
-const downloads = await readFile(new URL('download/index.html', root), 'utf8');
+const page = await readFile(new URL('download/index.html', root), 'utf8');
+if (!page.includes('release-data.js')) throw Error('Missing distribution script');
+const downloads = await readFile(new URL('download/release-data.js', root), 'utf8');
 for (const file of artifacts) {
   if (!downloads.includes(repo + '/releases/download/' + data.desktop.tag + '/' + file) ||
       !downloads.includes(data.desktop.assets[file].sha256)) {
@@ -76,7 +78,7 @@ if (!/^v\d+\.\d+\.\d+$/.test(win.tag) ||
 }
 const windowsLink = windowsRepo + '/releases/download/' + win.tag + '/' + win.filename;
 const windowsGuide = await readFile(new URL('download/windows/index.html', root), 'utf8');
-if (!downloads.includes(windowsLink) || !downloads.includes(win.sha256) || !windowsGuide.includes(windowsLink)) {
+if (!downloads.includes(windowsLink) || !downloads.includes(win.sha256) || !windowsGuide.includes('/download/#windows') || !windowsGuide.includes(win.filename) || !windowsGuide.includes(win.sha256) || !windowsGuide.includes(windowsRepo + '/releases/tag/' + win.tag)) {
   throw Error('Production Windows downloads differ from the release manifest');
 }
 

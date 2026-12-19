@@ -1,0 +1,77 @@
+:root{--ease:cubic-bezier(.2,.78,.18,1);--ui:235ms;--settle:410ms}
+#opening+.wide#compare{padding-top:clamp(22px,2.35vw,42px)}
+#opening .pitch h1 span{display:inline-block}
+.pitch h1 span{animation:lead .6s var(--ease) both}
+.pitch h1 em{animation:lead .65s .09s var(--ease) both}
+@keyframes lead{from{clip-path:inset(-10% -10% 52% -10%);transform:translateY(.12em)}to{clip-path:inset(-20%);transform:none}}
+.pitch p,.pitch a{animation:set-copy .6s .13s var(--ease) backwards}
+@keyframes set-copy{from{translate:0 10px;opacity:.66}}
+.rear{animation:rear-in .74s var(--ease) both;translate:calc(var(--retreat,0)*2%) calc(var(--retreat,0)*6%)}
+.front{animation:front-in .84s var(--ease) both;translate:0 calc(var(--retreat,0)*-5%)}
+@keyframes rear-in{from{transform:translate(5%,9%) scale(.976);clip-path:inset(0 2% 4% 0 round 14px)}to{transform:none;clip-path:inset(-10% round 14px)}}
+@keyframes front-in{from{transform:translate(-11%,-18%) scale(.94);clip-path:inset(0 0 24% 5% round 14px)}to{transform:none;clip-path:inset(-10% round 14px)}}
+.plate{animation:glass-in .54s .17s var(--ease) backwards;transition:color var(--ui),background-color .32s,border-color .32s}
+@keyframes glass-in{from{translate:0 12%;clip-path:inset(0 20% 0 0 round 12px)}to{clip-path:inset(0 round 12px)}}
+#opening .timebar i:before{animation-duration:.59s;animation-delay:.18s}
+#opening .words{animation-delay:.27s;animation-duration:.38s}
+.personal button,.personal button i{transition:background-color var(--ui),color var(--ui),border-color var(--ui)}
+#theme{min-width:113px}#captions{min-width:104px}
+#compare .intro{position:relative;padding-bottom:18px}
+#compare .intro:after{content:'';position:absolute;bottom:-1px;left:0;height:1px;width:100%;background:#9c8cb2;transform-origin:left;transform:scaleX(calc(1 - var(--approach,0)))}
+#compare .intro h2{translate:0 calc(12px * var(--approach,0));letter-spacing:calc(-.073em + var(--approach,0)*.012em)}
+#compare .intro em{display:inline-block;translate:0 calc(7px * var(--approach,0))}
+#toolbar{box-shadow:0 5px 12px -14px #382449}
+#stage thead th{box-shadow:0 7px 10px -13px #382449}
+#stage .picker small{color:#502d85;background:#eee8f7;border-color:#d7cce9;font-weight:550;transition:background var(--ui),translate var(--ui)}
+#stage .picker:hover small,#stage .picker:focus-visible small{translate:0 -1px;background:#e4d9f7}
+#stage .picker:active small{translate:0 1px}
+#compare button:active,.personal button:active{scale:.982}
+#compare button:focus-visible,#opening button:focus-visible{outline-offset:1px}
+#catalog button{transition:color var(--ui),padding var(--ui)}
+#catalog button:is(:hover,:focus-visible){padding-left:6px}
+#topics,.learn{transition:color var(--ui)}
+#stage tr:hover th div{color:#5c368b}
+.switcher i{transition:left .29s var(--ease),width .29s var(--ease)}
+#compare{padding-bottom:clamp(39px,4.5vw,75px)}
+#under.moving .film-words p{font-size:clamp(16px,min(1.49vw,2.48svh),27px);line-height:1.39;max-width:49ch}
+#under.moving .film-words article{grid-template-columns:45% 50%}
+#under.moving{height:414svh}
+#decision.ending-a:before{background:#f8f7f2}
+#decision .theater{pointer-events:none}
+#decision #get-zuvi{transition:box-shadow .3s var(--ease),background .3s,scale .2s}
+#decision #get-zuvi:focus-visible{clip-path:none!important}
+@media(min-width:761px) and (max-width:960px){#opening .personal{gap:11px}#theme{min-width:103px}#captions{min-width:97px}}
+@media(max-width:1000px){#stage .picker small{background:none;text-decoration:underline;text-underline-offset:3px}}
+@media(max-width:760px){
+ .pairing{aspect-ratio:1.055}
+ .front{animation-name:phone-front;translate:0 calc(var(--retreat,0)*-2%)}
+ .rear{translate:0 calc(var(--retreat,0)*2%)}
+ @keyframes phone-front{from{transform:translate(-6%,-26%);clip-path:inset(0 0 19% 0 round 10px)}to{transform:none;clip-path:inset(-12% round 10px)}}
+ #theme,#captions{min-width:0}
+ #opening .personal{margin-top:6px}
+ #opening .note{margin-top:6px}
+ #opening+.wide#compare{padding-top:27px}
+ #compare .intro{padding-bottom:11px}
+ #stage .picker{min-height:46px}
+ #compare .intro h2{font-size:clamp(30px,8.65vw,53px)}
+ #compare .intro em{display:inline}
+ #endcap{margin-top:10px}
+}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #under.moving{height:330svh}
+ #under.moving .film-words p{font-size:clamp(16px,min(4.27vw,2.3svh),23px);line-height:1.34}
+}
+@media(prefers-reduced-motion:no-preference){
+ #choices[open],#get-app[open],#credits[open]{animation:dialog-in .26s var(--ease)}
+ @keyframes dialog-in{from{translate:0 12px;scale:.977;opacity:.79}to{translate:none;scale:1;opacity:1}}
+ @supports (transition-behavior:allow-discrete){
+  #get-app,#credits{transition:opacity .16s,translate .18s var(--ease),display .19s allow-discrete,overlay .19s allow-discrete}
+  #get-app:not([open]),#credits:not([open]){opacity:0;translate:0 12px}
+ }
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+#decision.ending-a:before{top:0;transform:translateY(calc(-1 * var(--lift,0px)))}
+#decision.ending-a .finish{overflow:visible}
+#decision #last-line{will-change:translate}
+#under.moving .film-top{transform-origin:center;white-space:nowrap}

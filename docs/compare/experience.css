@@ -1,0 +1,77 @@
+[hidden]{display:none!important}
+#compare{position:relative;--bar:60px;--accent:#593399}
+#compare .intro{padding-bottom:22px}
+#toolbar,#endcap,.switcher,.feature{display:flex;align-items:center;justify-content:space-between}
+#toolbar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid #ccc9c2;gap:20px}
+.switcher{position:relative;gap:32px}
+.switcher button,#topics{min-height:58px;font-size:16px;letter-spacing:-.018em}
+.switcher button{color:#605c61}
+.switcher [aria-pressed=true],#topics,#endcap button,.learn{color:var(--accent)}
+.switcher i{position:absolute;left:0;bottom:-1px;height:2px;width:4.4em;background:var(--accent);transition:width .26s,left .26s}
+.expanded .switcher i{width:7.25em;left:calc(100% - 7.25em)}
+#catalog{position:sticky;top:var(--bar);background:var(--paper);z-index:4;display:grid;grid-template-columns:1fr 1fr;gap:0 5%;padding:15px 3% 24px;max-height:60dvh;overflow:auto;box-shadow:0 22px 36px -26px #120c2666}
+#catalog button{font-size:20px;letter-spacing:-.035em;border-bottom:1px solid var(--line);min-height:56px}
+#catalog [aria-pressed=true],#catalog button:hover{color:var(--accent)}
+#catalog [aria-pressed=true]:after{content:'✓';margin-left:auto}
+#stage thead th{top:var(--bar);padding-block:16px}
+.picker{gap:10px;width:100%;justify-content:flex-start}
+.picker small{font-size:14px;margin:0 0 0 auto;color:var(--accent);display:flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #bfb2cd;border-radius:7px;letter-spacing:-.01em}
+.picker small:after{content:'⌄';line-height:1;position:relative;top:-2px}
+.picker:hover small{background:#ece5f8}#stage h3{font:italic clamp(38px,4.5vw,74px)/1.08 Georgia;letter-spacing:-.055em;margin:0;padding:38px 0 24px;border-bottom:1px solid var(--line);outline:none}
+#stage article+article{margin-top:30px}
+.feature{gap:6%;padding:32px 0;border-bottom:1px solid #c1b9b9}
+.feature>div:first-child{width:35%;flex:none}
+.feature strong{font:500 clamp(34px,4.1vw,67px)/1.06 Arial;letter-spacing:-.066em;color:var(--accent)}
+.feature small{margin:0 0 8px;font-weight:600}.feature p,.inline p,.gap{font-size:clamp(17px,1.45vw,22px);max-width:60ch;letter-spacing:-.02em}
+.learn{gap:14px;margin-top:5px}.learn:hover,#endcap button:hover{text-decoration:underline;text-underline-offset:5px}
+.inline{padding:0 0 25px 41%;border-bottom:1px solid var(--line)}.inline h4{margin:22px 0 6px;font-size:19px;letter-spacing:-.025em}.inline p{font-size:17px;color:#514c53}
+#endcap{margin-top:20px;gap:15px}
+#endcap button{gap:20px;min-height:50px}
+#endcap button:only-child{margin:auto}
+#compare button:focus-visible{outline:2px solid #8859c6;outline-offset:2px}
+.gap{margin:24px 0;font-size:15px;color:#635e67}
+@media(max-width:1000px){
+ .picker{flex-wrap:wrap;gap:4px 8px;font-size:19px}
+ .picker small{margin:0;padding:1px 0;border:none;font-size:13px}
+ .picker img{width:22px!important;height:22px!important}
+}
+@media(max-width:700px){
+ #toolbar{gap:0;flex-wrap:wrap}
+ .switcher{gap:0 24px;max-width:100%;flex-wrap:wrap}
+ .switcher button,#topics{font-size:14px;min-height:46px}
+ #topics{width:100%;border-top:1px solid #847a8d55;justify-content:space-between}
+ .expanded .switcher i{width:6.3em;left:calc(100% - 6.3em)}
+ .switcher i{width:3.85em}
+ #catalog{grid-template-columns:1fr;padding:6px 14px 16px}
+ #catalog button{min-height:48px;font-size:17px}
+ #stage thead th{padding-block:9px}
+ .picker{gap:2px 5px;font-size:14px;line-height:1.15}
+ .picker img{width:16px!important;height:16px!important}
+ .picker small{width:100%;font-size:12px}
+ #stage h3{font-size:36px;padding:22px 0 16px}
+ .feature{display:block;padding:22px 0 10px}
+ .feature>div:first-child{width:100%}.feature strong{font-size:42px;margin:5px 0 12px}.feature p{font-size:16px}
+ .inline{padding:0 0 14px}
+ #endcap button{gap:5px}
+ #stage td,#stage th{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.switcher i{transition:none}}
+
+#catalog{position:fixed;z-index:7}
+#browse{display:flex;align-items:center}
+.step{display:none}
+@keyframes detailIn{from{transform:translateX(6%)}}
+#compare button{scroll-margin-block-start:calc(var(--bar) + 88px)}
+@media(max-width:700px){
+ #browse{width:100%;border-top:1px solid #847a8d55}
+ #topics{border:0;flex:1}
+ #stage .picker span{overflow-wrap:normal}
+}
+@media(max-width:365px){.picker img{display:none}}
+
+
+/* Keep the competitor action in its table cell when labels grow. */
+@media(min-width:1121px){
+ #stage .picker{flex-wrap:wrap}
+ #stage .picker small{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

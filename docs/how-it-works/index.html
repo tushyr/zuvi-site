@@ -1,445 +1,337 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html:is([data-screening-reload], [data-screening-mobile-reload]) body { opacity: 0; }</style>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Host a Local Video Watch Party | Zuvi</title><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://getzuvi.in/how-it-works/#webpage","url":"https://getzuvi.in/how-it-works/","name":"How to Host a Local Video Watch Party | Zuvi","description":"Choose a video you can share, prepare it on your desktop and invite friends by link. Learn what guests need and why the host must stay online.","inLanguage":"en","isPartOf":{"@id":"https://getzuvi.in/#website"}}]}</script>
+<link rel="canonical" href="https://getzuvi.in/how-it-works/">
+
+
+
+
+
+
+<meta name="description" content="Choose a video you can share, prepare it on your desktop and invite friends by link. Learn what guests need and why the host must stay online.">
+
+
+
+
+
+<link href="/logo.png" rel="icon">
+<link rel="preload" as="image" fetchpriority="high" href="1807.webp"><link rel="stylesheet" href="seats.css">
+<link rel="stylesheet" href="bring.css"><script defer src="bring.js"></script><link rel="stylesheet" href="send.css"><script defer src="send.js"></script><link rel="stylesheet" href="closing.css"><script type="module" src="closing.js"></script><link rel="stylesheet" href="flow.css"><style>
+html:not(.interactive) body > :not(#recovery),html.interactive #recovery{display:none!important}
+#recovery{max-width:40rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+#recovery h1{font-family:inherit;font-weight:600;font-size:2rem;line-height:1.1;letter-spacing:normal}
+#recovery h2{font-size:1.3rem;margin:1.3em 0 .4em}
+#recovery p{margin:.65em 0}
+#recovery a{display:inline-block;text-decoration:underline;text-underline-offset:.2em;margin-right:.8em;align-content:center;min-height:44px}
+</style>
 <script>
-  if (matchMedia('(max-width: 600px)').matches && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    try {
-      const state = JSON.parse(sessionStorage.getItem('zuvi-screening-mobile-position'));
-      if (state && Number.isFinite(state.top) && (state.top > 0 || state.step > 0 || state.spread > 0)) {
-        history.scrollRestoration = 'manual';
-        document.documentElement.dataset.screeningMobileReload = JSON.stringify(state);
-        setTimeout(() => {
-          if (!document.documentElement.hasAttribute('data-screening-mobile-reload')) return;
-          document.documentElement.removeAttribute('data-screening-mobile-reload');
-          history.scrollRestoration = 'auto';
-        }, 850);
-      }
-    } catch {}
+// Static instructions are the default. Keep them out of the first paint during enhancement.
+document.documentElement.classList.add('interactive')
+document.addEventListener('DOMContentLoaded',()=>{
+ let ready=false
+ try{ready=!!(journey.openingReady && journey.bringReady && journey.sendReady && journey.closingReady)}
+ finally{if(!ready)document.documentElement.classList.remove('interactive')}
+})
+</script>
+<script>const journey=(()=>{
+ const phone=matchMedia('(max-width:700px),(max-aspect-ratio:4/5)')
+ const flat=matchMedia('(max-height:509px),(prefers-reduced-motion:reduce)')
+ const timing={}
+ function layout(){
+  const [opening,prepare,send,finish]=phone.matches?[.50,1.06,.73,.79]:[.60,1.22,.86,.82]
+  Object.assign(timing,{opening,prepare,send,finish})
+  const css=document.documentElement.style
+  css.setProperty('--opening',100*(1+opening)+'svh')
+  css.setProperty('--journey',100*(1+prepare+send+finish)+'svh')
+ }
+ layout();phone.addEventListener('change',layout)
+ function jump(e){
+  if(!location.hash||!document.documentElement.classList.contains('interactive'))return
+  const {opening:o,prepare:a,send:b,finish:z}=timing
+  const positions={main:0,movie:o+a*.2,invite:o+a+b*.36,guest:o+a+b*.971,cinema:o+a+b+.32*z,download:o+a+b+z}
+  const names={main:'main',movie:'.linear',invite:'.quiet',guest:'.quiet',cinema:'.ev',download:'.evDownload'}
+  let k=location.hash.slice(1)
+  try{k=decodeURIComponent(k)}catch{return}
+  const old={"main-content": "/how-it-works/#main", "screening-pick": "/help/hosting/#file", "host-a-watch-party": "/help/hosting/", "screening-questions": "/help/first-screening/", "screening-invite": "/help/player/", "screening-signoff": "/how-it-works/#download"}
+  if(Object.hasOwn(old,k)){
+   if(old[k].startsWith('/how-it-works/')){k=old[k].split('#')[1];history.replaceState(history.state,'','#'+k)}
+   else {location.replace(old[k]);return}
   }
-  if (matchMedia('(width > 600px)').matches && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-    try {
-      const state = JSON.parse(sessionStorage.getItem('zuvi-screening-position'));
-      if (state && Number.isFinite(state.top)) {
-        history.scrollRestoration = 'manual';
-        document.documentElement.dataset.screeningReload = JSON.stringify(state);
-        setTimeout(() => document.documentElement.removeAttribute('data-screening-reload'), 1000);
-      }
-    } catch {}
+  if(!Object.hasOwn(positions,k))return
+  if(flat.matches)document.querySelector(names[k])?.scrollIntoView({block:k==='download'?'center':'start'})
+  else scrollTo(0,(k==='main'?0:timing.lead||0)+Math.round(positions[k]*document.querySelector('.pin').offsetHeight))
+  if(k==='download'){
+   // A hash jump can land before the scroll renderer exposes the controls.
+   const button=document.querySelector('.evDownload'),origin=document.activeElement
+   let frames=30
+   requestAnimationFrame(function focusWhenReady(){
+    if(location.hash!=='#download'||(document.activeElement!==origin && document.activeElement!==document.body))return
+    if(!button.closest('[hidden],[inert]')&&button.getClientRects().length){
+     button.focus({preventScroll:true})
+    }else if(--frames)requestAnimationFrame(focusWhenReady)
+   })
   }
-</script><title>How Zuvi Works | Watch Local Video Files Together</title><meta name="description" content="See how to host a watch party with a video file in Zuvi, invite friends by link, and watch together in sync from their browsers."><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0c10"><meta name="theme-color" content="#fbf5ed"><link rel="canonical" href="https://getzuvi.in/how-it-works/"><link rel="icon" type="image/png" sizes="96x96" href="/assets/zuvi.png"><script type="module" src="/_astro/_section_.astro_astro_type_script_index_0_lang.L8rxhKBb.js"></script><style>@font-face{font-family:Newsreader;src:url(/assets/newsreader-latin.woff2)format("woff2");font-weight:400 600;font-display:swap}@font-face{font-family:Zuvi Sans;src:url(/assets/instrument-sans.woff2)format("woff2");font-display:swap}body{margin:0}#zuvi-come-over{--ink:#231a37;--quiet:#544866;--paper:#f9f6ff;--rule:#56467235;--button:#2e2350;--wash:#e7dcff;isolation:isolate;background:var(--paper);color:var(--ink);font:1rem/1.55 Zuvi Sans,system-ui,sans-serif;overflow:clip}#zuvi-come-over *,#zuvi-come-over :before,#zuvi-come-over :after{box-sizing:border-box}#zuvi-come-over [hidden]{display:none!important}#zuvi-come-over :is(h1,h2,h3,p,figure){margin:0}#zuvi-come-over :is(h1,h2){letter-spacing:-.025em;font-family:Newsreader,Georgia,serif;font-weight:400;line-height:1.13}#zuvi-come-over :is(h2,.page-heading){font-size:clamp(1.75rem,3vw,2.375rem)}#zuvi-come-over a{color:inherit;text-underline-offset:4px}#zuvi-come-over .skip-nav{z-index:30;background:var(--paper);color:var(--ink);padding:9px 12px;position:fixed;top:8px;left:8px;transform:translateY(calc(-100% - 10px))}#zuvi-come-over .skip-nav:focus{transform:none}#zuvi-come-over .site-width{width:min(100% - 76px,1120px);margin-inline:auto}#zuvi-come-over .site-nav{border-bottom:1px solid var(--rule);justify-content:space-between;align-items:center;gap:12px;min-height:70px;display:flex}#zuvi-come-over .site-nav a{text-decoration:none}#zuvi-come-over .brand{letter-spacing:-.04em;align-items:center;gap:8px;font-size:23px;font-weight:750;display:inline-flex}#zuvi-come-over .brand img{object-fit:contain;width:32px;height:32px}#zuvi-come-over .site-nav nav{align-items:center;gap:clamp(8px,3vw,30px);font-size:14px;display:flex}#zuvi-come-over .package-actions{flex-wrap:wrap;align-items:center;gap:10px 17px;display:flex}#zuvi-come-over .pill{background:var(--button);color:#fff;border-radius:999px;align-items:center;min-height:44px;padding:10px 17px;font-weight:650;text-decoration:none;display:inline-flex}#zuvi-come-over .soft-link{padding:9px 0;font-size:14px}#zuvi-come-over .download{padding:clamp(43px,7vw,92px) 0}#zuvi-come-over .help{background:#efe9f9;padding:clamp(38px,7vw,82px) 0}#zuvi-come-over .help-grid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);align-items:start;gap:26px 40px;display:grid}#zuvi-come-over .help-grid>div>p,#zuvi-come-over .questions p{color:var(--quiet);margin-top:9px}#zuvi-come-over .questions details{border-bottom:1px solid var(--rule);padding:12px 0}#zuvi-come-over .questions details:first-child{border-top:1px solid var(--rule)}#zuvi-come-over .questions summary{cursor:pointer;min-height:32px;padding-top:3px;font-weight:650}#zuvi-come-over .questions p{max-width:56ch;margin-bottom:6px}#zuvi-come-over .site-foot{color:var(--quiet);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:22px 0 25px;font-size:14px;display:flex}#zuvi-come-over :is(a,button,summary):focus-visible{outline-offset:3px;outline:2px solid #9074d8}@media (width<=710px){#zuvi-come-over .site-width{width:calc(100% - 34px)}#zuvi-come-over .site-nav{min-height:58px}#zuvi-come-over .help-grid{grid-template-columns:1fr}}#zuvi-come-over.homepage,#zuvi-come-over.install-page{--paper:#fbf5ed;--ink:#2a1a27;--quiet:#5f4d56;--rule:#502d4538;--button:#382039;--night:#241321;--light:#fff4e7;--peach:#ffc698}
-</style><link rel="stylesheet" href="/_astro/screening.DfZbwkav.css"><link rel="stylesheet" href="/assets/zuvi-wordmark.css?v=editorial-polish"><link rel="stylesheet" href="/assets/zuvi-navigation-motion.css?v=clean-slide" media="(prefers-reduced-motion: no-preference)"><script type="module" src="/assets/zuvi-navigation-motion.js?v=plain-slide"></script><link rel="stylesheet" href="/assets/zuvi-mobile.css?v=audit"><link rel="stylesheet" href="/assets/zuvi-how-it-works-desktop.css?v=editorial-polish"><link rel="stylesheet" href="/assets/zuvi-how-it-works-mobile.css?v=editorial-polish" media="(max-width: 600px)"><script type="module" src="/assets/zuvi-how-it-works-mobile.js?v=mobile-slide"></script><style media="(max-width: 600px)">
-#zuvi-come-over #screening-pick > :is(.screening-copy, .screening-mat, .screening-desktop-setup) { display: none; }
-</style><link rel="stylesheet" href="/assets/zuvi-dark.css?v=editorial-polish" media="(prefers-color-scheme: dark)">
-<meta property="og:type" content="website">
+ }
+ addEventListener('hashchange',jump)
+ addEventListener('load',()=>{
+  const navigation=performance.getEntriesByType('navigation')[0]
+  if(navigation?.type!=='reload' && navigation?.type!=='back_forward')jump()
+  document.querySelector('.skipDownload').onclick=e=>{e.preventDefault();if(location.hash==='#download')jump();else location.hash='download'}})
+ return timing
+})()
+</script><link rel="stylesheet" href="/final/header.css">
+<script defer src="/final/header.js"></script>
+<style>
+@media (prefers-color-scheme: dark){
+:root{color-scheme:dark}
+.bring{--paper:#0d1118;--ink:#f4f0e8}
+.bring .legend,.stepLabel:before{color:#b8becb}
+.send,.route-a .quiet{color:#f6efe5}
+.route-a .quiet{background:#181522}
+.ev{color:#f6efe5;background-color:#10121c}
+.ev .evWords h2 em{color:#d5c3ef}
+.ev .evDownload{background:#f6efe5;color:#171421}
+.ev .evDownload:is(:hover,:focus-visible){background:#dbcbf2;color:#191325}
+.bring :focus-visible,.evDownload:focus-visible{outline-color:#decaff}
+.evJoin:active,.safety:active,.legend a:active{color:#dbcbf2}
+#zuvi-header details[open] nav{background:#14263a;color:#fcf9ef}
+html:not(.interactive) body{color:#f4f0e8;background:#0e141f}
+}
+@media (max-width:700px), (max-aspect-ratio:4/5){.words .guest{text-shadow:0 0 2px #081424}}</style><meta property="og:type" content="website">
 <meta property="og:site_name" content="Zuvi">
-<meta property="og:title" content="How Zuvi Works | Watch Local Video Files Together">
-<meta property="og:description" content="See how to host a watch party with a video file in Zuvi, invite friends by link, and watch together in sync from their browsers.">
 <meta property="og:url" content="https://getzuvi.in/how-it-works/">
-<meta property="og:image" content="https://getzuvi.in/assets/zuvi-apartment-movie-night-share.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:title" content="How to Host a Local Video Watch Party | Zuvi">
+<meta property="og:description" content="Choose a video you can share, prepare it on your desktop and invite friends by link. Learn what guests need and why the host must stay online.">
+<meta property="og:image" content="https://getzuvi.in/assets/zuvi-same-moment.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zuvi logo above two people in separate apartments watching the same movie.">
+<meta property="og:image:alt" content="Zuvi. Two viewers in different rooms face one sunset over water and a city.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How Zuvi Works | Watch Local Video Files Together">
-<meta name="twitter:description" content="See how to host a watch party with a video file in Zuvi, invite friends by link, and watch together in sync from their browsers.">
-<meta name="twitter:image" content="https://getzuvi.in/assets/zuvi-apartment-movie-night-share.jpg">
-<meta name="twitter:image:alt" content="Zuvi logo above two people in separate apartments watching the same movie.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://getzuvi.in/how-it-works/#page",
-      "url": "https://getzuvi.in/how-it-works/",
-      "name": "How to Watch Local Video Files Together | Zuvi",
-      "description": "Learn how to host a watch party with a local video file. Open it in Zuvi, invite friends who join in their browser, and troubleshoot buffering.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@id": "https://getzuvi.in/#website"
-      },
-      "about": {
-        "@id": "https://getzuvi.in/#app"
-      }
-    }
-  ]
+<meta name="twitter:title" content="How to Host a Local Video Watch Party | Zuvi">
+<meta name="twitter:description" content="Choose a video you can share, prepare it on your desktop and invite friends by link. Learn what guests need and why the host must stay online.">
+<meta name="twitter:image" content="https://getzuvi.in/assets/zuvi-same-moment.png">
+<meta name="twitter:image:alt" content="Zuvi. Two viewers in different rooms face one sunset over water and a city.">
+<script>(()=>{const legacy={"main-content": "/how-it-works/#main", "screening-pick": "/help/hosting/#file", "host-a-watch-party": "/help/hosting/", "screening-questions": "/help/first-screening/", "screening-invite": "/help/player/", "screening-signoff": "/how-it-works/#download"};
+let key;
+try{key=decodeURIComponent(location.hash.slice(1))}catch{return}
+if(!Object.hasOwn(legacy,key))return;
+const destination=legacy[key];
+if(destination.startsWith('/how-it-works/'))history.replaceState(history.state,'',destination);
+else location.replace(destination)
+})()</script></head><body class="route-a finale-a" data-end="a1"><a class="skipDownload" href="#download">Skip to download</a>
+<main id="main" tabindex="-1"><section>
+<header data-page="how-it-works">
+<div id="zuvi-header">
+<a class="brand" href="/"><img src="/logo.png" alt="" width="28" height="28">Zuvi</a>
+<details><summary>Menu</summary>
+<nav id="dest" aria-label="Main">
+<a href="#main" aria-current="page" style="--n:0"><span>How it works</span></a>
+<a href="/features/" style="--n:1"><span>Features</span></a>
+<a href="/compare/" style="--n:2"><span>Compare</span></a>
+<a href="/help/" style="--n:3"><span>Help</span></a>
+<a href="/download/" style="--n:4"><span>Download</span></a>
+</nav>
+</details>
+</div>
+</header>
+<div class="beam"></div>
+<div class="words"><h1>One movie.<br> Two seats.</h1>
+<p>Bring a movie from your computer. Invite someone to watch it with you, wherever they are.</p>
+<button class="guest" aria-haspopup="dialog">Already have an invitation? <span>↗</span></button></div>
+<div class="ticket" aria-hidden="true">
+ <div class="print"><div class="frame">
+ <div class="ink"><div class="tickethead"><b>Zuvi</b><span>PRIVATE SCREENING</span></div>
+ <div class="title">Spring</div><div class="ticketfoot"><span>YOUR MOVIE</span><span>SPRING.MKV</span></div></div>
+ </div></div>
+</div>
+<div class="tear" aria-hidden="true">
+ <div class="stub">
+ <div class="paper"><div class="logo"><img src="/logo.png" alt="">Zuvi</div>
+ <svg viewBox="0 0 122 100" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M61 1v18m-9-9h18m16 6v9m-5-4h10M35 19v9m-4-5h8" stroke-width="1.9"/>
+ <g id="seat"><path d="M10 65V44q0-11 11-11h17q11 0 11 11v21M5 68v10q0 8 10 8h29q10 0 10-8V68M10 68q18-6 39 0l1 9H9zM14 87v5m31-5v5M2 60h6v9H2zm49 0h6v9h-6z"/></g><use href="#seat" x="63"/></svg>
+ <strong>Guest<br> invitation</strong></div>
+ <div class="digital"><div class="dhead"><b><img src="/logo.png" alt="">Zuvi</b> Guest preview</div><img class="entry" src="portrait.webp" alt=""></div>
+ </div>
+</div>
+<div class="cue"><h2>A seat for a friend.</h2></div>
+<div class="outro"><h2>It starts with your film.</h2></div>
+<div class="base"><button class="credit" aria-haspopup="dialog">Film credits ⓘ</button><span class="scroll">Scroll <span>↓</span></span><button class="return guest" aria-haspopup="dialog">Have an invitation? ↗</button><span class="illustration">Illustration · No ticket required</span></div>
+</section></main><div class="bring a" role="region" aria-label="Bring a movie">
+ <div class="pin">
+ <div class="shell">
+ <div class="visual" inert aria-hidden="true">
+ <div class="capture choose"><img src="choose.webp" alt=""></div><div class="capture review"><img src="review.webp" alt=""></div><div class="capture wait"><img src="wait.webp" alt=""></div><div class="capture ready"><img src="ready.webp" alt=""></div>
+ <div class="movie"><img src="film.webp" alt=""><div class="fold"></div><span>Spring.mkv</span></div>
+ </div>
+ <div class="stepLabel" aria-hidden="true"></div><div class="narrative"><h2>Bring a <em>movie.</em></h2><div class="phrases"><p data-text="0">In Zuvi, drop in a compatible movie you have permission to share, or choose <strong>Browse files</strong>.</p><p data-text="1">Review your movie. You can keep <strong>Standard</strong> and choose <strong>Prepare screening</strong>. Already prepared? Choose <strong>Open screening</strong>.</p><p data-text="2">Preparation takes time. Keep your computer awake while Zuvi gets the movie ready.</p><p data-text="3"><strong>Ready to watch</strong>? Choose <strong>Open player</strong>. Your invitation may still be connecting.</p></div></div>
+ <div class="legend"><span>Zuvi for desktop <i>·</i> Preview</span><a href="/help/">Host help ↗</a></div>
+ </div><div class="send" role="region" aria-label="Send a link"><div class="objects" inert aria-hidden="true"><div class="pass"><div class="leaf">
+ <div class="ink34"><div class="lineart"></div><small>Zuvi &nbsp; / &nbsp; Invite preview</small><div>Spring</div><small>Copy invite link <i>↗</i></small></div>
+ <div class="reverse"><picture><source media="(max-width:700px),(max-aspect-ratio:4/5)" srcset="phone.webp"><img src="browser.webp" alt=""></picture></div>
+ </div></div></div><div class="telling"><h2>Send a link. <em>They’re in.</em></h2><div class="script"><p>Wait for <b>Invite ready</b>. Keep Zuvi running and your computer awake and online.</p><p>Your upload must support each stream. Choose <b>Copy invite link</b> and send it privately.</p><p>Open the public invite in a supported browser. A name is optional. Choose <b>Join screening</b>.</p></div><div class="benefits">No install. No account. No movie file.</div></div><div class="guard"><span>Invitation preview</span><button type="button" aria-haspopup="dialog" class="safety">Sharing safely ↗</button></div></div></div>
+ <div class="linear"><div class="staticlabel">Zuvi for desktop · Preview</div><div><h3>Bring a movie.</h3><p>In Zuvi, drop in a compatible movie you have permission to share, or choose <strong>Browse files</strong>.</p><div class="staticpic"><img src="choose.webp" alt="Zuvi desktop preview – Bring a movie."></div></div><div><h3>Review video</h3><p>Review your movie. You can keep <strong>Standard</strong> and choose <strong>Prepare screening</strong>. Already prepared? Choose <strong>Open screening</strong>.</p><div class="staticpic"><img src="review.webp" alt="Zuvi desktop preview – Review video"></div></div><div><h3>Preparing your video</h3><p>Preparation takes time. Keep your computer awake while Zuvi gets the movie ready.</p><div class="staticpic"><img src="wait.webp" alt="Zuvi desktop preview – Preparing your video"></div></div><div><h3>Ready to watch</h3><p><strong>Ready to watch</strong>? Choose <strong>Open player</strong>. Your invitation may still be connecting.</p><div class="staticpic"><img src="ready.webp" alt="Zuvi desktop preview – Ready to watch"></div></div><a href="/help/">Host help ↗</a></div></div>
+<div class="quiet"><div><div class="telling"><h2>Send a link. <em>They’re in.</em></h2><div class="script"><p>Wait for <b>Invite ready</b>. Keep Zuvi running and your computer awake and online.</p><p>Your upload must support each stream. Choose <b>Copy invite link</b> and send it privately.</p><p>Open the public invite in a supported browser. A name is optional. Choose <b>Join screening</b>.</p></div><div class="benefits">No install. No account. No movie file.</div></div><div class="guard"><span>Invitation preview</span><button type="button" aria-haspopup="dialog" class="safety">Sharing safely ↗</button></div></div><img src="phone.webp" alt="Zuvi mobile guest preview with optional name and Join screening"></div><div class="ev" role="region" aria-label="The Paper Cinema">
+ <canvas aria-hidden="true"></canvas><div class="evWords"><h2>The night <em>is ours.</em></h2><p>When the credits roll, start another prepared film in the same room.</p></div><div class="evActions" hidden><button class="evDownload" aria-haspopup="dialog">Download Zuvi <span aria-hidden="true">↗</span></button><button class="evJoin" aria-haspopup="dialog">Have an invitation?</button></div>
+ <button class="evCredit" aria-haspopup="dialog">Film credits</button></div>
+ <div id="evPortal"><template><link rel="stylesheet" href="/final/act.css"><div class="final"><dialog aria-labelledby="label"><form method="dialog"><button aria-label="Close">×</button></form><div id="options"><h2 id="label">Download <i>Zuvi</i></h2><p class="computer">Choose your desktop to host a screening.</p><div class="mobile"><p>Hosting? Open this link on your computer.<br>Joining? Open your friend’s invite.</p><button id="copy">Copy desktop link <span aria-hidden="true">⧉</span></button><output aria-live="polite">getzuvi.in/download/</output></div>
+<a href="/download/#windows"><span>Windows <small>x64 · Store or installer</small></span></a>
+<a href="/download/#mac"><span>macOS 15+ <small>Apple silicon or Intel · Unnotarized</small></span></a>
+<a href="/download/#linux"><span>Linux x64 <small>DEB or AppImage</small></span></a>
+</div></dialog></div></template></div><dialog aria-labelledby="heading"><button class="exit" aria-label="Close dialog">×</button>
+<div class="dhead"><b><img src="/logo.png" alt="">Zuvi</b></div>
+<h2 id="heading">Joining a friend?</h2>
+<div class="guide"><p>Open your friend’s current invitation in a compatible browser. Your name is optional. Choose <strong>Join screening</strong>.</p>
+<p>With a public invite, you don’t need the Zuvi app, a Zuvi account or a copy of the movie. Your host needs to stay online and reachable.</p>
+<p>Share only the current guest link with people you trust. Anyone with it can forward it. Keep your host link private.</p><p>If the film is paused, wait for play. Tap if your browser asks. Voice is optional.</p><a href="/help/">Get help ↗</a></div>
+<div class="notes" hidden><p><i>Spring</i> (2019) · © Blender Foundation | cloud.blender.org/spring. <a href="https://studio.blender.org/projects/spring/?asset=889">Frames 1807, 1669 and 4336</a> cropped and converted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p>Illustrated scenes use cropped and masked frames from <a href="https://studio.blender.org/projects/spring/?asset=889">Spring</a> · © Blender Foundation | cloud.blender.org/spring · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Original paper scenery and figures created for Zuvi.</p><p>Bring a movie you have permission to share. This film isn’t included. The ticket illustrates sharing. Zuvi doesn’t issue tickets.</p>
+<p>The guest preview illustrates a local screening. Playback and invite readiness are separate. The host sends the link.</p></div>
+</dialog><script>(()=>{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const section=$('section'),dialog=$('dialog')
+const flat=matchMedia('(prefers-reduced-motion:reduce),(max-height:509px)')
+const portrait=matchMedia('(max-width:700px),(max-aspect-ratio:4/5)')
+function show(credits){
+ $('.guide').hidden=credits;$('.notes').hidden=!credits
+ $('#heading').textContent=credits?'About this scene':'Joining a friend?'
+ dialog.showModal();document.documentElement.style.overflow='hidden'
 }
+$('.exit').onclick=()=>dialog.close()
+dialog.onclose=()=>document.documentElement.style.overflow=''
+dialog.onclick=e=>{const r=dialog.getBoundingClientRect();if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()}
+$('.credit').onclick=()=>show(true)
+all('.guest').forEach(el=>el.onclick=()=>show(false))
+const clamp=x=>Math.min(1,Math.max(0,x)), ease=t=>clamp(t)**2*(3-2*clamp(t))
+const mix=(a,b,t)=>a+(b-a)*t
+const rect=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t))
+const px=x=>x.toFixed(3)+'px'
+function place(sel,[x,y,w,h,angle]){
+ Object.assign($(sel).style,{width:px(w),height:px(h),transform:'translate3d('+px(x)+','+px(y)+',0) rotate('+angle+'deg)'})
+}
+let start=performance.now(),queue=0
+let lead=0,shift=0
+const portraitWidth=(w,h)=>Math.min(w*.718,h*(h<=680?.306:.336))
+const portraitCenter=h=>h*(h<=680?.633:.602)
+function fitOpening(){
+ const main=$('main'),intro=$('.words')
+ if(lead){section.style.height=section.style.top=main.style.height=''}
+ lead=shift=0
+ if(portrait.matches){
+  const later=section.classList.contains('later')
+  if(later)section.classList.remove('later')
+  const h=section.clientHeight,center=portraitCenter(h),angle=7*Math.PI/180
+  // Vertical radius of the rotated ticket, including the detachable strip.
+  const half=portraitWidth(section.clientWidth,h)*(1.352*Math.cos(angle)+Math.sin(angle))/2
+  const top=intro.offsetTop+intro.offsetHeight+14,bottom=$('.base').offsetTop-12
+  if(later)section.classList.add('later')
+  if(center-half<top-14 || center+half>bottom+12){
+   shift=Math.max(top+half-center,Math.min(0,bottom-half-center))
+   lead=Math.max(0,Math.ceil(center+shift+half-bottom))
+   if(lead){
+    section.style.height=h+lead+'px'
+    if(!flat.matches){
+     // Read the extra space before pinning the original viewport-sized scene.
+     section.style.top=-lead+'px'
+     main.style.height='calc(var(--opening) + '+lead+'px)'
+    }
+   }
+  }
+ }
+ journey.lead=lead
+ request()
+}
+function draw(now){
+ queue=0
+ const w=section.clientWidth,h=section.clientHeight-lead,m=portrait.matches
+ const p=flat.matches?0:clamp((scrollY-lead)/Math.max(1,$('main').offsetHeight-lead-h))
+ if(p>0)start=-2000
+ const step=(a,b)=>ease((p-a)/(b-a)),rest=flat.matches?0:(1-clamp((now-start)/620))**4
+ const move=step(.12,.454), peel=step(.055,.29), digit=step(.24,.455), reveal=step(.585,.856)
+ const words=step(.085,.191), cue=step(.185,.273)*(1-step(.55,.633)), finish=step(.704,.816)
+ const paperW=m?portraitWidth(w,h):Math.min(w*.452,h*.84)
+ const paperH=m?paperW*1.046:paperW*.625
+ const strip=m?paperW*.306:paperW*.255
+ const tilt=(m?-7:-7.6)+rest*1.9
+ const angle=tilt*Math.PI/180
+ const cx=w*(m?.495:.677),cy=(m?portraitCenter(h)+shift-lead:h*.49)+rest*h*.009
+ const arm=((m?paperH:paperW)-strip)/2
+ const sx=cx+arm*(m?-Math.sin(angle):Math.cos(angle)),sy=cy+arm*(m?Math.cos(angle):Math.sin(angle))
+ const home=[sx-paperW*(m?.5:1),sy-paperH,paperW,paperH,tilt]
+ if(!m) home[1]+=paperH/2
+ const stub=[sx-(m?paperW/2:0),sy-(m?0:paperH/2),m?paperW:strip,m?strip:paperH,tilt]
+ const phoneW=Math.min(w*.715,h*.324), digitalW=m?phoneW:Math.min(.285*w,.42*h)
+ const digitalH=digitalW*1.065
+ const sceneW=m?Math.min(.75*w,.372*h):Math.min(.49*w,.89*h)
+ const sceneH=sceneW*(m?.61:.62)
+ const row=m?(.53*h-(sceneH+digitalH+.03*h)/2):.416*h-sceneH/2
+ const frameEnd=[m?(w-sceneW)/2:w*.342-sceneW/2,row,sceneW,sceneH,0]
+ const screenEnd=[m?(w-digitalW)/2:w*.769-digitalW/2,m?row+sceneH+.032*h:h*.416-digitalH/2,digitalW,digitalH,0]
+ const frame=rect(rect(home,frameEnd,move),[0,0,w,h,0],reveal)
+ const card=rect(stub,screenEnd,move)
+ const space=peel*(1-move)
+ card[0]+=m?space*w*.02:space*w*.048
+ card[1]+=m?space*h*.055:space*h*.03
+ card[4]+=space*14
+ const close=step(.585,.82)
+ card[0]-=close*(m?0:w*.18);card[1]-=close*(m?h*.24:0)
+ frame[1]+=lead;card[1]+=lead
+ place('.ticket',frame);place('.tear',card)
+ const edge=1-step(.55,.68)
+ section.style.setProperty('--rim',px(paperW*(m?.024:.023)*edge))
+ section.style.setProperty('--notch',px((m?.032:.023)*paperW*edge))
+ section.style.setProperty('--corner',px((m?8:11)*edge))
+ section.style.setProperty('--fs',px(paperW*(m?.032:.019)))
+ section.style.setProperty('--paperalpha',1-digit)
+ $('.ink').style.opacity=1-step(.502,.575)
+ const twist=step(.281,.425),axis=m?'rotateX(':'rotateY(',sign=m?1:-1
+ $('.stub .paper').style.transform=axis+180*twist*sign+'deg)'
+ $('.stub .digital').style.transform=axis+180*(twist-1)*sign+'deg)'
+ $('.tear').style.opacity=1-step(.532,.65);$('.tear').style.scale=String(1-.24*close)
+ $('.stub').style.borderRadius=digit?px(mix(9,21,digit)):''
+ $('.stub').style.mask=digit>.025?'none':''
+ $('.tear').style.visibility=reveal>.96?'hidden':'visible'
+ $('.frame').style.backgroundPosition=(49-(m?7:0)*reveal)+'% 50%'
+ $('.print').style.borderRadius=step(.31,.46)?px(10*step(.31,.46)*edge):''
+ section.classList.toggle('full',p>.575);section.classList.toggle('active',rest<.005)
+ section.classList.toggle('later',words>=.5)
+ $('.words').inert=words>=.5
+ $('.words').style.opacity=Number(words<.5)
+ $('.words').style.translate=m?'0 '+px(-9*words+rest*10):px(-18*words)+' '+px(rest*12)
+ $('section').style.setProperty('--dusk',peel*(1-reveal));$('.beam').style.transform='rotate('+(peel*14-rest*10)+'deg)'
+ $('.cue').style.opacity=Number(cue>=.5);$('.cue').style.translate='0 '+px(lead+12*(1-cue))
+ $('.outro').style.opacity=Number(finish>=.5);$('.outro').style.translate='0 '+px(40*(1-finish))
+ $('.scroll').style.opacity=1-step(0,.12)
+ if(rest>0) request()
+}
+function request(){if(!queue)queue=requestAnimationFrame(draw)}
+addEventListener('scroll',request,{passive:true});addEventListener('resize',fitOpening)
+flat.addEventListener('change',fitOpening);portrait.addEventListener('change',fitOpening)
+new ResizeObserver(fitOpening).observe($('.words'))
+fitOpening()
+draw(performance.now())
+journey.openingReady=true
+})()
+
 </script>
-
-<style>
-  #zuvi-come-over .hosting-guide {
-    max-width: 62rem;
-    margin: clamp(2rem, 5vw, 4.5rem) auto;
-    scroll-margin-top: 6rem;
-    color: var(--quiet, #594550);
-    line-height: 1.6;
-  }
-  #zuvi-come-over .hosting-guide h2 {
-    max-width: 24ch;
-    margin: 0 0 .6em;
-    font: 400 clamp(2rem, 4vw, 3.4rem)/1.02 Newsreader, Georgia, serif;
-    letter-spacing: -.035em;
-    text-wrap: balance;
-  }
-  #zuvi-come-over .hosting-guide ol {
-    display: grid;
-    gap: 1rem 1.75rem;
-    margin: 1.5rem 0 0;
-    padding-inline-start: 1.35rem;
-  }
-  #zuvi-come-over .hosting-guide :is(h2, h3) { color: var(--ink, #2d202a); }
-  #zuvi-come-over .hosting-guide li::marker { color: var(--dark-accent, #854958); font-weight: 700; }
-  #zuvi-come-over .hosting-guide h3 {
-    margin: 0 0 .35rem;
-    font: inherit;
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  #zuvi-come-over .hosting-guide p { margin: 0; }
-  #zuvi-come-over .hosting-guide > p { max-width: 67ch; }
-  #zuvi-come-over .hosting-guide a { color: var(--dark-accent, #854958); text-underline-offset: .18em; }
-  @media (min-width: 900px) {
-    #zuvi-come-over .hosting-guide ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    #zuvi-come-over .hosting-guide li { margin-inline-end: .75rem; }
-  }
-</style>
-</head><body><div id="zuvi-come-over" class="homepage"><a class="skip-nav" href="#main-content">Skip to content</a><header class="zuvi-mobile-header"><a class="zuvi-mobile-home" href="/" aria-label="Zuvi home"><img src="/assets/zuvi.png" width="23" height="23" alt=""><span>Zuvi</span></a><nav aria-label="Main navigation"><a href="/how-it-works/" aria-current="page">How it works</a><a href="/download/">Downloads</a><a href="/help/">Help</a></nav></header><header class="home-header" data-navigation-dock><a class="brand" href="/" aria-label="Zuvi home"><span class="dock-wordmark"><img src="/assets/zuvi.png" width="24" height="24" alt=""><span class="dock-label">Zuvi</span></span></a><button class="dock-toggle" type="button" aria-label="Open Zuvi navigation" aria-controls="dock-links" aria-expanded="false" hidden></button><nav id="dock-links" aria-label="Main navigation"><a href="/how-it-works/" aria-current="page"><span class="dock-selection" aria-hidden="true"></span>How it works</a><a href="/download/">Downloads</a><a href="/help/">Help</a></nav></header><main id="main-content" tabindex="-1"><section class="screening" id="zuvi-come-over-product" aria-label="How it works" data-screening-walkthrough data-room-preview-ready><noscript><style>
-    #zuvi-come-over [data-screening-walkthrough] .screening-layout { display: block; }
-    #zuvi-come-over [data-screening-walkthrough] .screening-copy,
-    #zuvi-come-over [data-room-preview-ready] #screening-invite,
-    #zuvi-come-over [data-room-preview-ready] #screening-pick .screening-mat { display: block; }
-    #zuvi-come-over [data-room-preview-ready] .screening-desktop-setup,
-    #zuvi-come-over [data-room-preview-ready] #screening-pick::after { display: none; }
-  #zuvi-come-over [data-screening-walkthrough] #screening-title { display: block; }
-  </style></noscript><div class="site-width screening-inner" data-screening><h1 class="page-heading screening-title" id="screening-title">From file to <em>film night.</em></h1>
-<div class="screening-layout"><nav class="screening-nav" aria-label="Screening chapters" hidden><ol class="screening-steps"><li><button type="button" class="screening-step" data-step="pick" aria-controls="screening-pick">Start with your own file.</button><p>Choose a video from your computer.</p></li><li><button type="button" class="screening-step" data-step="invite" aria-controls="screening-invite">While the movie plays</button><p>Explore chat, playback, and room tools.</p></li></ol></nav><div class="screening-scenes"><article class="screening-scene" id="screening-pick" data-scene="pick" aria-labelledby="screening-pick-title"><div class="screening-copy"><h2 id="screening-pick-title">Start with your own file.</h2><p>Choose a video from your computer.</p></div><div class="screening-mobile-walkthrough">
-  <div class="screening-mobile-track" id="screening-mobile-track" role="region" aria-label="Movie night setup" tabindex="0">
-    <figure><img src="/assets/screening/setup/home.png" width="1440" height="810" alt="Zuvi’s video picker" loading="eager">
-      <figcaption><strong>Open your video</strong><p>Drop a video file into Zuvi on your computer.</p></figcaption></figure>
-    <figure><img src="/assets/screening/setup/ready.png" width="1440" height="810" alt="The Copy invite link button beside the movie preview" loading="lazy">
-      <figcaption><strong>Send the room link</strong><p>Copy the invite and send it to your friends.</p></figcaption></figure>
-    <figure><img src="/assets/screening/setup/joining.png?v=guest-join" width="1440" height="810" alt="The guest invite with the Join screening button" loading="lazy">
-      <figcaption><strong>Watch together</strong><p>Friends open the link in their browser. Zuvi keeps everyone in sync.</p></figcaption></figure>
-  </div>
-  <div class="screening-mobile-steps" role="group" aria-label="Choose a walkthrough step">
-    <button type="button" disabled aria-controls="screening-mobile-track" aria-current="step">Open video</button>
-    <button type="button" disabled aria-controls="screening-mobile-track">Send link</button>
-    <button type="button" disabled aria-controls="screening-mobile-track">Join room</button>
-  </div>
+<div id="recovery" role="main">
+ <div role="navigation" aria-label="Main"><a href="/">Zuvi</a><a href="/features/">Features</a><a href="/compare/">Compare</a><a href="/download/">Download</a></div>
+ <h1 id="main-content">One movie. Two seats.</h1>
+ <h2 id="screening-questions">Already have an invitation?</h2>
+ <p>Open the current invitation from your host in a compatible browser. Your name is optional. Choose <strong>Join screening</strong>. With a public invite, you don’t need the Zuvi app, a Zuvi account or a copy of the movie.</p>
+ <p>If you don’t have a link, ask your host for the current invitation.</p>
+ <h2 id="host-a-watch-party">Hosting a screening</h2>
+ <a id="screening-signoff" href="/download/">Download Zuvi for desktop</a>
+ <ol>
+  <li id="screening-pick">In Zuvi, drop in a compatible movie you have permission to share, or choose <strong>Browse files</strong>.</li>
+  <li>Review your movie. You can keep <strong>Standard</strong> and choose <strong>Prepare screening</strong>. Already prepared? Choose <strong>Open screening</strong>.</li>
+  <li>Keep your computer awake during preparation. When it’s <strong>Ready to watch</strong>, choose <strong>Open player</strong>. Your invitation may still be connecting.</li>
+  <li>For a remote guest, wait for <strong>Invite ready</strong>. Choose <strong>Copy invite link</strong> and send it privately in your own message.</li>
+ </ol>
+ <p>Keep Zuvi running and your computer awake and online. Your upload connection needs to carry the streams your guests watch. Share only the current guest link with people you trust. Keep your host link private.</p>
+ <a href="/help/hosting/">Hosting help</a>
+ <p id="screening-invite"><a href="/help/player/">Playback controls and chat during a screening</a></p>
 </div>
-<div class="screening-desktop-setup">
-  <div class="screening-setup-sidebar">
-  <fieldset class="screening-setup-steps" aria-label="Movie night setup">
-    <label>
-      <input type="radio" name="screening-setup" value="home" checked>
-      <span><strong>Open your video</strong><span>Drop a file into Zuvi or pick one with Browse files.</span></span>
-    </label>
-    <label>
-      <input type="radio" name="screening-setup" value="ready">
-      <span><strong>Send the room link</strong><span>Click Copy invite link and send it to your friends.</span></span>
-    </label>
-    <label>
-      <input type="radio" name="screening-setup" value="joining">
-      <span><strong>Watch together</strong><span>Your friends open the link in their browser and click Join screening. Zuvi keeps everyone in sync.</span></span>
-    </label>
-  </fieldset>
-  </div>
-  <figure class="screening-setup-preview" data-preview-step="home">
-    <figcaption><span>Host view</span><span>Choose a video</span><div class="screening-setup-dots" role="group" aria-label="Walkthrough screenshots">
-      <button type="button" aria-label="Step 1 of 3: Open your video" aria-current="step"></button>
-      <button type="button" aria-label="Step 2 of 3: Send the room link"></button>
-      <button type="button" aria-label="Step 3 of 3: Watch together"></button>
-    </div></figcaption>
-    <div class="screening-setup-frame">
-      <img src="/assets/screening/setup/home.png" width="1440" height="810" loading="lazy" alt="Zuvi home screen with the drop zone for a video file">
-    </div>
-  </figure>
-</div><div class="screening-mat"><figure class="invite-captures"><div class="invite-stack" role="group" aria-label="The House at Blackwater setup"><button class="invite-capture" type="button" data-position="front" aria-pressed="true" aria-label="App home"><img src="/assets/screening/setup/home.png" width="1440" height="810" loading="lazy" alt=""></button><button class="invite-capture" type="button" data-position="left" aria-pressed="false" aria-label="Ready to watch"><img src="/assets/screening/setup/ready.png" width="1440" height="810" loading="lazy" alt=""></button><button class="invite-capture" type="button" data-position="right" aria-pressed="false" aria-label="Join screening"><img src="/assets/screening/setup/joining.png?v=guest-join" width="1440" height="810" loading="lazy" alt=""></button></div><figcaption aria-live="polite">App home</figcaption></figure></div></article>
-<section class="hosting-guide" id="host-a-watch-party" aria-labelledby="hosting-guide-title">
-  <h2 id="hosting-guide-title">How to host a watch party with a local video file</h2>
-  <p>You’ll need a video file on your computer and the Zuvi desktop app for <a href="/download/windows/">Windows</a>, <a href="/download/mac/">macOS</a>, or <a href="/download/linux/">Linux</a>. Friends can watch in a desktop or mobile browser with the room link, with no Zuvi account or extension required.</p>
-  <ol>
-    <li>
-      <h3>Open the video on the host computer</h3>
-      <p>Drop the file into Zuvi or select <strong>Browse files</strong>. If you see <strong>Prepare screening</strong>, Zuvi needs to prepare a copy at the selected quality. If it shows <strong>Open screening</strong>, a copy is already ready. <a href="/help/#ready-vs-preparing">See how preparation works</a>.</p>
-    </li>
-    <li>
-      <h3>Send the invite and have a friend join</h3>
-      <p>When <strong>Copy invite link</strong> is available, send the link to your friends. They open it and choose <strong>Join screening</strong>. If the link opens inside a messaging app and playback or voice fails, try opening the same link in a regular browser. <a href="/help/#invite-in-app-browser">Get help with in-app browsers</a>.</p>
-    </li>
-    <li>
-      <h3>Keep the host online while everyone watches</h3>
-      <p>Leave Zuvi running and keep the host computer awake. Each viewer can choose from the available audio tracks and subtitles. If everyone buffers, check the host’s upload and pause large uploads. If it’s only one viewer, they can try a lower quality in their player when available. <a href="/help/#buffering">Troubleshoot buffering</a>.</p>
-    </li>
-  </ol>
-</section>
-<section class="screening-questions" id="screening-questions" aria-labelledby="screening-questions-title">
-  <h2 id="screening-questions-title">How does <em>the room work?</em></h2>
-  <div class="screening-question-spread">
-    <details open>
-      <summary>
-        <img class="screening-question-cutaway" src="/assets/screening/setup/ready.png" width="1440" height="810" loading="lazy" alt="Zuvi’s host view with the room invite ready to copy">
-        <h3>How do friends join a Zuvi watch party?</h3>
-      </summary>
-      <p>Only the host needs to <a href="/download/">install Zuvi</a> on Windows, macOS, or Linux. Open a video file and send the room link. Friends choose Join screening in their browser. Guests need no Zuvi account or browser extension.</p>
-    </details>
-    <details open>
-      <summary>
-        <img class="screening-question-cutaway" src="/assets/screening/features/audio.webp" width="1440" height="810" loading="lazy" alt="The audio track menu in the Zuvi player">
-        <h3>Can we pick our own audio?</h3>
-      </summary>
-      <p>If the file has multiple tracks, you can watch the dub while a friend sticks with the original. You each pick your own subtitles and stay in sync.</p>
-    </details>
-    <details open>
-      <summary>
-        <img class="screening-question-cutaway" src="/assets/screening/features/voice.webp" width="1440" height="810" loading="lazy" alt="The people and voice controls in a Zuvi room">
-        <h3>Can we talk during the movie?</h3>
-      </summary>
-      <p>Voice and chat sit beside the movie, so you can share a theory, send a photo, or drop a GIF while you watch.</p>
-    </details>
-  </div>
-  <div class="screening-question-notes">
-    <details open>
-      <summary><h3>Does it pause for everyone?</h3></summary>
-      <p>Yes. Play, pause, and rewind are shared by default. Everyone picks up from the same spot.</p>
-    </details>
-    <details open>
-      <summary><h3>What keeps the room open?</h3></summary>
-      <p>Keep the host computer awake and online with Zuvi running. Its upload speed affects how many friends can watch smoothly.</p>
-    </details>
-  </div>
-</section>
-<script>
-  (() => {
-    const mobile = matchMedia('(max-width: 600px)');
-    const questions = document.querySelectorAll('#screening-questions details');
-    function updateQuestions() {
-      questions.forEach(question => {
-        question.open = !mobile.matches;
-        question.querySelector('summary').tabIndex = mobile.matches ? 0 : -1;
-      });
-    }
-    updateQuestions();
-    mobile.addEventListener('change', updateQuestions);
-  })();
-</script>
-<article class="screening-scene" id="screening-invite" data-scene="invite" aria-labelledby="screening-invite-title"><div class="screening-copy"><h2 id="screening-invite-title">While the movie plays</h2><p>Explore chat, playback, and room tools.</p></div><nav class="screening-book-nav" aria-label="Photobook spreads">
-  <div class="screening-book-chapters">
-    <button type="button" disabled data-book-page="0" aria-controls="screening-book-spread" aria-pressed="true">Chat &amp; voice</button>
-    <button type="button" disabled data-book-page="1" aria-controls="screening-book-spread" aria-pressed="false">Playback</button>
-    <button type="button" disabled data-book-page="2" aria-controls="screening-book-spread" aria-pressed="false">Room tools</button>
-  </div>
-  <div class="screening-book-arrows">
-    <button type="button" disabled data-book-turn="-1" aria-label="Previous spread">&#8592;</button>
-    <button type="button" disabled data-book-turn="1" aria-label="Next spread">&#8594;</button>
-  </div>
-</nav><div class="screening-mat"><div class="feature-cluster" id="screening-book-spread" role="group" aria-label="Explore Zuvi player features"><button class="feature-tile" type="button" data-feature="voice" data-book-position="wide" data-description="See who’s speaking and talk while you watch." aria-haspopup="dialog"><span class="feature-tile-visual"><img src="/assets/screening/features/voice.webp" alt="" width="1440" height="810" loading="lazy"><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="837 1 834 468" preserveAspectRatio="xMidYMax slice"><image href="/assets/screening/cover-art/chat-and-voice-written.webp" width="1672" height="941"/><image href="/assets/room-preview/avatars/mika.webp" x="1058" y="358" width="49" height="49" style="clip-path:circle(50%)"/><image href="/assets/room-preview/avatars/dev.webp" x="1119" y="358" width="49" height="49" style="clip-path:circle(50%)"/><image href="/assets/room-preview/avatars/sasha.webp" x="1180" y="358" width="49" height="49" style="clip-path:circle(50%)"/></svg></span><span class="feature-tile-label">Voice</span></button><button class="feature-tile" type="button" data-feature="chat" data-book-position="lead" data-description="Share messages, photos, and GIFs while the movie plays." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="440 104 295 154" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 1 834 468" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/chat-and-voice-written.webp" width="1672" height="941"/></svg></span><span class="feature-tile-label">Room chat</span></button><button class="feature-tile" type="button" data-feature="audio" data-description="Choose your own language when the video includes multiple tracks." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="763 113 257 145" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 1 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/playback-written.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Audio tracks</span></button><button class="feature-tile" type="button" data-feature="captions" data-description="Choose a subtitle track and move it to a spot that works for you." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="1046 94 264 165" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="769 1 766 510" preserveAspectRatio="xMidYMax slice"><image href="/assets/screening/cover-art/playback-written.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Captions</span></button><button class="feature-tile" type="button" data-feature="next" data-description="Line up another film and keep the same invite, chat, and voice call." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="312 332 221 148" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 513 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/room-tools.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Play Next</span></button><button class="feature-tile" type="button" data-feature="color" data-description="Sample a color from the film and make it your player accent." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="316 538 218 164" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="769 37 766 474" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/room-tools.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Pick from frame</span></button><button class="feature-tile" type="button" data-feature="gif" data-book-position="left" data-description="Find a reaction GIF from the room chat composer." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="1269 312 227 119" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 471 834 468" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/chat-and-voice-written.webp" width="1672" height="941"/></svg></span><span class="feature-tile-label">GIF search</span></button><button class="feature-tile" type="button" data-feature="photo" data-description="Send a photo directly in room chat." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="1269 479 227 111" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 1 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/room-tools.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Share a photo</span></button><button class="feature-tile" type="button" data-feature="reaction" data-book-position="right" data-description="React to a message in the middle of the screening." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="1270 641 225 104" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="837 471 834 468" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/chat-and-voice-written.webp" width="1672" height="941"/></svg></span><span class="feature-tile-label">Reactions</span></button><button class="feature-tile" type="button" data-feature="lock" data-description="Lock the playback controls while a video is on screen." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="418 802 281 135" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="769 513 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/room-tools.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Lock controls</span></button><button class="feature-tile" type="button" data-feature="playback" data-description="Adjust picture zoom and manage automatic picture-in-picture." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="732 802 308 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="1 513 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/playback-written.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Playback options</span></button><button class="feature-tile" type="button" data-feature="pip" data-description="Open the video in a floating window from the More menu." aria-haspopup="dialog"><span class="feature-tile-visual"><svg viewBox="1070 802 291 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="/assets/screening/feature-covers.webp" width="1536" height="1024"></image></svg><svg class="screening-book-cover" aria-hidden="true" focusable="false" viewBox="769 513 766 510" preserveAspectRatio="xMidYMid slice"><image href="/assets/screening/cover-art/playback-written.webp" width="1536" height="1024"/></svg></span><span class="feature-tile-label">Picture-in-picture</span></button></div></div></article></div></div>
-<div class="screening-signoff" id="screening-signoff">
-  <a class="pill" href="/download/">Get Zuvi</a>
-</div>
-</div><dialog class="feature-detail" aria-labelledby="feature-detail-title"><div class="feature-detail-inner"><div class="feature-detail-header"><h3 id="feature-detail-title"></h3><form method="dialog"><button type="submit" autofocus>Close</button></form></div><div class="feature-detail-content"><img width="1440" height="810" alt=""><p></p></div></div></dialog></section><script type="module">var e=document.querySelector(`[data-screening-walkthrough]`);if(e){let t=e.querySelector(`.screening-steps`),n=t.closest(`nav`),r=Array.from(t.children,e=>{let t=e.querySelector(`button`),n=document.getElementById(t.getAttribute(`aria-controls`));return{row:e,title:t,scene:n,mat:n.querySelector(`.screening-mat`)}}),i=matchMedia(`(min-width:900px) and (min-height:510px)`),a=matchMedia(`(prefers-reduced-motion: reduce)`),o=e.querySelector(`#screening-title`),s=e=>Math.max(0,Math.min(1,e)),c=!1,l=0;function u(){if(l=0,!i.matches||n.hidden)return;let e=r.findIndex(({title:e})=>e.hasAttribute(`aria-current`));if(e===-1)return;let u=r.map(({scene:e})=>e.getBoundingClientRect().top),d=window.innerHeight*.18,f=0,p=0;for(;f<u.length-1&&u[f+1]<=d;)f++;f<u.length-1&&(p=s((d-u[f])/(u[f+1]-u[f]))),a.matches&&(f=e,p=0);let m=Math.min(f+1,r.length-1),h=({mat:e})=>e.getBoundingClientRect().top+e.offsetHeight*.43,g=h(r[f]),_=h(r[m]),v=parseFloat(getComputedStyle(r[e].title).lineHeight),y=g+(_-g)*p-n.getBoundingClientRect().top-v*.43,b=s((p-.12)/.73),x=f+b*b*(3-2*b);u[0]<window.innerHeight*.35&&(c=!0),t.toggleAttribute(`data-collapsed`,c&&o.getBoundingClientRect().top>window.innerHeight*.43),t.style.setProperty(`--chapter-track`,y+`px`),n.setAttribute(`data-rail-ready`,``);let S=Math.min(122,n.clientWidth*.39),C=v+(n.clientWidth<275?102:82);r.forEach(({row:t},n)=>{let r=n-x,i=Math.abs(r),a=r<0?s(1+r*2.4):1-Math.min(.28,r*.14);t.hidden=a===0,t.inert=n<e&&r<0,t.style.setProperty(`--dial-x`,S*(1-Math.cos(i*.86))+`px`),t.style.setProperty(`--dial-y`,r*C+Math.max(0,r-1)*12-i*i*2+`px`),t.style.setProperty(`--dial-z`,-205*i+`px`),t.style.zIndex=Math.round(100-30*i),t.style.setProperty(`--dial-angle`,Math.min(5,i*2.5)*(r<0?-1:1)+`deg`),t.style.setProperty(`--dial-opacity`,a),t.style.setProperty(`--dial-focus`,s(1-i/.08))})}function d(){l||=requestAnimationFrame(u)}new MutationObserver(d).observe(t,{subtree:!0,attributes:!0,attributeFilter:[`aria-current`]});let f=new ResizeObserver(d);for(let n of[...t.children,...e.querySelectorAll(`.screening-mat`)])f.observe(n);window.addEventListener(`scroll`,d,{passive:!0}),window.addEventListener(`resize`,d),a.addEventListener(`change`,d),d();for(let t of e.querySelectorAll(`.invite-stack`)){let e=t.nextElementSibling;t.addEventListener(`click`,n=>{let r=n.target.closest(`.invite-capture`);if(!r||r.dataset.position===`front`)return;let i=t.querySelector(`[data-position="front"]`);i.dataset.position=r.dataset.position,r.dataset.position=`front`,i.setAttribute(`aria-pressed`,`false`),r.setAttribute(`aria-pressed`,`true`),e.textContent=r.getAttribute(`aria-label`)})}let p=e.querySelector(`.feature-cluster`),m=e.querySelector(`.feature-detail`),h=m.querySelector(`img`);p.addEventListener(`click`,e=>{let t=e.target.closest(`.feature-tile`);if(!t)return;let n=t.querySelector(`.feature-tile-label`).textContent;m.querySelector(`h3`).textContent=n,m.querySelector(`p`).textContent=t.dataset.description,h.alt=n+` in Zuvi`,h.src=`/assets/screening/features/`+t.dataset.feature+`.webp`,m.showModal()}),m.addEventListener(`click`,e=>{e.target===m&&m.close()});let g=matchMedia(`(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`),_=e.querySelector(`.invite-stack`);_.addEventListener(`pointermove`,e=>{if(!g.matches||e.pointerType!==`mouse`)return;let t=_.getBoundingClientRect(),n=s((e.clientX-t.left)/t.width),r=s((e.clientY-t.top)/t.height);_.style.setProperty(`--capture-lift`,`-4px`),_.style.setProperty(`--capture-pitch`,(.5-r)*5+`deg`),_.style.setProperty(`--capture-yaw`,(n-.5)*7+`deg`)},{passive:!0}),_.addEventListener(`pointerleave`,()=>{for(let e of[`--capture-lift`,`--capture-pitch`,`--capture-yaw`])_.style.removeProperty(e)})}</script><script type="module" src="/assets/zuvi-feature-book.js?v=touch"></script><script type="module">
-  const root = document.documentElement;
-  const setup = document.querySelector('.screening-desktop-setup');
-  const chapter = setup.closest('.screening-scene');
-  const stepList = setup.querySelector('.screening-setup-steps');
-  const steps = Array.from(stepList.querySelectorAll('input'));
-  const figure = setup.querySelector('.screening-setup-preview');
-  const dots = Array.from(figure.querySelectorAll('.screening-setup-dots button'));
-  const stepStarts = [0, .28, .59, 1];
-  const preview = figure.querySelector('.screening-setup-frame > img');
-  const [perspective, screenName] = figure.querySelector('figcaption').children;
-  const desktop = matchMedia('(width > 600px)');
-  const scrollWalkthrough = matchMedia('(width > 600px) and (min-height: 650px)');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const saved = root.dataset.screeningReload ? JSON.parse(root.dataset.screeningReload) : null;
-  const screens = {
-    home: ['Host view', 'Choose a video', 'Zuvi home screen with the drop zone for a video file'],
-    ready: ['Host view', 'Copy invite link', 'The Copy invite link button beside the movie preview'],
-    joining: ['Guest view', 'Join screening', 'The browser invite with the Join screening button']
-  };
-
-  const images = new Map();
-  const setupImage = step => '/assets/screening/setup/' + step + '.png' + (step === 'joining' ? '?v=guest-join' : '');
-  let request = 0;
-  let outgoingFrame;
-  let captionEntrance;
-  let scrollStep = 0;
-  let frame = 0;
-  let restoring = Boolean(saved);
-
-  function loadImage(file) {
-    if (!images.has(file)) {
-      const image = new Image();
-      image.src = file;
-      images.set(file, image.decode().catch(error => {
-        images.delete(file);
-        throw error;
-      }));
-    }
-    return images.get(file);
-  }
-
-  async function showScreen(step) {
-    const currentRequest = ++request;
-    const file = setupImage(step);
-    if (figure.dataset.previewStep === step && preview.getAttribute('src') === file) return;
-    try { await loadImage(file); } catch { return; }
-    if (currentRequest !== request) return;
-
-    [perspective.textContent, screenName.textContent, preview.alt] = screens[step];
-    figure.dataset.previewStep = step;
-    dots.find(dot => dot.hasAttribute('aria-current'))?.removeAttribute('aria-current');
-    dots[steps.findIndex(input => input.value === step)].setAttribute('aria-current', 'step');
-    outgoingFrame?.remove();
-    captionEntrance?.cancel();
-    if (!reducedMotion.matches && desktop.matches && !restoring && preview.complete && preview.naturalWidth) {
-      const previous = preview.cloneNode(false);
-      previous.alt = '';
-      previous.setAttribute('aria-hidden', 'true');
-      previous.className = 'screening-outgoing-frame';
-      preview.after(previous);
-      outgoingFrame = previous;
-      const dissolve = previous.animate([{opacity: 1}, {opacity: 0}], {duration: 330, easing: 'ease-out'});
-      dissolve.onfinish = () => {
-        previous.remove();
-        if (outgoingFrame === previous) outgoingFrame = undefined;
-      };
-      const caption = steps.find(input => input.value === step).nextElementSibling;
-      captionEntrance = caption.animate(
-        [{opacity: .78, translate: '0 7px'}, {opacity: 1, translate: '0 0'}],
-        {duration: 330, easing: 'cubic-bezier(.2, .72, .24, 1)'}
-      );
-    }
-    preview.src = file;
-  }
-
-  function showSetupStep() {
-    const index = steps.findIndex(input => input.checked);
-    return showScreen(steps[index].value);
-  }
-
-  function walkthroughBounds() {
-    return {
-      offset: chapter.getBoundingClientRect().top - parseFloat(getComputedStyle(setup).top),
-      runway: parseFloat(getComputedStyle(chapter, '::after').height)
-    };
-  }
-
-  function stepAtScroll() {
-    if (!scrollWalkthrough.matches) return 0;
-    const {offset, runway} = walkthroughBounds();
-    if (!(runway > 0)) return 0;
-    return stepForProgress(-offset / runway);
-  }
-
-  function stepForProgress(progress) {
-    return progress >= stepStarts[2] ? 2 : progress >= stepStarts[1] ? 1 : 0;
-  }
-
-  function goToStep(index) {
-    if (!scrollWalkthrough.matches) {
-      steps[index].checked = true;
-      showSetupStep();
-      return;
-    }
-    const {offset, runway} = walkthroughBounds();
-    const progress = (stepStarts[index] + stepStarts[index + 1]) / 2;
-    scrollBy({top: offset + runway * progress, behavior: reducedMotion.matches ? 'instant' : 'smooth'});
-  }
-
-  function readScroll() {
-    frame = 0;
-    if (restoring || !scrollWalkthrough.matches) return;
-    const {offset, runway} = walkthroughBounds();
-    if (!(runway > 0)) return;
-    const progress = -offset / runway;
-    if (!reducedMotion.matches) {
-      const settle = Math.min(1, Math.max(0, (progress + .04) / stepStarts[1]));
-      setup.style.setProperty('--screening-stage-lift', -14 * settle + 'px');
-    }
-    const index = stepForProgress(progress);
-    if (index === scrollStep) return;
-    scrollStep = index;
-    steps[index].checked = true;
-    showSetupStep();
-  }
-
-  function scheduleScrollRead() {
-    if (scrollWalkthrough.matches && !restoring && !frame) frame = requestAnimationFrame(readScroll);
-  }
-
-  new ResizeObserver(scheduleScrollRead).observe(setup);
-  stepList.addEventListener('change', showSetupStep);
-  dots.forEach((dot, index) => dot.addEventListener('click', () => goToStep(index)));
-  window.addEventListener('scroll', scheduleScrollRead, {passive: true});
-  window.addEventListener('resize', scheduleScrollRead);
-  scrollWalkthrough.addEventListener('change', scheduleScrollRead);
-
-  window.addEventListener('pagehide', () => {
-    try {
-      if (desktop.matches && (scrollY > 0 || figure.dataset.previewStep !== 'home')) {
-        sessionStorage.setItem('zuvi-screening-position', JSON.stringify({
-          top: chapter.getBoundingClientRect().top,
-          step: figure.dataset.previewStep
-        }));
-      } else {
-        sessionStorage.removeItem('zuvi-screening-position');
-      }
-    } catch {}
-  });
-
-  async function restoreScreen() {
-    if (!saved) return;
-    const step = saved.step === 'room' ? 'joining' : saved.step;
-    const selected = steps.find(input => input.value === step) || steps[0];
-    selected.checked = true;
-    await showSetupStep();
-    await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 160))]);
-    scrollTo({top: scrollY + chapter.getBoundingClientRect().top - saved.top, behavior:'instant'});
-    scrollStep = stepAtScroll();
-    restoring = false;
-    root.removeAttribute('data-screening-reload');
-  }
-
-  function prepareScrollReveals() {
-    if (!desktop.matches || reducedMotion.matches || !('IntersectionObserver' in window)) return;
-
-    const cutaways = Array.from(document.querySelectorAll('.screening-question-cutaway'));
-    const thresholds = [.08, .27, .46];
-    const revealAt = new Map(cutaways.map((image, index) => [image, thresholds[index]]));
-    for (const target of document.querySelectorAll(
-      '.screening-question-notes, #screening-invite .screening-copy, #screening-invite .feature-cluster, .screening-signoff'
-    )) {
-      revealAt.set(target, thresholds[0]);
-    }
-
-    const observer = new IntersectionObserver(entries => {
-      for (const {target, intersectionRatio, boundingClientRect} of entries) {
-        if (intersectionRatio < revealAt.get(target) && boundingClientRect.bottom > 0) continue;
-        target.dataset.screeningReveal = 'shown';
-        observer.unobserve(target);
-      }
-    }, {threshold: thresholds});
-
-    for (const target of revealAt.keys()) {
-      if (target.getBoundingClientRect().top < innerHeight) continue;
-      target.dataset.screeningReveal = 'waiting';
-      observer.observe(target);
-    }
-  }
-
-  const restoration = restoreScreen();
-  window.addEventListener('pageshow', async event => {
-    await restoration;
-    if (!event.persisted) {
-      prepareScrollReveals();
-    }
-    if (saved) history.scrollRestoration = 'auto';
-    if (scrollWalkthrough.matches) {
-      for (const file of [setupImage('ready'), setupImage('joining')]) {
-        loadImage(file).catch(() => {});
-      }
-    }
-    scheduleScrollRead();
-  });
-</script></main>
-</div></body></html>
+</body></html>

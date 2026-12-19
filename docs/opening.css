@@ -1,0 +1,135 @@
+#main .intro {
+  display: grid;
+  grid-template-columns: 62% 34%;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: clamp(24px, 2.5vw, 44px) clamp(32px, 3.3vw, 56px);
+  --ease: cubic-bezier(.2,.72,.18,1);
+}
+#main .intro h1 {
+  font-size: min(7.65vw, 132px);
+  line-height: 1.02;
+}
+.intro h1 > * {
+  display: block;
+  white-space: nowrap;
+}
+#main .hero-copy p {
+  font-size: clamp(18px, 1.46vw, 24px);
+  line-height: 1.38;
+  margin: 0 0 22px;
+  max-width: 39ch;
+}
+.hero-copy .btn span { margin-left: 16px; font: 18px Arial }
+.hero-copy small {
+  display: block;
+  color: #57555b;
+  margin-top: 12px;
+  font: 14px/1.4 Arial;
+}
+@media (max-width: 850px) {
+  #main .intro { display: block; padding-block: 20px 28px }
+  #main .intro h1 { font-size: min(12.1vw, 86px) }
+  #main .hero-copy p { font-size: 17px; margin: 20px 0 18px; max-width: 48ch }
+  .hero-copy small { font-size: 13px; margin-top: 10px }
+  .hero-copy .btn { padding: 12px 18px }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #experience #players:not(.dual) .views { height: 100% }
+  #experience #players { height: clamp(360px, max(106vw, 100svh - 400px), 560px) }
+}
+@keyframes line-in {
+  from { clip-path: inset(0 0 104%); transform: translateY(.36em) }
+  to { clip-path: inset(-12%); transform: none }
+}
+@keyframes settle {
+  from { opacity: 0; transform: translateY(16px) }
+  to { opacity: 1; transform: none }
+}
+@keyframes open-frame {
+  from { clip-path: inset(var(--aperture, 6% 50%)) }
+  to { clip-path: inset(0) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro h1 > * { animation: line-in 650ms var(--ease) backwards }
+  .intro h1 em { animation-delay: 150ms }
+  .hero-copy { animation: settle 550ms 350ms var(--ease) backwards }
+  #experience #players { animation: open-frame 650ms 250ms cubic-bezier(.56,0,.16,1) backwards }
+  @media (max-width: 700px) {
+    #players { --aperture: 38% 5% 62% }
+    .intro h1 em { animation-delay: 110ms }
+    .intro .hero-copy { animation-delay: 260ms }
+  }
+}
+#players {
+  --edge: clamp(10px, 1.5vw, 24px);
+  --surface: rgba(18,18,23,.66);
+}
+#players #play, #players .deck {
+  position: absolute;
+  bottom: var(--edge);
+  background: var(--surface);
+  border: 1px solid #ffffff47;
+  backdrop-filter: blur(18px) saturate(130%);
+  color: white;
+  border-radius: 24px;
+}
+#players #play {
+  left: var(--edge);
+  min-height: 44px;
+  z-index: 2;
+}
+#players #play:hover { background: #17171cde }
+#players .deck {
+  left: calc(var(--edge) + 52px);
+  transform: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(630px, 100% - 52px - 2 * var(--edge));
+  padding: 0 8px 0 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s;
+}
+#players .keys { gap: 0 }
+#players .readout b { display: none }
+#players .readout small:empty { display: none }
+#players .readout small { min-width: 75px }
+#players .deck #seek { min-width: 0; height: 44px }
+#players #options { left: var(--edge); right: auto; bottom: 82px; background: #15151bea }
+#experience #players.rest .deck { opacity: 0 }
+#experience #players:not(.rest) .deck,
+#experience #players:has(:focus-visible, #options:not([hidden]), small:not(:empty)) .deck {
+  opacity: 1;
+  pointer-events: auto;
+}
+#players:not(.dual) .screen .subtitle6:not(:empty) { bottom: 84px }
+#players:is(:fullscreen,.theater) :is(.deck,#play) { bottom: max(var(--edge),env(safe-area-inset-bottom)) }
+@media (max-width: 700px) and (orientation: portrait) {
+  #players .deck {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(96%, 410px);
+    padding: 0 8px 5px;
+    border-radius: 18px;
+  }
+  #players .keys { grid-column: 1 / -1; padding-left: 48px }
+  #players #play { left: max(calc(2% + 8px), 50% - 197px); bottom: 16px }
+  #players #options { bottom: 112px; left: 2% }
+  #players:not(.dual) .screen .subtitle6:not(:empty) { bottom: 114px }
+  #players.dual .views { height: calc(100% - 106px) }
+  #players.dual .screen .subtitle6:not(:empty) { bottom: 5px }
+  #players:is(:fullscreen,.theater) #play { bottom: calc(max(var(--edge),env(safe-area-inset-bottom)) + 6px) }
+}
+#main .hero-copy:focus-within { opacity: 1 !important; transform: none !important }
+@media (min-width: 851px) {
+  #experience #players { height: clamp(360px, min(35vw, 100svh - 22vw - 84px), 700px) }
+}
+
+/* Let the two lines reflow inside their own column at enlarged text sizes. */
+#main .intro h1{min-width:0}
+#main .intro h1 > *{white-space:normal;overflow-wrap:anywhere}

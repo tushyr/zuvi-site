@@ -11,7 +11,7 @@ const localFile = url => url.pathname.slice(1) + (url.pathname.endsWith('/') ? '
 for (const url of paths) {
   assert.equal(url.origin, origin);
   const html = await readFile(new URL(localFile(url), root), 'utf8');
-  assert(html.includes('rel="canonical" href="' + url.href + '"'), 'Wrong canonical for ' + url.pathname);
+  assert([...html.matchAll(/<link\b[^>]*>/gi)].some(([link]) => link.includes('rel="canonical"') && link.includes('href="' + url.href + '"')), 'Wrong canonical for ' + url.pathname);
   for (const [, ref] of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const target = new URL(ref, url);
     if (target.origin === origin) await access(new URL(localFile(target), root));

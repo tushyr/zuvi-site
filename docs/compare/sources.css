@@ -1,0 +1,15 @@
+#references{display:block;min-height:44px;margin-left:auto;font:500 15px "Segoe UI",Arial}
+#references,#bibliography button,#bibliography a{color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;border:0;background:none}
+#bibliography{position:fixed;inset:0;margin:auto;width:min(94vw,600px);padding:0;max-height:90dvh;overflow:hidden;background:#faf8f2;color:#221c25;border:0;border-radius:4px;font:16px/1.5 "Segoe UI",Arial;overflow-wrap:anywhere}
+#bibliography[open]{display:flex;flex-direction:column}
+#bibliography::backdrop{background:#151224a8}
+#bibliography div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 6%;border-bottom:1px solid #ddd7cb;flex:none}
+#bibliography button{min-width:48px;min-height:44px;font:inherit}
+#bibliography h2,#bibliography h3{margin:0;font:500 25px/1.15 Poster,Georgia;letter-spacing:-.02em}
+#bibliography article{padding:12px 6% 28px;overflow:auto;overscroll-behavior:contain;scroll-padding:14px}
+#bibliography p{font:inherit;margin:0}
+#bibliography h3{margin:24px 0 0;font-size:30px}
+#bibliography strong{display:block;margin:12px 0 4px;font:600 14px/1.4 "Segoe UI",Arial;color:#66438d}
+#bibliography a{display:block;padding:12px 0;min-height:48px;line-height:1.45;border-bottom:1px solid #ddd7cb}
+#bibliography :focus-visible,#references:focus-visible{outline:2px solid #623997;outline-offset:2px}
+#bibliography article:focus-visible{outline-offset:-3px}

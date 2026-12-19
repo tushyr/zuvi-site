@@ -1,0 +1,88 @@
+@font-face{font-family:Instrument;src:url(/cinema/InstrumentSans.ttf);font-display:swap}
+#opening{display:grid;grid-template-columns:39% 61%;align-items:center;padding:clamp(32px,4vw,70px) 0 0;font-family:Arial,sans-serif}
+.pitch{padding-bottom:2vw}
+.pitch h1{font-size:min(6.7vw,107px);letter-spacing:-.075em;line-height:.98}
+.pitch em{display:inline-block;animation:titleIn .78s cubic-bezier(.2,.8,.2,1) both}
+.pitch p{font-size:clamp(18px,1.53vw,25px);line-height:1.4;letter-spacing:-.024em;max-width:29ch;width:89%;margin:26px 0 19px}
+.pitch a{display:inline-flex;gap:15px;align-items:center;min-height:46px;color:var(--plum);font-size:17px}
+.pitch a span{transition:transform .2s}
+.pitch a:hover span{transform:translateY(4px)}
+.pairing{position:relative;aspect-ratio:1.41;isolation:isolate}
+.theatre{--surface:#18161bdb;--ink:#f8effb;--accent:#dec6ee;--edge:#e4cdea35;--inverse:#18161b;position:absolute;container-type:inline-size;aspect-ratio:2.04;border-radius:14px;overflow:hidden;box-shadow:0 15px 30px -16px #21131c6b,0 2px 4px #20132317;background:#272326}
+.theatre img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.theatre:after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid #fff3;pointer-events:none}
+.rear{top:0;left:0;width:81%;animation:liftBack .85s cubic-bezier(.2,.8,.22,1) both}
+.front{right:0;bottom:0;width:73%;animation:unfold 1.04s cubic-bezier(.24,.74,.15,1) both}
+.rose{--surface:#efe7e5d9;--ink:#33262b;--accent:#943b60;--edge:#78546038;--inverse:white}
+.plate{position:absolute;bottom:4%;left:3%;right:3%;background:var(--surface);border:1px solid var(--edge);color:var(--ink);font:540 clamp(10px,1.98cqw,15px)/1 Instrument,Arial,sans-serif;font-variant-numeric:tabular-nums;padding:1.65% 2.3%;border-radius:2cqw;backdrop-filter:blur(18px) saturate(120%);box-shadow:0 3px 14px #180f241a;transition:background-color .28s,color .28s}
+.timebar,.keys{display:flex;align-items:center;gap:2cqw}
+.timebar i{height:3px;border-radius:4px;background:color-mix(in srgb,currentColor 23%,transparent);flex:1}
+.timebar i:before{display:block;content:'';height:100%;width:43%;border-radius:4px;background:var(--accent);animation:timeIn .68s .27s both cubic-bezier(.2,.7,.1,1);transform-origin:left}
+.keys{margin-top:1.35cqw;gap:2.35cqw}
+.keys b{flex:1}
+#opening svg{display:block;width:3.1cqw;aspect-ratio:1;stroke:currentColor;stroke-width:1.8;flex:none}
+.keys .playSmall{width:5.25cqw;padding:1.15cqw;background:var(--accent);color:var(--inverse);border-radius:50%}
+.keys .ccButton{color:var(--accent)}
+.words{position:absolute;bottom:32%;left:50%;transform:translateX(-50%);color:white;background:#131118cf;font:540 clamp(14px,3.42cqw,25px)/1.23 Instrument,Arial,sans-serif;padding:.17em .44em;border-radius:4px;white-space:nowrap;animation:captionIn .42s .52s both}
+.rear .words{left:31%;bottom:33%;color:#ffeeb0}
+.rear .plate{right:69%}
+.rear .keys :is(b,.pipButton,.dockChat,.dockVoice,.settingsBtn,span),.rear .timebar span{display:none!important}
+.rear .keys{justify-content:space-between;gap:0}
+.personal,.note{grid-column:2;display:flex;align-items:center;justify-content:flex-end}
+.personal{gap:24px;margin-top:20px;font-size:16px;letter-spacing:-.015em}
+.personal>span{color:#625f65;font-size:14px}
+.personal button{gap:8px;justify-content:center;border-bottom:1px solid #b6afb9;transition:color .18s,border-color .18s}
+.personal button:hover{color:var(--plum);border-color:currentColor}
+.personal button:after{content:'⇄';font-size:17px;color:var(--plum)}
+.personal button i{width:12px;height:12px;background:#943b60;border-radius:50%}
+.personal button.dark i{background:#483451}
+#opening .personal svg{width:18px}
+.note{font-size:13px;color:#635f65;margin-top:12px}
+#opening+#compare{padding-top:clamp(36px,4.3vw,80px)}
+#compare .intro h2{max-width:none;font-size:clamp(43px,4.65vw,76px)}
+@keyframes titleIn{from{clip-path:inset(0 0 98%);transform:translateY(9px)}to{clip-path:inset(-16%);transform:none}}
+@keyframes liftBack{from{transform:translate(8%,14%)}}
+@keyframes unfold{from{transform:translate(-14%,-18%);clip-path:inset(0 0 76% 0 round 14px)}to{transform:none;clip-path:inset(0 round 14px)}}
+@keyframes captionIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes timeIn{from{transform:scaleX(0)}}
+@media(max-width:1020px){
+ .pitch p{font-size:16px;margin:16px 0 7px}
+ .pitch{padding:0}
+ .personal{gap:16px;font-size:14px}
+ .theatre{border-radius:10px}
+}
+@media(max-width:760px){
+ #opening{display:block;padding:22px 0 0}
+ .pitch h1{font-size:clamp(48px,12.2vw,77px)}
+ .pitch p{width:100%;max-width:42ch;margin:16px 0 22px;font-size:16px}
+ .pitch a{display:none}
+ .pairing{aspect-ratio:1.03}
+ .rear{width:90%}.front{width:87%}
+ .theatre{aspect-ratio:1.89}
+ .rear .plate{right:3%}
+ .rear .keys :is(b,.pipButton,.dockChat,.dockVoice,.settingsBtn,span),.rear .timebar span{display:block!important}
+ .rear .keys{gap:2.35cqw}
+ .rear .words,.front .words{left:50%;bottom:32%}
+ .personal{margin-top:13px;gap:14px;justify-content:space-between}
+ .personal>span{font-size:13px}
+ .personal button{gap:5px;font-size:14px}
+ .note{justify-content:center;font-size:12px}
+ #compare .intro h2{font-size:clamp(30px,8.8vw,52px)}
+ #opening+#compare{padding-top:34px}
+ #compare .intro{padding-bottom:16px}
+}
+@media(max-width:370px){.personal{gap:10px}.personal>span{display:none}.personal{justify-content:center;gap:23px}.pairing{aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){#opening *,#opening *:before{animation:none!important;transition:none!important}}
+@media(min-width:761px){
+ .pairing{aspect-ratio:1.64}
+ .rear .plate{right:3%}
+ .rear .keys :is(b,.pipButton,.dockChat,.dockVoice,.settingsBtn,span),.rear .timebar span{display:block!important}
+ .rear .keys{gap:2.35cqw;justify-content:start}
+ .rear .words{bottom:42%;left:40%}
+ .pitch{padding-bottom:0}
+ .pitch h1{font-size:min(6.45vw,103px)}
+ .pitch p{width:91%;max-width:32ch}
+ #opening+#compare{padding-top:3vw}
+}
+#opening .keys .playSmall{fill:none;stroke-width:2;padding:1cqw}
+@media(min-width:761px) and (max-width:930px){.rear .words{bottom:44%}}

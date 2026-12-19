@@ -1,0 +1,49 @@
+body{margin:0}main{margin:0;width:100%}.wide{width:min(90%,1440px);margin:auto}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}.skip{position:absolute;top:-90px}.skip:focus{top:0;background:white}nav,.intro,figcaption,footer{display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav{height:82px;font:16px Arial;gap:4vw}.brand{margin-right:auto;font:bold 26px Arial;letter-spacing:-1.6px;display:flex;align-items:center;gap:6px}.brand img{width:29px;height:29px}nav [aria-current]{color:var(--plum)}
+h1,h2,p,figure{margin:0}
+h1,h2{font:400 clamp(60px,7.2vw,116px)/.97 Arial;letter-spacing:-.073em}
+em{font:italic 1.04em/.99 Georgia,serif;letter-spacing:-.061em}.intro p{font:clamp(18px,1.55vw,25px)/1.4 Arial;letter-spacing:-.024em;width:31%;margin-bottom:5px}
+
+#compare{padding:clamp(50px,5vw,88px) 0 8vw;max-width:1280px}
+h2{font-size:clamp(46px,5.3vw,85px)}
+.intro{align-items:end;margin-bottom:35px}
+.intro a{padding:14px 0;color:var(--plum)}
+#compare .intro{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:0}
+figcaption{padding:6px 0 10px;font-size:17px}
+figcaption button{color:#e5ceff;gap:10px}
+figcaption button:after{content:'⇄';font-size:20px}
+video,canvas{display:block;width:100%;height:100%;object-fit:cover}
+#under{background:linear-gradient(#251e30,#100f14 26%,#0b090b);color:var(--paper);padding:7vw 0 6vw}
+.modes [aria-pressed=true]{border-color:#ffae84;color:#fff}
+details{padding-top:22px}summary{cursor:pointer;padding:10px 0}details p{max-width:65ch;margin-top:14px;color:#ded9d8}
+#decision{min-height:92svh;display:flex;flex-direction:column;color:white}
+#decision>.wide:first-child{flex:1;display:flex;align-items:start;justify-content:space-between;padding:5vw 0;gap:26px}
+#decision h2{font-size:clamp(55px,6.3vw,107px)}
+footer{padding-block:20px;font-size:14px}footer a:first-child{margin-right:auto;font-weight:bold;font-size:22px}#credits{inset:0;margin:auto;width:min(90vw,480px);padding:18px 24px 28px}#credits button{margin-left:auto}#credits p{margin-top:16px}#credits a{text-decoration:underline}#credits::backdrop{background:#100914a6}
+@media(max-width:950px){.intro p{font-size:17px;width:35%}.intro h2{font-size:5vw}}
+@media(max-width:700px){
+.wide{width:calc(100% - 28px)}
+nav{font-size:14px;gap:18px;height:62px}nav a:nth-child(2),nav a:nth-child(3),nav a:nth-child(5){display:none}#decision>.wide:first-child{display:flex;flex-direction:column;align-items:start;gap:16px}h1{font-size:11.6vw;line-height:1}.intro p{width:100%;max-width:38ch;font-size:17px}
+#compare{padding:44px 0 68px}#compare .intro{align-items:center;gap:6px;padding-bottom:9px}
+#compare h2{font-size:8vw;max-width:6em}
+.intro a{font-size:14px}
+.intro h2,#under h2{font-size:10vw}figcaption{font-size:15px;padding:0}
+#under{padding:48px 0 50px}
+#decision{min-height:86svh;background-size:cover,auto 82%;background-color:#0b090b;background-repeat:no-repeat;background-position:center,60% bottom}
+#decision>.wide:first-child{padding:36px 0;justify-content:space-between}
+#decision h2{font-size:11vw}
+footer{gap:12px;font-size:12px}
+}
+
+
+main h2{color:inherit}
+
+@media(max-width:700px){
+h1{font-size:10.3vw}
+
+}
+@media(min-width:951px){h1{font-size:min(6.8vw,109px)}}
+@media(max-width:700px){#decision{background-position:center,81% bottom}}
+
+#choices h2{font:530 14px/1.4 "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:-.01em}
+@media(max-width:700px){#choices h2{font-size:16px}}
