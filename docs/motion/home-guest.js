@@ -5,8 +5,8 @@ const deck=q('.deck'),play=q('#play'),seek=q('#seek'),cc=q('#cc'),pair=q('#pair'
 const duration=q('#duration')
 const prefs=[...q('#options').querySelectorAll('.prefs')],seats=[...root.querySelectorAll('.seat')]
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
-const src=()=>'/film/bridge-'+(innerWidth<=740||navigator.connection?.saveData?880:1600)+'.mp4'
-const lines={en:['On the bridge,','Celia turns.','She raises her hand.','Thom turns to her.'],fr:['Sur le pont,','Celia se tourne.','Elle lève la main.','Thom se tourne vers elle.']}
+const src=()=>'/film/park-'+(innerWidth<=740||navigator.connection?.saveData?880:1600)+'.mp4'
+const lines={en:['Punch, of course.','I thought he was dead.','He’s only pretending.','To teach her a lesson.'],fr:['Polichinelle, bien sûr.','Je le croyais mort.','Il fait semblant.','Pour lui donner une leçon.']}
 let manual=false,split=false,failed=false,raf,timer,scrollFrame,delay
 
 function dual(show){

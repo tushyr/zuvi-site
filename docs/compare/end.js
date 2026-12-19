@@ -2,7 +2,7 @@
 const section=document.getElementById('decision'),finish=section.querySelector('.finish'),canvas=section.querySelector('canvas'),c=canvas.getContext('2d'),title=section.querySelector('h2'),button=section.querySelector('#get-zuvi'),invite=section.querySelector('.invitation'),modal=document.getElementById('get-app');
 const mobile=matchMedia('(max-width:760px),(max-aspect-ratio:4/5)'),still=matchMedia('(prefers-reduced-motion:reduce)');
 const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.min(1,Math.max(0,t)),ease=t=>clamp(t)**2*(3-2*clamp(t));
-const frames=['snow','/world/ember','singularity'].map(name=>{const image=new Image();image.src=name+'.webp';return image});
+const frames=['dogwalk','/world/ember','singularity'].map(name=>{const image=new Image();image.src=name+'.webp';return image});
 let w,h,m,p,queued=false,key='',lit=0,target=0,hoverFrame=0;
 const phase=(a,b)=>ease((p-a)/(b-a));
 function ramp(x,y,X,Y,colors){

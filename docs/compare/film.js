@@ -4,7 +4,7 @@ const ctx=canvas.getContext('2d',{alpha:false}),plate=document.createElement('ca
 const still=matchMedia('(prefers-reduced-motion:reduce)'),narrow=matchMedia('(max-width:740px),(max-aspect-ratio:4/5)');
 const clamp=t=>Math.max(0,Math.min(1,t)),ease=t=>clamp(t)**2*(3-2*clamp(t)),mix=(a,b,t)=>a+(b-a)*t,pi=Math.PI;
 const make=src=>{const img=new Image;img.src=src;return img};
-const snow=make('snow.webp'),fire=pin.querySelector('img'),space=make('singularity.webp'),bridge=make('interior.webp');
+const snow=make('dogwalk.webp'),fire=pin.querySelector('img'),space=make('singularity.webp'),bridge=make('colonnade.webp');
 let w,h,m,d,t,queued=false,last='',active=-1,ready=false;
 const progress=(a,b)=>ease((t-a)/(b-a));
 const dark='#0b090b';
@@ -76,7 +76,7 @@ function sound(){
  const X=mix(.56,.68,expand),z=1.18-.14*expand+.06*unpack;
  film(ctx,space,z,X,.45);
  if(expand>0){
-  // The two paths meet in the interior.
+  // The two paths meet in the colonnade.
   const band=ease((expand-.12)/.85);
   ctx.save();ctx.beginPath();
   ctx.ellipse(w*.626,h*.61,w*.8*band,h*.945*band,0,0,2*pi);ctx.clip();
