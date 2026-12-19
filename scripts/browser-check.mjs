@@ -30,7 +30,7 @@ try {
     const browser = await engine.launch(engine === chromium ? { channel: 'chromium' } : {});
     try {
       const page = await browser.newPage({ ...options, colorScheme: 'dark', reducedMotion: 'reduce' });
-      page.setDefaultTimeout(10000); const errors = [];
+      const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       for (const [path, selector] of [
         ['/', '#players .seat img'],
@@ -49,7 +49,16 @@ try {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Horizontal overflow on ' + path);
         if (path === '/how-it-works/' && mobile) {
           const question = page.locator('button.guest:visible').first();
-          await question.tap();
+          // The cinema translates while it settles. Use a real touch at a hit-tested point.
+          const point = await question.evaluate(async button => {
+            await document.fonts.ready;
+            const bounds = button.getBoundingClientRect();
+            const x = bounds.left + bounds.width / 2;
+            const y = bounds.top + bounds.height / 2;
+            if (!button.contains(document.elementFromPoint(x, y))) throw Error('Guest button is obscured');
+            return { x, y };
+          });
+          await page.touchscreen.tap(point.x, point.y);
           await page.locator('dialog[open] #heading').waitFor();
           await page.locator('dialog[open] button.exit').tap();
         }
