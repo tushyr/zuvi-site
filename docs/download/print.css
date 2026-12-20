@@ -436,3 +436,11 @@ select{font-size:15px;padding:6px}
  .B .actions a{min-height:62px}
  .B #print{margin-bottom:max(34px,var(--caption-room,0px))}
 }
+
+@media (prefers-color-scheme: dark){
+body.B{--bg:#080a0b;--ink:#f5efdf;--soft:#d9d6cd;--rule:#393833}
+body.B #reader,body.B #reader[data-view="Verify"]{--bg:#171b1d;background-color:#171b1d;color:#f5efdf}
+body.B :is(.tabs,.more) :focus-visible{outline-color:#e8d8ff}
+#zuvi-header{--ink:#f5efdf!important;--paper:#171b1d!important;--accent:#d2c0f1!important}
+#zuvi-header details[open] nav{background:#171b1d;color:#f5efdf}
+}

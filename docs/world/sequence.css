@@ -78,8 +78,8 @@ footer details div{text-align:left;max-width:76ch;margin-left:auto}
 
 
 @media (prefers-color-scheme: dark){
-:host{--paper:#0c0c0f;--ink:#f4f0e8}
+:host{--paper:#000;--ink:#f9f3e9}
 .origin h2,.moving .story span:last-child{color:#f8f7f2}
-footer{border-color:#38353c;color:#bab5c0}
+footer{border-color:#363538;color:#b7b4b1}
 :focus-visible{outline-color:#d9beff}
 }

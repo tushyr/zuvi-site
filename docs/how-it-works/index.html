@@ -85,18 +85,19 @@ document.addEventListener('DOMContentLoaded',()=>{
 <style>
 @media (prefers-color-scheme: dark){
 :root{color-scheme:dark}
-.bring{--paper:#0d1118;--ink:#f4f0e8}
-.bring .legend,.stepLabel:before{color:#b8becb}
-.send,.route-a .quiet{color:#f6efe5}
-.route-a .quiet{background:#181522}
-.ev{color:#f6efe5;background-color:#10121c}
-.ev .evWords h2 em{color:#d5c3ef}
+.bring{--paper:#060b10;--ink:#f5efdf}
+.bring .legend,.stepLabel:before{color:#bcb8ae}
+.send{color:#f6efe5}
+.route-a .quiet{color:#f5efdf;background:#0c0b12}
+.ev{color:#f5efdf;background-color:#060b10}
+.ev .evWords h2 em{color:#d2c0f1}
 .ev .evDownload{background:#f6efe5;color:#171421}
 .ev .evDownload:is(:hover,:focus-visible){background:#dbcbf2;color:#191325}
 .bring :focus-visible,.evDownload:focus-visible{outline-color:#decaff}
 .evJoin:active,.safety:active,.legend a:active{color:#dbcbf2}
-#zuvi-header details[open] nav{background:#14263a;color:#fcf9ef}
-html:not(.interactive) body{color:#f4f0e8;background:#0e141f}
+#zuvi-header{--ink:#f5efdf!important;--paper:#101b26!important;--accent:#d2c0f1!important}
+#zuvi-header details[open] nav{background:#101b26;color:#f5efdf}
+html:not(.interactive) body{color:#f5efdf;background:#060b10}
 }
 @media (max-width:700px), (max-aspect-ratio:4/5){.words .guest{text-shadow:0 0 2px #081424}}</style><meta property="og:type" content="website">
 <meta property="og:site_name" content="Zuvi">

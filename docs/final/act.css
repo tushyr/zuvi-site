@@ -214,6 +214,8 @@ button:active,#options a:active{scale:.975}
 @media(prefers-reduced-motion:reduce){#options a{transition:none}}
 
 @media (prefers-color-scheme: dark){
-.final,.final .stage{background-color:#0c0d11!important;color:#f4f0e8}
+.final,.final .stage{background-color:#000!important;color:#f9f3e9}
+.final{--reveal-rgb:0,0,0}
+.final:not(.run) .reveal{background-color:rgb(var(--reveal-rgb))}
 .between i{color:#ffb398}.final .skip{background:#211e27;color:#f4f0e8}
 }

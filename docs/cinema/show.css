@@ -94,7 +94,7 @@ header p{font-size:16px}.note details{margin-top:12px}
 @media(prefers-reduced-motion:reduce){.immersive header button{transition:none}}
 
 @media (prefers-color-scheme: dark){
-:host{--paper:#0c0c0f;--ink:#f4f0e8;--purple:#c6b3ec;--rule:#38353c}
-.facts,.note{color:#bab5c0}
+:host{--paper:#000;--ink:#f9f3e9;--purple:#ccbbf4;--rule:#363538}
+.facts,.note{color:#b7b4b1}
 .immersive header button:is(:hover,:focus-visible){color:#ecdcff}
 }

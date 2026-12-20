@@ -51,7 +51,7 @@ function draw(){
  const r=$('.reveal'),title=$('.reveal h1'),ink=t(.374,.49)
  sky.style.opacity=$('.right').style.opacity=ink===1?0:1
  $('.utility').style.opacity=t(.91,.976)
- r.style.backgroundColor='rgba(12,13,17,'+ink+')'
+ r.style.backgroundColor='rgba(var(--reveal-rgb,12,13,17),'+ink+')'
  title.style.opacity=t(.492,.539)*(1-t(.735,.812))
  title.style.transform='scale('+(1+.32*(1-ink))+')'
  title.style.backgroundPosition='left '+mix(0,9,t(.45,.769))+'%'

@@ -8,15 +8,17 @@
 
 @media(prefers-color-scheme:dark){
  :root{
- color-scheme:dark;--paper:#0c0c0f;--ink:#f4f0e8;--text:#d1cdd4;--mute:#ada9b3;--rule:#343237;
- --link:#c6b3ec;--active:#e4d7ff;--mark:#46365b;--bar:#848089;--warning:#ecb993;--focus:#d9beff;--panel:#19181d
+ color-scheme:dark;--paper:#0e0e0d;--ink:#f5efdf;--text:#d9d6cd;--mute:#bcb8ae;--rule:#393833;
+ --link:#d2c0f1;--active:#e8d8ff;--mark:#383146;--bar:#848089;--warning:#ecb993;--focus:#e8d8ff;--panel:#1b1b19
  }
+ body{background-color:var(--paper);color:var(--ink)}
+ .feature{border-color:#514855}
 }
 html{background:var(--paper);color:var(--ink);scroll-padding-top:24px}
 *{box-sizing:border-box}
 body{margin:0;font:450 17px/1.53 Book,Arial,sans-serif;overflow-wrap:anywhere}
 #zuvi-header{--ink:var(--nav-ink,#211c25)!important;--accent:var(--link)!important;--paper:var(--nav-paper,#faf8f2)!important}
-@media(prefers-color-scheme:dark){#zuvi-header{--nav-ink:#f4f0e8;--nav-paper:#0c0c0f}}
+@media(prefers-color-scheme:dark){#zuvi-header{--nav-ink:#f5efdf;--nav-paper:var(--panel)}}
 header{height:84px;position:relative;width:min(90%,1556px);margin:auto;z-index:5}
 [hidden],.bookmark,.anchor{display:none!important}
 .bookmark:target{display:block!important}
