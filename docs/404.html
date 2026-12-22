@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 
 <html lang="en"><head>
+<script>
+  // Only forward a single Zuvi Direct invite code. Never carry query strings or fragments.
+  if (/^\/j\/[A-Za-z0-9]{6}$/.test(location.pathname)) {
+    location.replace('https://join.getzuvi.in' + location.pathname);
+  }
+</script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Page missing | Zuvi</title><meta content="Check the address or return home. If a screening link brought you here, ask the host to send the current invitation." name="description"/>
 <meta content="noindex" name="robots"/><meta content="Page missing | Zuvi" property="og:title"/><meta content="Check the address or return home. If a screening link brought you here, ask the host to send the current invitation." property="og:description"/>
