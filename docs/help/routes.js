@@ -2,7 +2,21 @@ const oldLinks={"/help/#invite-visibility": "/help/invitation-privacy/#invite-vi
 ;(()=>{
  const drawer=document.querySelector('#directory details')
  const small=matchMedia('(max-width:780px)')
- const fit=()=>drawer.open=document.body.classList.contains('home')&&!small.matches
+ const common=document.querySelector('.home .index .common')
+ const directory=drawer.closest('#directory')
+ function fit(){
+  const active=document.activeElement
+  if(common){
+   if(small.matches)common.before(directory)
+   else common.after(directory)
+  }
+  drawer.open=!!common&&!small.matches
+  if(common&&directory.contains(active)){
+   const target=drawer.open?active:drawer.querySelector('summary')
+   target.focus({preventScroll:true})
+   target.scrollIntoView({block:'nearest'})
+  }
+ }
  fit();small.addEventListener('change',fit)
  function follow(){
   let id=location.hash.slice(1)

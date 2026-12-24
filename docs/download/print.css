@@ -36,7 +36,7 @@ em{font:400 1.18em/.88 I;letter-spacing:-.05em;display:block;transform:skewX(-11
 .actions a:focus-visible{outline-color:var(--ink)}
 .actions svg{flex:none}
 small{display:block;font-weight:470;font-size:14px;letter-spacing:0;margin-top:6px}
-.notice,.explain,footer{color:var(--soft);font-size:16px;line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
+.notice,.explain,footer,.joining{color:var(--soft);font-size:16px;line-height:1.42;letter-spacing:-.012em;text-wrap:pretty}
 .notice{min-height:3em}
 .more{justify-content:flex-start;gap:26px;font-size:16px;font-weight:510;margin-top:6px}
 .more button,#choose,article a{ text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:5px}
@@ -125,7 +125,7 @@ main,.B main,footer{display:contents}
 .intro,.B .intro{display:block;order:1;margin:24px 0 18px}
 h1,.B h1{font-size:min(17.4vw,96px)}
 .intro p,.B .intro p{font-size:16px;margin-top:17px}
-footer p{order:2;font-size:15px}
+.joining{order:3;font-size:15px}
 .tabs,.B .tabs{order:3;margin:17px 0;justify-content:space-between;align-self:stretch}
 .tabs button{font-size:18px;min-height:49px}
 #packages,.B #packages{order:4;display:block;width:100%}
@@ -282,7 +282,7 @@ select{font-size:15px;padding:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 
-@media(max-width:345px){.B .intro p{font-size:13.5px}.B .intro{margin:4px 0}.B #print{margin:2px 0 30px}.B footer p{font-size:14px}.B .tabs{margin:5px 0 8px}.B .actions{margin-top:9px}}
+@media(max-width:345px){.B .intro p{font-size:13.5px}.B .intro{margin:4px 0}.B #print{margin:2px 0 30px}.B .joining{font-size:14px}.B .tabs{margin:5px 0 8px}.B .actions{margin-top:9px}}
 @media(min-width:901px){.B .tabs button{min-width:6ch}}
 #reader .guideNav button:focus-visible,#reader .steps button:focus-visible{outline-offset:0}
 #reader .steps .next{min-width:100px}

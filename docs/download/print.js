@@ -567,6 +567,17 @@ function guideMotion(){
 }
 
 
+// Keep the guest instructions in the same reading and visual order.
+const joining=$('footer p')
+joining.classList.add('joining')
+function placeJoining(){
+ const active=document.activeElement
+ if(mobile.matches)$('#platforms').before(joining)
+ else $('footer').prepend(joining)
+ if(joining.contains(active))active.focus()
+}
+placeJoining()
+mobile.addEventListener('change',placeJoining)
 show(preferred);restore();if(!grid)animate();
 document.fonts.ready.then(position);window.addEventListener('resize',position);mobile.addEventListener('change',weave);
 reduce.addEventListener('change',()=>{if(reduce.matches){document.getAnimations().forEach(a=>a.cancel());weave()}});

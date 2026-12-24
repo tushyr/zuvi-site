@@ -97,15 +97,50 @@
 
 
  function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+ // Keep only public catalogue destinations on this history entry, never the query.
+ function forget(){
+  if(!history.state?.helpResults)return
+  const state={...history.state}
+  delete state.helpResults
+  history.replaceState(state,'')
+ }
+ results.addEventListener('click',e=>{
+  const link=e.target.closest('a.result')
+  if(!link||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const paths=Array.from(results.querySelectorAll('a.result'),a=>a.getAttribute('href'))
+  const selected=link.getAttribute('href')
+  history.replaceState({...history.state,helpResults:{paths,selected}},'')
+ })
+ function restore(){
+  const saved=history.state?.helpResults
+  if(!Array.isArray(saved?.paths))return update()
+  const catalogue=new Map(index.map(({g,id})=>[destination(g.key,id),{...g,id}]))
+  const matches=saved.paths.map(path=>catalogue.get(path))
+  const selected=saved.paths.indexOf(saved.selected)
+  if(selected<0||matches.some(g=>!g))return update()
+  input.value=''
+  clear.hidden=false
+  results.hidden=false
+  content.hidden=true
+  render(matches,'Previous results','')
+  const link=results.querySelectorAll('a.result')[selected]
+  link.focus({preventScroll:true})
+  requestAnimationFrame(()=>{if(document.activeElement===link)link.scrollIntoView({block:'nearest'})})
+ }
+ function destination(key,id){return '/help/'+key+'/'+(id?'#'+id:'')}
  function update(rejected=false){
+  forget()
   const query=rejected===true?' ':input.value.trim()
-  results.replaceChildren();clear.hidden=!input.value;results.hidden=!query;content.hidden=!!query
-  if(!query){status.textContent='Browse Help topics.';return}
+  clear.hidden=!input.value;results.hidden=!query;content.hidden=!!query
+  if(!query){results.replaceChildren();status.textContent='Browse Help topics.';return}
   const sensitive=rejected===true||privateInput(query)
   if(sensitive){input.value='';clear.hidden=true}
   const matches=sensitive?[]:search(query)
   const heading=sensitive?'Keep your link private':matches.length?'Search results':'No matching guides'
-  results.append(node('h2',heading))
+  render(matches,heading,query,sensitive)
+ }
+ function render(matches,heading,query,sensitive=false){
+  results.replaceChildren(node('h2',heading))
   status.textContent=matches.length?matches.length+(matches.length===1?' guide found':' guides shown'):heading
   if(!matches.length){
    results.append(node('p',sensitive?'Search for a problem without including an invitation, address or personal details.':'Try a shorter phrase like “no sound” or “cannot join”, or browse the topics.'))
@@ -114,7 +149,7 @@
   }
   for(const g of matches){
    const a=document.createElement('a')
-   a.href='/help/'+g.key+'/'+(g.id?'#'+g.id:'');a.className='result'
+   a.href=destination(g.key,g.id);a.className='result'
    a.append(node('small',g.topic),node('strong',g.title),node('span',g.lead));const words=normalize(query).split(' ').filter(w=>w.length>2)
    for(const el of a.querySelectorAll('strong,span')){
     const word=words.find(w=>el.textContent.toLowerCase().includes(w))
@@ -150,6 +185,6 @@
  }
  form.hidden=false;get('fallback').hidden=true
  if(location.hash==='#find')input.focus()
- addEventListener('pageshow',update)
+ addEventListener('pageshow',restore)
 })()
 
