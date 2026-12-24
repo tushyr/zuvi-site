@@ -8,19 +8,7 @@
     const style = document.createElement('style');
     style.textContent = 'body{display:none!important}';
     document.head.append(style);
-    const probe = new Image();
-    let finished = false;
-    function enter(origin) {
-      if (finished) return;
-      finished = true;
-      location.replace(origin + location.pathname);
-    }
-    function backup() { enter('https://zuvi-rooms.tushyplee.workers.dev'); }
-    probe.onload = () => enter('https://join.getzuvi.in');
-    probe.onerror = backup;
-    probe.referrerPolicy = 'no-referrer';
-    probe.src = 'https://join.getzuvi.in/brand/zuvi.png';
-    setTimeout(backup, 3500);
+    location.replace('https://join.getzuvi.in' + location.pathname);
   }
 </script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
